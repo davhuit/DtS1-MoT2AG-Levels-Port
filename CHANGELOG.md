@@ -167,7 +167,6 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
 ## Still to do
 
-- Real doors that open and close.
 - Lightmaps (105), sounds (129) and music.
 - Guards, waypoints, anchors, objectives and mission scripts.
 - Drivable vehicles do not exist in Alekhine's Gun, so missions that need them would have to be reworked.
