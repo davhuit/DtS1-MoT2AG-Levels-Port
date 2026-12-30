@@ -1,0 +1,167 @@
+*** ETAT AU 30/12/2026 06:30 (lire d'abord ceci ; le detail date est a la fin du fichier) ***
+- Fichier a utiliser : ProjectY_portes.slp (VALIDE en jeu le 30/12 a 06:43, niveau exporte dans le jeu et dans ProjectY_test.zip).
+- Version d'avant, sans portes : ProjectY_commeMoT3.slp.
+- Version d'avant (ampoules qui clignotent) : ProjectY_commeMoT2.slp (zones + portails + 120 halos + lampes x1,8 portee d'origine), avec le HDR coupe dans Levels\ProjectY\ProjectY.lua.
+  Valide en jeu partout (video du 30/12 06:12). PROJET EN PAUSE a la demande de l'utilisateur : a la reprise, continuer les LIGHTMAPS (voir la fin du fichier).
+- Repli : ProjectY_zones4.slp (et retirer la ligne r_hdri du lua).
+- Suite : lightmaps (105), abat-jour allumes, sons (129), reste du decor ; musique, gardes et mission en dernier.
+
+REPRISE - Porter Moment of Truth (MoT) vers Alekhine's Gun (AG)
+Mis a jour : 30/12/2026, 05:55. A lire en entier au debut d'une nouvelle discussion.
+(La manette de MoT, projet a part, a son propre REPRISE : dossier Steam de Moment of Truth, Reprise\REPRISE.txt)
+
+=== OU ON EN EST ===
+- Mission choisie : PROJECT Y (1260 objets, tout en interieur, sans terrain ni vehicule).
+- EN JEU et valide par Hiei- : decor complet et solide, reliefs corrects, 101 lampes d'origine, soleil coupe, EXIT et fausses portes fermees.
+- PAS ENCORE BON (Hiei-, 05:46) : la premiere piece. MoT : murs jaune creme eclaires largement. Nous : gris avec une tache blanche.
+  Cause mesuree : la teinte de fond = couleur Ambient de chaque VisArea (piece de depart, VisArea51 : RGB 145,138,107). La lampe
+  l'accentue (Hiei- le pense aussi). Sans zones, tout le niveau avait le meme gris (0,6).
+- A TESTER MAINTENANT : MoT_vers_AG\ProjectY_zones2.slp = lampes + 48 VisAreas + 62 portails (la 1re version, ProjectY_zones.slp,
+  s'ouvre bien mais l'export refusait des faces : points doubles ou alignes ; nettoye par propre() dans mkzones.py). Ouvrir avec Editor\Editeur_avec_log2.exe,
+  Ctrl+G, puis en jeu. Regarder : teinte de la 1re piece, pieces voisines visibles par les portes, murs ou objets qui disparaissent.
+- Hiei- prepare les memes vues dans MoT pour comparer les teintes piece par piece.
+
+=== OBJECTIF ET ORDRE (Hiei-, 30/12 05:48) ===
+Le niveau ENTIER d'abord : s'y balader comme en Invisible dans MoT, ouvrir et fermer TOUTES les portes, avec les bonnes lumieres et teintes.
+1. Zones et teintes (en test).  2. Vraies portes.  3. Sons, effets, reste du decor.  4. SEULEMENT APRES : gardes, chemins, objectifs, mission.
+
+=== LA SUITE, EN DETAIL ===
+- Si la lumiere reste trop concentree : MoT = min(1, 2 x (1-r2)) ; AG = (1-r2)^2 sans plafond. Essayer portee x 1,35 et intensite 1.
+  EXIT est lisible mais pale. 3 grandes pieces depassaient la limite de 10 lampes par objet : les zones devraient regler ca.
+- Portes : 34 vraies (drapeau 0x400000 de l'objet dans BRSH de MoT) ; pour l'instant posees ouvertes et decalees de 20 cm : les remettre FERMEES
+  a leur place d'origine. Modele a suivre : Editor\Scripts\door_init.lua (b.add_door(), custom["door"].Portal, CloseByTime, IntersectPortal,
+  visarea.doors) ; ou mieux, ecrire directement dans le .slp en copiant une porte de Level02_Mole.slp (bloc HSRB, parametres "custom").
+- FictDoors (conseil de Liz Shaw) : portes fictives generees pour l'IA (GenerateFictDoors), dans un calque "fict_doors" NON exporte. Pour les gardes.
+- Autres blocs de la carte MoT a porter : ENTY 115 Ko, WAYP, AIAN, TRGR, SNDS, FLAR, PATH, LTPS (52 Mo : eclairage precalcule).
+
+- LIGHTMAPS (trouve le 30/12 05:55 grace aux captures MoT) : les ombres douces de MoT (derriere les bibliotheques, sous les tuyaux, au-dessus des
+  ampoules) et sans doute sa lumiere etalee viennent d'images precalculees : bloc SPTL de la carte, 105 entrees, tag PMTL, nom "laboratory_reaktor01Lightmap"...
+  L'editeur d'AG a aussi des lightmaps (bloc PMTL des .slp officiels, SHADER_LIGHTMAP dans ses shaders) : les porter = le vrai moyen d'avoir le meme rendu.
+  Ordre conseille : tester les zones, puis lightmaps, puis portes.
+- Ampoules allumees : dans MoT le verre brille (halo) ; dans AG elles restent eteintes. 120 halos dans le bloc RALF (position, taille, textures:Effects\flare.tga).
+- Sons : 129 dans le bloc SDNS (position + .wav, ex. Sounds\Fon\ambients\...).
+- References MoT de Hiei- : Death to Spies Moment of Truth\Screenshots\MoT_2026-12-30_05-01-34 a 05-51-19 (escalier, couloir du haut, labo, bureaux, sous-sol).
+
+=== CONSIGNES DE HIEI- ===
+- MoT2AG-Changelog.md (anglais, dans le depot GitHub davhuit/DtS-MoT-Controller, branche main, images dans docs\mot2ag) : a mettre a jour et pousser
+  apres CHAQUE modif quand il envoie des captures, avec les captures. Le plus recent en haut, image de tete = derniere avancee. Dire aussi ce qui rate.
+- Dans le dossier d'Alekhine's Gun : seulement AJOUTER des fichiers, ne jamais remplacer ceux du jeu (seule exception : le lanceur, plus bas).
+- Dossiers GOG (MoT et DtS1) en lecture seule. X:\AG_LevelsPack02 aussi (niveaux officiels .slp + ses enregistrements).
+- Il transmet a Liz Shaw (moddeuse, pseudo Discord Cambridge Spy, tres bons conseils) des messages courts en anglais : les lui rediger.
+- Vehicules conduisibles : n'existent pas dans AG. Missions conseillees par Liz ensuite : interieurs, Dora, Shefferd, Winter Cold.
+
+=== OUTILS DE HIEI- (X:\AG_Tools) ===
+- Editor\Editeur_avec_log2.exe : ouvre l'editeur (SmershEditor_MoT.exe = fleches + Page haut/bas pour la camera) et note tout plantage dans plantage.txt.
+  editor.log = journal de l'editeur. SmershEditor.exe = l'original. Une fois, un .slp avec lampes a plante SANS ce lanceur, cause inconnue.
+- Jouer_ProjectY.bat [niveau] : lance le jeu droit dans le niveau ; change la derniere ligne de Scripts\startup.shad puis la remet en quittant.
+  Copie d'origine : startup_original.shad et MoT_vers_AG\sauvegarde_Levels\startup.shad. Pas encore confirme en vrai par Hiei-.
+- MoT2AG (fenetre, anglais, version 2.1, aussi en .zip pour Liz) : convertit modeles, textures, reliefs ; peut ajouter une collision simple.
+- Export : Mission > Mission Name = ProjectY SANS ESPACE (sinon il part dans un autre dossier et le jeu montre l'ancienne version), puis Ctrl+G.
+- Console du jeu (option Steam -console, touche ²) : Game.LoadLevel "ProjectY".
+
+=== REFAIRE LE NIVEAU ===
+python3 source_slp\construire_projecty.py <ProjectY.SWD de MoT> _vieux\ProjectY_0514.slp <sortie.slp>   (decor de 05:14 + lampes + zones + portails)
+Fichiers : ProjectY_lampes.slp (1er essai, trop fort), ProjectY_lampes2.slp (sans Brightness2x), ProjectY_zones.slp (faces refusees), ProjectY_zones2.slp (le dernier).
+Carte d'origine : F:\SteamLibrary\steamapps\common\Death to Spies Moment of Truth\Levels\ProjectY\ProjectY.SWD
+source_slp : c.py (blocs), lits.py (lampes), visa.py + mkzones.py (zones, portails, lecture ET ecriture), rdf.py + ed_*.py (desassemblage),
+  Editeur_avec_log.cpp, bumps.cpp + bump.h (reliefs), lvl.cpp (decor et modeles), decor_gen2.py. Archive : source_slp\sources_mot_vers_ag.tgz
+
+=== FORMATS ===
+Tous : blocs [tag 4][taille u32][donnees], tags parfois a l'envers (HSRB = BRSH). 10 unites = 1 m.
+- MODELES .SMF : MoT et DtS1 = version 202 (rares 201), AG = 203. L'editeur lit tout, LE JEU N'ACCEPTE QUE 203. 203 = 202 + champ d'alignement en tete de
+  VRTS et SDVS. 201 -> 202 : 3 float par groupe MGRP. Collision : bloc COLS.
+- RELIEFS (normal maps) : MoT = BMP, X rouge, Y vert. AG = DXT5 nomme .bmp, X dans l'ALPHA, Y dans le vert, rouge et bleu a 0 (FetchNormal .wyz,
+  Shaders\ps\CommonPS.psh). Sinon une moitie de chaque mur est brulee. 92 convertis sur place ; 75 bruts d'origine du jeu non touches : copies
+  converties au nom fini par 2 (ex. _bum2.bmp) et 140 de nos modeles rediriges dessus.
+- .SLP (editeur) : 'RPMS', version, blocs a l'envers : MRPS WEIV SSIM(nom de mission) FNIL YKSS HSRB ASIV LTRP PGAT STIL LIFP NECO SLCA MVDO.
+  Objet = version, 0, nom (u16 longueur), pointeur unique u32, uid u32, position, echelle, quaternion, matrice 4x4, boite monde.
+  Reference = pointeur + classe (1 objet, 4 zone, 5 lampe) ; un seul u32 a 0 si vide.
+- LAMPES STIL : nombre, puis type 1... drapeaux : 0x40 Brightness2x (ne pas mettre), 0x400 boite perso, 0x10 ombres, 0x800 limitee a sa zone.
+- ZONES ASIV : version 0x118, maillage local (relatif au centre), BSP 0x102 (sommets, plans n.x+d=0, indices, polys, noeuds 32 o, feuilles 28 o),
+  ambient BGRA, zones visibles, etage. MoT (VISA) a le MEME BSP en coordonnees monde + ambient + liste d'indices. Normales vers l'exterieur.
+- PORTAILS LTRP : version 0x106, reference A = cote -normale, B = cote +normale, 4 sommets locaux.
+- Verifie : reecriture a l'octet pres de 131 zones et 159 portails officiels ; 570 lampes.
+- OBJETS BRSH de MoT : id, nom "models:...", drapeaux a +8 apres le nom, position / echelle / quaternion a +13 apres le NUL. Rotation editeur q = qz*qx*qy.
+- Ambient general : 0,6 dans les deux cartes (bloc PROP).
+
+=== PIEGES DE L'EDITEUR ===
+- Script create("brush", modele, x, y, z) marche ; create("light") plante (bug de l'editeur) : ecrire dans le .slp a la place.
+- .quat ne marche pas (.rot en degres) ; strfind renvoie 0 si absent ; "x != 0" peu fiable avec des nombres a virgule.
+- Fermer la fenetre d'un script SANS enregistrer avant que Claude le remplace. Poser un objet : double-clic + Modify > Snap to Objects.
+- Scripts utiles des developpeurs : door_init, portals_init, visarea (rebuild), visarea_test et sound_test (liste des proprietes).
+- L'editeur deduit son dossier de argv[0] : toujours le lancer avec son chemin complet.
+
+=== HISTORIQUE COURT (nuit du 30/12) ===
+Bureau Rolik_Kabinet + table de billard en jeu (04:26) ; MoT2AG pour Liz ; decor Project Y en jeu (04:59) ; soleil et portes (05:21) ; lampes dans
+l'editeur (05:29) puis en jeu (05:32) ; reliefs (05:40) ; lampes divisees par deux (05:46) ; zones et portails ecrits (05:51).
+Niveaux deja exportes : Bureau, Bureau with Billard Table from MoT, ProjectY (et "Project Y", ancien, avec espace).
+
+==== 30/12 06:00 : zones OK en jeu, lampes en reglage ====
+- ProjectY_zones2.slp exporte sans message et valide en jeu (murs creme/verts comme MoT, piece derriere la porte visible).
+- ProjectY_zones3.slp = zones2 + lampes portee x1,25 / intensite x1,5 (a tester). Reglage : ecrire_lampes(force, portee) dans construire_projecty.py.
+- Boule blanche autour des lampes = Shaders\ps\HDRBrightPass.psh : tout ce qui depasse 1 est ajoute une 2e fois (halo). Variable du jeu : r_hdri. NE PAS modifier le shader (fichier du jeu).
+- Accord theorique avec MoT : portee x1,2 / intensite x2,1.
+- MUSIQUE, a faire EN DERNIER (dit par l'utilisateur ; garder celles d'Alekhine lui va) : Level.AddMusic( Level.MUSIC_MOOD_DEFAULT, "#0.50#sounds\\music\\coldzone.ogg" )
+  meme fonction dans les deux jeux. MoT ProjectY.lua l.102-104 : coldzone / danger (ATTENTION) / sustain (ACTION).
+- 06:00 : ProjectY_zones3.slp (x1,25 / x1,5) = PIRE en jeu. ProjectY_zones4.slp = portee x1,4 / intensite x0,6, calcule pour rester sous le seuil du halo (a tester).
+- 06:02 : ProjectY_zones4.slp (portee x1,4 / intensite x0,6) VALIDE en jeu : plus de boule blanche, EXIT lisible, escalier tres proche de MoT. C'est la base a garder.
+  Reste : ampoules eteintes (halos RALF), murs un peu moins lumineux pres des lampes (lightmaps).
+- 06:05 : ProjectY_halos.slp = zones4 + 120 halos (bloc TFFE, objets type 2, source_slp\halos.py), a tester. flare.tga identique dans les 2 jeux ;
+  flare.bmp (13 grands halos) copie de MoT vers Alekhine's Gun\Textures\Effects (fichier ajoute, il n'existait pas).
+- Consigne utilisateur : rester le plus pres possible de l'original MoT, sauf si le moteur l'empeche. Prochaine etape : lightmaps.
+- SOLUTION DE REPLI (demande utilisateur) : garder ProjectY_zones4.slp (portee x1,4 / intensite x0,6, sans halos) si on ne trouve pas mieux.
+- zones4 : 3 brushes depassent 10 lampes (brush1131, brush1173, brush1192) : a corriger en reduisant la portee des lampes autour.
+- 06:07 : ESSAI "comme MoT" : Levels\ProjectY\ProjectY.lua (notre fichier) coupe le HDR dans Level.OnInitialize : System:SetVar( "r_hdri", false )
+  (les niveaux officiels font pareil avec r_farclip etc. ; r_hdri = booleen relu a chaque image). Sans HDR, la lumiere s'arrete au blanc comme dans MoT.
+  -> ProjectY_commeMoT.slp = zones + 120 halos + lampes intensite x2,1 / portee x1,2 (meilleur accord calcule avec MoT). A tester.
+  construire_projecty.py accepte maintenant <intensite> <portee> en 4e et 5e arguments.
+  Attention : la variable peut rester coupee pour les autres niveaux jusqu'a la fermeture du jeu ; pour revenir a zones4 : retirer la ligne r_hdri du lua.
+- 06:08 : HDR coupe + halos + lampes fortes = VALIDE en jeu (ProjectY_commeMoT.slp, x2,1 / x1,2) : presque identique a MoT, ampoules allumees, EXIT net.
+  Murs de cote un peu trop blancs -> ProjectY_commeMoT2.slp = intensite x1,8 / portee D'ORIGINE (x1,0), calcule sur les captures (source_slp\reglage_lampes.py,
+  modele juste a 3,5/255 pres). A tester. C'est le reglage a reutiliser pour les autres niveaux de MoT.
+  Reste visible : en haut de l'escalier, le mur du fond est blanc neutre dans MoT, jaunatre chez nous.
+- 06:10 : ProjectY_commeMoT2.slp (x1,8 / portee d'origine, HDR coupe) VALIDE sur l'escalier : reglage garde. Reste : moitie haute de l'escalier gris neutre dans MoT, jaunatre chez nous (lightmaps ?).
+
+==== 30/12 06:15 : LIGHTMAPS, etude commencee (rien d'installe) ====
+- MoT, bloc SPTL de ProjectY.SWD : 0x30000, 105, 105, 54, puis des entrees PMTL (taille, 3 octets, couleur, nom, taille TGA, TGA couleur, taille TGA, TGA direction).
+  51 lightmaps lisibles avec source_slp\lm.py (la suite de la liste, vers cab08 et apres, a des entrees d'un autre type : lecture a finir).
+- Elles contiennent TOUTE la lumiere cuite (lampes + ombres), en couleur. Teinte quasi constante dans chaque image, sauf laboratory_deactivate et deactivate01 (orange).
+- Alekhine : lightmaps a part, Levels\<niveau>\Lightmaps\000.dds... (DXT5), blocs SPTL (0x60000, chemin, nb textures, nb lightmaps). Son shader n'y lit que du GRIS,
+  un canal par lightmap (ChannelMask), et le MULTIPLIE par la couleur d'ambiance : AmbientInput.xyz *= dot( tex, ChannelMask ) (ps\ShaderEditor_Body.psh).
+- Plan : gris = lightmap / teinte moyenne, couleur = ambiance de la zone ; puis eviter de compter les lampes 2 fois sur les murs (elles sont deja dans la lightmap).
+- A verifier : 2e jeu d'UV dans les .smf de MoT, lien brush -> lightmap dans HSRB (.slp officiels), outils de l'editeur ("Packing lightmaps", CompressLightmaps, Lightmaps\%03d.tga).
+- 06:16 : video AG regardee (OBS 2026-12-30_06-12-12.mp4, images dans _vieux\video_ag) : tour complet avec commeMoT2, chaque piece a sa teinte, rien de noir ni de trou
+  sur les images prises toutes les 4 s. Moins bien : murs opposes a la lampe sombres et plats dans les bureaux (0:56, 1:16) = lightmaps ; toutes les portes sont figees.
+  Video MoT equivalente attendue pour comparer.
+- 06:22 : video comparee (0:16-3:08 = AG, 3:46-7:46 = MoT ; planches dans _vieux\video_ag et _vieux\video_mot, changelog a jour). Teintes bonnes partout. Ecarts :
+  MoT plus clair loin des lampes (bureaux 5:58 contre 0:52, petit labo 4:30 contre 0:40, sas 6:46 contre 2:00, chaufferie 7:30 contre 2:48) = lightmaps ;
+  abat-jour allumes dans MoT, eteints chez nous ; ombres des pommes de douche (6:58) = lightmaps ; portes fermees dans MoT, figees ouvertes chez nous.
+- BUG signale par l'utilisateur (06:21) : "les lumieres s'eteignent et se rallument selon la camera, une sorte de clipping, ca se rallume quasi direct".
+  Vu dans la video AG a 0:28, 1:04 et 1:34 (planches _vieux\video_ag\saut1.jpg et saut2.jpg) : l'ampoule est noire, le mur derriere reste eclaire, et le halo revient
+  quelques images apres (1:34). Piste : ce sont les HALOS (test "cache par un objet" puis fondu), pas les lampes. PAS PROUVE.
+  A essayer : drapeau du halo (dernier u32 de l'objet, champ "fl" dans halos.py). Nos 120 sont a 0 ; dans Level02_Mole, 102 sur 127 ont 4. Aussi : ecarter un peu le halo de l'ampoule.
+  Verifier ensuite si des murs s'eteignent aussi (alors chercher du cote des VisAreas / portails).
+- 06:25 : CLIGNOTEMENT EXPLIQUE (timecode de l'utilisateur 0:58-0:59 ; planche _vieux\video_ag\tc58.jpg : a 0:59,33 l'ampoule brille, a 0:59,40 elle est noire, murs inchanges).
+  AlekhinesGun.exe 0x9be09a : toutes les 0,05 s, rayon halo -> camera (masque 0x5005) ; s'il touche quelque chose, le halo est cache. Obstacle probable : le modele de l'ampoule.
+  Drapeaux du halo : bit 1 = pas de rayon, bit 2 = pas de limite de distance (sinon 50 m, 100 m si grand halo).
+  ProjectY_commeMoT3.slp met le bit 1 aux 120 halos. A verifier en jeu : que les halos ne se voient pas a travers les murs, les portes ou les personnages.
+- 06:30 : ProjectY_commeMoT3.slp VALIDE (video OBS 2026-12-30_06-24-46.mp4, planches _vieux\video_ag3) : l'utilisateur ne voit plus le bug, lueurs stables sur les passages
+  verifies (0:30, 1:33, 2:44), aucun halo vu a travers un mur ou une porte. La douille reste noire devant la lueur, c'est le modele. Le lanceur Jouer_ProjectY.bat marche (vu dans la video).
+
+==== 30/12 06:40 : LES 34 PORTES ====
+- ProjectY_portes.slp = commeMoT3 + 34 vraies portes (A TESTER). source_slp\portes.py (ecriture), portes_mot.py (lecture dans MoT), br.py (objets du bloc HSRB).
+- Module "Door" + "TSUC" a la fin de l'objet : octet 0x12, drapeaux, vitesse 1.0, angle 90, portail (ptr, classe 5), u32, son ouverture, son fermeture, 0, 1.0.
+  Drapeaux : 1 RightHand (gonds a droite), 2 SeeThrough, 4 CloseByTime, 0x10 OnUserOpen, 0x20 NoCollision, 0x40 NotifyScript, 0x80 LayCanOpen, 0x20000000 serrure (+ 1 flottant).
+  MoT : meme chose (bloc ROOD), toutes en 6 = SeeThrough + CloseByTime. Objet porte = drapeaux 0x4440005 (0x400000 porte, 0x4000000 IntersectPortal suppose).
+- 4 portes VERROUILLEES dans MoT (0,25 ou 0,5) : objets 1206, 1208, 1220, 1222 ; mises deverrouillees a la demande de l'utilisateur, a remettre plus tard.
+- Sons : wood_door_open/clos et metal2_door_open/clos d'Alekhine (MoT : open_door_woo002, open_door_meta14).
+- LIGHTMAPS, a savoir : l'objet cite ses lightmaps par leur nom juste apres ses drapeaux ("hotel_indoor_barLightmap", nombre + liste) et l'editeur lit les images dans
+  X:\AG_Tools\Editor\Lightmaps\<niveau>\<nom>.tga (exemples complets dans Lightmaps\Hotel).
+- 06:43 : PORTES VALIDEES en jeu par l'utilisateur ("sinon top"). Deux restes a voir :
+  1) une porte etait verrouillee mais il a pu la crocheter (nos 34 sont pourtant sans serrure : trouver laquelle et pourquoi) ;
+  2) une porte ne s'ouvre pas, apres le second escalier a gauche (dans MoT, un PNJ l'ouvre, croit-il). Verifier si elle est dans les 34.
+  L'utilisateur confirme : une des deux est fermee aussi dans MoT, donc normal. Changelog portes FAIT (docs/mot2ag/doors.jpg).
+- ProjectY_test.zip = niveau jouable a partager (925 fichiers). A refaire apres chaque export.
+- Video des portes : OBS 2026-12-30_06-37-39.mp4 (planche _vieux\video_portes\p.jpg).
+- 06:52 : DEPOT de sauvegarde : github.com/davhuit/DtS1-MoT2AG-Levels-Port (niveau jouable avec modeles et textures, .slp, outils, scripts, REPRISE).
+  Le changelog est UNIQUEMENT la-bas (CHANGELOG.md, images docs/mot2ag) ; retire du depot DtS-MoT-Controller le 30/12. Depot passe en PUBLIC par l'utilisateur.
