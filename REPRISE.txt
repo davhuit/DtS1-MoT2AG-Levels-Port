@@ -219,3 +219,7 @@ Repli si ca plante : ProjectY_portes3.slp (version validee).
   Vraie zone : jonction palier d'escalier / passerelle de cyclotron2 (monde -113, 10, 168) : fente sur toute la largeur + trou de 15 cm dans le coin contre la rambarde.
   2e reparation (passerelle.py) : 2 dalles par-dessus la jonction, 4 parois cachees enlevees. A TESTER, sans exporter.
   Si ca tombe encore : le probleme n'est pas un trou -> regarder la taille du corps du joueur entre les rambardes, ou ajouter une boite de collision a part.
+- 20:00 : LUMIERES DE lightmap5 VALIDEES (utilisateur + comparaison avec la video MoT : couloirs bleus, escaliers, sas tres proches). Grande salle encore un peu sombre : a reprendre avec les lightmaps des cyclotrons.
+  Reste a tester : vapeur (ProjectY_vapeur1.slp) et 2e reparation de la passerelle.
+- 20:10 : au chargement de ProjectY_vapeur1.slp, l'editeur refusait les .sef ("Unsupported EffectStd version") : MoT = version 0x100, Alekhine = 0x101.
+  source_slp\sef_mot2ag.py convertit (textes alignes sur 4 octets avec longueur u32, un octet elargi en u32 apres la couleur, tailles). Les 3 .sef de Levels\ProjectY sont convertis (944 octets). Le .slp ne change pas. A TESTER.

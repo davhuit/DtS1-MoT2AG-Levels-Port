@@ -34,8 +34,8 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
   match. On paper the average difference with MoT goes from about 0.13 to 0.05. In game, the blue corridors, stairs and
   airlocks are now very close to MoT, and the character does not look too bright. The big hall is still a little darker: it was raised
   less on purpose, until the cyclotron gets its own lightmaps.
-- **Steam:** MoT's 15 steam jets are added, 11 of them in the two decontamination airlocks. Both games use the same effect format and
-  the same smoke texture. To be tested in game.
+- **Steam:** MoT's 15 steam jets are added, 11 of them in the two decontamination airlocks. Both games use the same smoke
+  texture, but the editor refused MoT's effect files: their format is one version older. They are now converted. To be tested in game.
 - **Falling through the floor:** on the metal walkway around the cyclotron, right after the stairs, the player falls through the grating
   every time. First repair, based on a real flaw in MoT's model (three corners of the invisible floor sit as low as its underside):
   not enough, still falling at the same spot. Looking at it from above, the stair landing and the walkway are two separate plates with
