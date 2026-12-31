@@ -4,7 +4,10 @@ import sys,os,json,struct,shutil,re
 I=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[I,os.path.dirname(I)]
 import sdvs, smf202to203 as cv
 G,M,SV=sys.argv[1:4]; D=json.load(open(I+'/decor_mot.json')); u=lambda b,p:struct.unpack_from('<I',b,p)[0]
-SOL,MIR=.15,.6
+SOL,MUR,MIR=.35,.12,2.2   # sols, reste (murs, plafonds, machines), miroirs ; les images de MoT sont sombres (30 a 60 sur 255)
+def dose(at,mir):
+    if mir: return MIR
+    return SOL if re.search(rb'_pol(?![a-z])|h_floor|_plitka',b' '.join(v for x in at for t,v in x if t==0).lower()) else MUR
 def index(r0):
     R={}
     for r,_,fs in os.walk(r0):
@@ -28,6 +31,8 @@ def sauver(p):
     q=os.path.join(SV,os.path.relpath(p,G)); os.makedirs(os.path.dirname(q),exist_ok=True)
     if not os.path.exists(q): shutil.copyfile(p,q)
 nb=0
+# fond presque noir des miroirs : la texture grise de MoT cachait le reflet
+open(G+'/Textures/projecty_miroir.dds','wb').write(b'DDS '+struct.pack('<7I',124,0x1007,8,8,0,0,0)+bytes(44)+struct.pack('<2I4s5I',32,4,b'DXT1',0,0,0,0,0)+struct.pack('<5I',0x1000,0,0,0,0)+struct.pack('<2HI',0x10A2,0x0861,0)*4)
 for n in sorted({o['n'] for o in D['O'] if o['env'] or o['wat']}):
     p=A[n]; d=open(p,'rb').read(); mir='zerkalo' in n
     if mir and b'TANG' not in d: d2=tangentes(d)
@@ -37,7 +42,8 @@ for n in sorted({o['n'] for o in D['O'] if o['env'] or o['wat']}):
         for m in s[3]:
             at={a.lower():v for a,v in m[2]}
             if mir and b'shaderfx' not in at: m[2]+=[(b'texture',[(0,b'Normalmap'),(0,b'textures:defaultnormalmap.bmp')]),(b'shaderFX',[(0,b'EnvBump')])]; at[b'shaderfx']=[(0,b'EnvBump')]
-            if at.get(b'shaderfx',[(0,b'')])[0][1].lower()==b'envbump': m[2]=[x for x in m[2] if x[0]!=b'MatConstant']+[const(MIR if mir else SOL)]; nb+=1
+            if mir: m[2]=[(a,[(0,b'Diffuse'),(0,b'textures:projecty_miroir.dds')]) if a.lower()==b'texture' and v[0][1].lower()==b'diffuse' else (a,v) for a,v in m[2]]
+            if at.get(b'shaderfx',[(0,b'')])[0][1].lower()==b'envbump': m[2]=[x for x in m[2] if x[0]!=b'MatConstant']+[const(dose([v for a,v in m[2] if a.lower()==b'texture'],mir))]; nb+=1
     d3=sdvs.remettre(d2,sdvs.ecrire(h[0],r)); e2,t2=sdvs.smf(d3); assert sdvs.lire(t2)[1]==r and sdvs.lire(t2)[2]==len(t2) and d3[:e]==d2[:e]
     sauver(p); open(p,'wb').write(d3)
 print('materiaux doses',nb)

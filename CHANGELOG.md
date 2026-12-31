@@ -51,6 +51,9 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
   ![MoT's characters on Alekhine's Gun skeleton, preview drawn by the converter](docs/mot2ag/characters-mot.jpg)
 
 - **Reflections, glass, mirrors and ladders (to be tested):**
+  - First tour: the level exports and runs, but the mirrors were still grey and no reflection could be seen. MoT's reflection images are very
+    dark, and the mirror's own grey picture covered them. Floors and mirrors now reflect much more, and mirrors have an almost black
+    background. Breaking glass and climbing ladders have not been tried yet.
   - MoT's 25 room reflection images are placed and linked to the same 53 objects as in MoT. Alekhine's Gun computes reflections
     in a different way and MoT's default strength was not found, so the strength is a first guess that may need adjusting.
   - 60 panes of glass are marked as breakable, the way Alekhine's Gun marks its own.
@@ -58,13 +61,15 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
     of the room: characters will not be seen in them.
   - The 3 ladders of the cyclotron use Alekhine's Gun's own ladder object.
   - The 2 glasses and 2 plates are there as scenery only: they cannot be picked up and thrown like in MoT.
-- **Necks (fixed, to be tested):** some necks were too long and twisted badly. Head and neck now keep MoT's own length, and the neck bends
+- **Necks (fixed, tested in game):** some necks were too long and twisted badly. Head and neck now keep MoT's own length, and the neck bends
   like the ones of Alekhine's Gun.
 
   ![Left: before, in game. Right: after, preview in the game's own poses](docs/mot2ag/necks.jpg)
 
-- **Seated characters (fixed, to be tested):** one scientist sat inside the back of his armchair, because the two games do not draw the
+- **Seated characters (fixed, tested in game):** one scientist sat inside the back of his armchair, because the two games do not draw the
   seated body at the same distance. The hips are now placed exactly where MoT has them, and two scientists who should read sitting down now do.
+
+  ![In game: the scientist in his armchair, an officer and two soldiers](docs/mot2ag/necks-seat-ingame.jpg)
 
 - **Table lamps (to be tested):** the bulb sits inside the lampshade and did not light its outer side. The level now uses its own copy of the
   lamp, whose shade lets the light through.
@@ -259,5 +264,8 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
 ## Still to do
 
+- Doors: the player is sometimes stuck in front of an open door until it is closed and opened again. This bug comes from the original
+  Alekhine's Gun; it will be looked at last.
+- The upper walls of the big hall are pale green in MoT and greyish white here.
 - Character routines: patrols, waypoints, anchors, objectives and mission scripts.
 - Drivable vehicles do not exist in Alekhine's Gun, so missions that need them would have to be reworked.
