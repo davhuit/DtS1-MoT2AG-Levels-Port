@@ -35,15 +35,22 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
   airlocks are now very close to MoT, and the character does not look too bright. The big hall is still a little darker: it was raised
   less on purpose, until the cyclotron gets its own lightmaps.
 - **Steam:** MoT's 15 steam jets are added, 11 of them in the two decontamination airlocks. Both games use the same smoke
-  texture, but the editor refused MoT's effect files: their format is one version older. They are now converted. To be tested in game.
+  texture, but the editor refused MoT's effect files: their format is one version older. They are now converted.
+  **Tested in game: the steam works.**
 - **Falling through the floor:** on the metal walkway around the cyclotron, right after the stairs, the player falls through the grating
   every time. First repair, based on a real flaw in MoT's model (three corners of the invisible floor sit as low as its underside):
   not enough, still falling at the same spot. Looking at it from above, the stair landing and the walkway are two separate plates with
-  a thin slit between them, and a 15 cm hole in the corner against the railing. The whole joint is now covered. To be tested.
+  a thin slit between them, and a 15 cm hole in the corner against the railing. The whole joint is now covered: still falling.
+- **The real cause of the fall:** it was never a hole. The big hall is split into eight VisAreas, and the walkway crosses from one to the
+  next. Objects that do this need a flag called "IntersectPortal"; without it, the game forgets the walkway under the player's feet as
+  soon as he enters the next area. MoT stores the same flag, on the same bit, on 56 objects: the 34 doors, which already had it, and 22
+  others, including the four parts of the cyclotron. All of them have it now. To be tested in game.
 
 ![Left: Moment of Truth. Middle: first lightmaps. Right: brighter version](docs/mot2ag/lights-before-after.jpg)
 
 ![The first room with lightmaps: Moment of Truth on the left, Alekhine's Gun on the right](docs/mot2ag/lightmaps-corridor-ingame.jpg)
+
+![Steam in the decontamination airlock](docs/mot2ag/steam.jpg)
 
 ![Falling through the walkway](docs/mot2ag/walkway-fall.jpg)
 

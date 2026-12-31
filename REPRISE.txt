@@ -223,3 +223,8 @@ Repli si ca plante : ProjectY_portes3.slp (version validee).
   Reste a tester : vapeur (ProjectY_vapeur1.slp) et 2e reparation de la passerelle.
 - 20:10 : au chargement de ProjectY_vapeur1.slp, l'editeur refusait les .sef ("Unsupported EffectStd version") : MoT = version 0x100, Alekhine = 0x101.
   source_slp\sef_mot2ag.py convertit (textes alignes sur 4 octets avec longueur u32, un octet elargi en u32 apres la couleur, tailles). Les 3 .sef de Levels\ProjectY sont convertis (944 octets). Le .slp ne change pas. A TESTER.
+- 20:15 : VAPEUR VALIDEE en jeu (video OBS 2026-12-31_19-50-59). Chute toujours la avec la 2e reparation : ce n'etait PAS un trou.
+  VRAIE CAUSE : la grande salle est coupee en 8 VisAreas, limites a x = -120 et z = 107. La passerelle (cyclotron2) depasse sur la zone voisine, et sans le drapeau IntersectPortal (0x400000 des drapeaux d'objet,
+  propriete 0x1f, bit 22, LE MEME BIT DANS MoT ET ALEKHINE) sa collision n'existe plus des qu'on change de zone. MoT l'a sur 56 objets : 34 portes + 22 autres (4 cyclotrons, cables, tubes...).
+  0x4000000 = CastReflection (et pas IntersectPortal comme ecrit plus haut). source_slp\cheval.py recopie le drapeau. A TESTER : ProjectY_passerelle1.slp (= vapeur1 + ces 22 drapeaux), exporter.
+  A FAIRE POUR TOUS LES NIVEAUX : recopier ce drapeau. Les reparations de cyclotron2/3/4.SMF restent en place (sans danger, defauts reels mais pas la cause).
