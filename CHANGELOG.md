@@ -30,6 +30,10 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
   its old packed images unless a lightmap is marked as "not packed yet". Ours are now always marked that way.
 - **Second tour: the soft shadows are in the right place in the whole level**, stairs, offices, laboratories and the big hall included.
 - Still darker than MoT in several places (blue corridors, laboratories, some stairs). That is next.
+- Brighter version ready, to be tested: the ambient light of each area is raised (up to 1.6 times) and the lightmaps are recalculated to
+  match. On paper the average difference with MoT goes from about 0.13 to 0.05. The risk is that furniture and characters get too bright.
+- **Steam:** MoT's 15 steam jets are added, 11 of them in the two decontamination airlocks. Both games use the same effect format and
+  the same smoke texture. To be tested in game.
 - **Falling through the floor:** on the metal walkway around the cyclotron, a few steps after the stairs, the player fell through the grating,
   three times out of three. The mistake is in MoT's own model: on that side, three corners of the invisible floor sit as low as its
   underside, so the floor has no thickness there. The corners are raised and the thin gaps between the four parts of the cyclotron are

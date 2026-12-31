@@ -209,3 +209,9 @@ Repli si ca plante : ProjectY_portes3.slp (version validee).
   (fichiers ajoutes par nous). Originaux : _vieux\hall. Pas besoin d'exporter. A TESTER.
   Format CMID (fin de CSHP) : u32 taille, u32 nombre de faces, u8 0, puis 1 octet de matiere par face.
 - A faire ensuite : pieces trop sombres (couloirs bleus, escaliers, labos) : monter l'ambiance des zones et refaire le gris ; lightmaps des cyclotrons 2 et 3.
+- 19:45 : ProjectY_lightmap5.slp (A TESTER, IL FAUT EXPORTER) = lightmap4 + ambiance des zones montee (x1,1 a x1,6 selon la piece, choisi par amb.py puis ambiance.py -> ambiance.json, 5e argument de lightmaps.py) et gris recalcule.
+  Ecart moyen avec MoT : environ 0,13 -> 0,05. Couloir marron inchange (valide), grande salle limitee a x1,3 (cyclotron sans lightmap). A surveiller : meubles et personnage trop clairs.
+  ATTENTION : les TGA de Editor\Lightmaps\ProjectY sont maintenant celles de lightmap5. Pour revenir a lightmap4 : remettre celles de _vieux\lightmaps_toutes.zip avant d'exporter.
+- 19:50 : ProjectY_vapeur1.slp (A TESTER, exporter) = lightmap5 + les 15 jets de vapeur de MoT (11 dans les deux sas de decontamination, 2 pres du cyclotron, 2 ailleurs). source_slp\vapeur.py : bloc LCTP de MoT -> objets de type 1 du bloc TFFE.
+  tube_smoke01/02/03.sef copies dans Alekhine's Gun\Levels\ProjectY (meme format SEFFV001, smokes.dds identique dans les deux jeux). Nom pour les scripts : PS02 (Level.EnableEffect('PS02', false) pour les couper).
+  Leurs bruits sont dans SNDS de MoT : steam1_loop.wav x4, steam2_loop.wav x12 (a faire avec les sons).
