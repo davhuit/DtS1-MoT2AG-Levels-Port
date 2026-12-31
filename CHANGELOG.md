@@ -7,7 +7,7 @@ Newest first. Still an experiment: nothing to download yet.
 All code and analysis are done by Claude (Anthropic's AI assistant). Hiei- had the idea and does all the testing
 in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
-![In each pair, Moment of Truth on the left and Alekhine's Gun with its lightmaps on the right](docs/mot2ag/lightmaps-all-rooms.jpg)
+![MoT's characters in Alekhine's Gun](docs/mot2ag/characters-ingame.jpg)
 
 ## 2026-12-31: lightmaps
 
@@ -40,15 +40,23 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
   laboratory areas also had the wrong room tone number and are fixed.
 - **Music, tested in game:** the level now plays MoT's own three tracks for this mission (calm, suspicion, alert) at the same volume, instead
   of a track from Alekhine's Gun. Only the calm one can be heard for now: the other two need guards.
-- **Characters (to be tested):** MoT's 72 characters are placed: 33 soldiers, 26 scientists, 8 women and 5 officers, each at the same spot,
+- **Characters, tested in game:** MoT's 72 characters are placed: 33 soldiers, 26 scientists, 8 women and 5 officers, each at the same spot,
   facing the same way and with the same internal name as in MoT. No routine yet, on purpose: they stand (or sit) in place. Both games
   describe characters almost the same way. The first file had no weapons ("EquipmentPack not found"): each level has
   to define its own weapon sets. Fixed; Alekhine's Gun has no Garand or M1 Carbine, so all soldiers carry a Thompson.
-- **MoT's own character models (to be tested):** the two games use different skeletons, so a script lines up each MoT body with
+- **MoT's own character models, tested in game, they work:** the two games use different skeletons, so a script lines up each MoT body with
   Alekhine's skeleton and passes the bone weights over, fingers included. Soldier, officer, scientist (5 variants) and woman are done.
   They are used through a separate launcher: the original game files are not changed.
 
   ![MoT's characters on Alekhine's Gun skeleton, preview drawn by the converter](docs/mot2ag/characters-mot.jpg)
+
+- **Necks (fixed, to be tested):** some necks were too long and twisted badly. Head and neck now keep MoT's own length, and the neck bends
+  like the ones of Alekhine's Gun.
+
+  ![Left: before, in game. Right: after, preview in the game's own poses](docs/mot2ag/necks.jpg)
+
+- **Seated characters (fixed, to be tested):** one scientist sat inside the back of his armchair, because the two games do not draw the
+  seated body at the same distance. The hips are now placed exactly where MoT has them, and two scientists who should read sitting down now do.
 
 - **Table lamps (to be tested):** the bulb sits inside the lampshade and did not light its outer side. The level now uses its own copy of the
   lamp, whose shade lets the light through.
@@ -65,6 +73,8 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
   soon as he enters the next area. MoT stores the same flag, on the same bit, on 56 objects: the 34 doors, which already had it, and 22
   others, including the four parts of the cyclotron. All of them have it now.
   **Tested in game: a full lap of the walkway without falling.** The script copies this flag for every future level.
+
+![In each pair, Moment of Truth on the left and Alekhine's Gun with its lightmaps on the right](docs/mot2ag/lightmaps-all-rooms.jpg)
 
 ![Left: Moment of Truth. Middle: first lightmaps. Right: brighter version](docs/mot2ag/lights-before-after.jpg)
 

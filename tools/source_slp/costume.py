@@ -20,6 +20,15 @@ def unit(v): return v/np.linalg.norm(v)
 def aligne(a,b):
     a,b=unit(a),unit(b); v=np.cross(a,b); c=a@b; K=np.array([[0,-v[2],v[1]],[v[2],0,-v[0]],[-v[1],v[0],0]]); return np.eye(3)+K+K@K/(1+c)
 def repere(x,y): x=unit(x); z=unit(np.cross(x,y)); return np.stack([x,np.cross(z,x),z],1)
+def _ref():
+    P=[];D=[];Z=[]
+    for f in('hgMajor','hgScientist','hgRangerUS'):
+        d,a,e,c=corps('/tmp/pers/persos/ag/%s.SMF'%f); V=np.frombuffer(c[b'VRTS'][0][1][7:],'<f4').reshape(-1,3); _,B,w=skin(c[b'VSKN'][0][1]); x=np.zeros((len(V),70))
+        for k in range(3): np.add.at(x,(np.arange(len(V)),B[:,k]),w[:,k])
+        t=x[:,IA['hgbip_Head']]+x[:,27:36].sum(1)+x[:,46:50].sum(1); x4=np.stack([x[:,IA['hgbip_Spine2_Scripted']],x[:,IA['hgbip_Neck1']],t],1); q=(V[:,1]>15.2)&(V[:,1]<17.3)&(np.abs(V[:,0])<1.1)&(x4.sum(1)>.95); P.append(V[q]); D.append(x4[q]/x4[q].sum(1,keepdims=True))
+        q=(t>.9)&(np.abs(V[:,1]-17.3)<.35); Z.append((V[q,2].min()+V[q,2].max())/2)
+    return np.concatenate(P),np.concatenate(D),float(np.mean(Z))
+REF_P,REF_D,REF_Z=_ref()
 SOL=[0]; CORPS=[None]
 def articulations(NM,JM,V,B,w):
     # centre du membre au niveau de chaque articulation, mesure sur le corps
@@ -57,7 +66,9 @@ def transfo(sk):
         t=JA['hgbip_%s_Foot'%s]-JM['bone Foot '+s]; t[1]=fy
         for n in('bone Foot ','bone Toes '): T[n+s]=(np.eye(3),np.eye(3),np.zeros(3),t)
     # tronc : deplacement interpole entre le bassin et le cou
-    b0=(JM['bone Hip L']+JM['bone Hip R'])/2; b1=(JA['hgbip_L_Thigh_Help']+JA['hgbip_R_Thigh_Help'])/2; c0,c1=JM['bone Neck'],JA['hgbip_Neck1']
+    b0=(JM['bone Hip L']+JM['bone Hip R'])/2; b1=(JA['hgbip_L_Thigh_Help']+JA['hgbip_R_Thigh_Help'])/2; c0=JM['bone Neck']; Vb,Bb,wb=CORPS[0]; h=((Bb==NM.index('bone Head'))*wb).sum(1)>.9
+    q=h&(np.abs(Vb[:,1]-17.3)<.35); dep=np.array([-(Vb[q,0].min()+Vb[q,0].max())/2, JA['hgbip_RUpArmTwist_Help'][1]-(JM['bone UpperArm L'][1]+JM['bone UpperArm R'][1])/2, REF_Z-(Vb[q,2].min()+Vb[q,2].max())/2]); c1=c0+dep
+    for n in('bone Neck','bone Head'): T[n]=(np.eye(3),np.eye(3),np.zeros(3),dep)
     T['tronc']=(b0,b1,c0,c1); return NM,JM,RM,T
 def deplace(V,NN,TT,B,w,sk):
     SOL[0]=V[:,1].min(); CORPS[0]=(V,B,w); NM,JM,RM,T=transfo(sk); b0,b1,c0,c1=T['tronc']; o=np.zeros_like(V,dtype=float); n=np.zeros_like(o); t=np.zeros_like(o)
@@ -87,6 +98,12 @@ def deplace(V,NN,TT,B,w,sk):
             elif 'UpperArm' in nm: s=nm[-1]; b='hgbip_%sUpArmTwist2_Help'%s; h=seg(JA[a],JA['hgbip_%s_ForeTwist_Help'%s],(.35,.75)); D[q,IA[a]]+=z*(1-h); D[q,IA[b]]+=z*h
             elif 'Forearm' in nm: s=nm[-1]; b='hgbip_%s_ForeTwist2_Help'%s; h=seg(JA[a],JA['hgbip_%s_Hand'%s],(.35,.75)); D[q,IA[a]]+=z*(1-h); D[q,IA[b]]+=z*h
             else: D[q,IA[a]]+=z
+    ih,ic,isp=NM.index('bone Head'),NM.index('bone Neck'),NM.index('bone Spine 2'); f=lambda i:((B==i)*w).sum(1); wh,wc,wsp=f(ih),f(ic),f(isp)
+    cou=(wh+wc+wsp>.98)&(np.abs(o[:,0])<1.0)&(o[:,1]>15.5)&(o[:,1]<17.0)&(((wh<.98)&(wsp<.999))|((wh>=.98)&(o[:,2]>-1.0+.0*o[:,1])&(o[:,1]<16.75)))
+    for i in np.where(cou)[0]:
+        d2=((REF_P-o[i])**2).sum(1); k=np.argsort(d2)[:8]; z=1/(d2[k]+.01); x=(REF_D[k]*z[:,None]).sum(0)/z.sum()
+        if wh[i]>=.98: h=np.clip((16.75-o[i,1])/.35,0,1)*np.clip((o[i,2]+1.0)/.25,0,1); x=h*x+(1-h)*np.array([0,0,1.])
+        D[i]=0; D[i,IA['hgbip_Spine2_Scripted']],D[i,IA['hgbip_Neck1']],D[i,IA['hgbip_Head']]=x
     B3=np.argsort(-D,1)[:,:3]; w3=np.take_along_axis(D,B3,1); w3/=w3.sum(1,keepdims=True); B3[w3<=0]=0
     return o,n,t,B3,w3
 def bloc(t,b): return t+P('<I',len(b))+b

@@ -16,8 +16,8 @@ def corps_ag(src,sk,cible,noms_mat,peaux,accroche,caches,skl_ag,rapport=True):
     # tete : objets accroches (casque, casquette, calot)
     hm,ha=JM['bone Head'],JA['hgbip_Head']; Rm,Ra=RM['bone Head'],RA['hgbip_Head']; extra=[]
     for m in acc:
-        nm=accroche; q=m['tr'][6:]; Rl=R(q); ml=m['V']*np.array(m['tr'][3:6])@Rl.T+np.array(m['tr'][:3]); Vw=ml@Rm.T+hm; Vl=(Vw-hm)@Ra; f=lambda x:x@Rl.T@Rm.T@Ra
-        TT=np.concatenate([f(m['T'][:,:3]),m['T'][:,3:]],1); extra.append((nm,Vl,f(m['N']),TT,m,Vw-hm+ha))
+        nm=accroche; q=m['tr'][6:]; Rl=R(q); ml=m['V']*np.array(m['tr'][3:6])@Rl.T+np.array(m['tr'][:3]); Vw=ml@Rm.T+hm; dep=transfo(sk)[3]['bone Head'][3]; Vl=(Vw+dep-ha)@Ra; f=lambda x:x@Rl.T@Rm.T@Ra
+        TT=np.concatenate([f(m['T'][:,:3]),m['T'][:,3:]],1); extra.append((nm,Vl,f(m['N']),TT,m,Vw+dep))
     out=b'SMF1\0\0\0\0'+P('<4I',203,len(noms_mat),0,0)[:12]+a[20:24]
     out=a[:24]; sh=b''.join(P('<I',len(n))+n.encode() for n in noms_mat); out+=bloc(b'SHDR',sh)
     allv=np.concatenate([V]+[e[5] for e in extra]); out+=bloc(b'BBOX',P('<6f',*allv.min(0),*allv.max(0)))

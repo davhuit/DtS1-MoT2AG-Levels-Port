@@ -54,7 +54,9 @@ def main(e,s):
         t['props']=pr
         k=[k for k in DEBOUT if k in r['cls']][0]; i=n.get(k,0); n[k]=i+1
         an=POSE.get(J.get('Animation name')) or DEBOUT[k][i%len(DEBOUT[k])]
-        if J.get('Animation name') in ASSIS: an=ASSIS[J['Animation name']]
+        if J.get('Animation name') in ASSIS:
+            z=ASSIS[J['Animation name']]; an=z[0]
+            if len(z)>1: asseoir(t,z); print(t['nom'],[round(x,1) for x in r['pos']],'->',[round(x,1) for x in t['pos']],an)
         t['job']=job['job']; t['jh']=job['jh']; t['jph']=job['jph']
         t['jp']=[(a[0],a[1],a[2],a[3],an if a[3]=='Animation name' else a[4]) for a in job['jp']]
         out.append(t); 
@@ -75,5 +77,19 @@ def main(e,s):
     for x in out: y,q=L.ent(b,q); assert y['nom']==x['nom'] and y['raw']==fiche(x)
     assert q==len(b); print('relecture ok',[r['job'] and [(x[3],x[4]) for x in r['jp']] for r in [job]])
 FEMME='LieutenantFemale' # l'infirmiere d'Alekhine peut sortir avec un brassard nazi
-ASSIS={'Relaxed_Act_Sitting_Idle':'Custom_Sit_Table_Read:can_fiber=false','Act_Sit_ChairElbow':'Custom_Sit_Chair1 : can_fiber = false','Act_Ludoed_SitPood':'Custom_Sit_Chair1 : can_fiber = false','Relaxed_Talk_3':'Custom_Talk_Board1'}
+# pose MoT -> (pose Alekhine, bassin MoT (x,y,z), lacet MoT, bassin Alekhine, lacet Alekhine) ; mesures lues dans les animations des deux jeux
+ASSIS={'Relaxed_Act_Sitting_Idle':('Custom_Sit_Table_Idle : can_fiber=false',(.16,6.16,5.56),-2.5,(-6.0,6.21,-1.91),.5),
+ 'Act_Sit_ChairElbow':('Custom_Sit_Sofa_Armrest : can_fiber=false',(.29,6.59,-.04),1.5,(-.1,5.96,7.31),-1.4),
+ 'Act_Ludoed_SitPood':('Custom_Sit_Chair2 : can_fiber=false',(-.18,6.07,3.88),17.6,(.04,5.97,7.16),-2.1),
+ 'Act_Rasplata_Reading':('Custom_Sit_Table_Read:can_fiber=false',(-.02,7.1,1.64),3.5,(-6.0,6.21,-1.91),-1.9),
+ 'Act_Hotel_Gillet':('Custom_Bathe_Hands',(-.29,9.63,-.89),-7.3,(-.79,10.01,-3.99),20.5),
+ 'Act_ProjectY_TuningDevice1':('Custom_AdjustDevice',(-.7,9.45,-.29),5.7,(.21,9.91,-.42),-1.5),'Relaxed_Talk_3':('Custom_Talk_Board1',)}
+SOL={'Scientist15':26.0}
+def tourne(q,v): # rotation autour de la verticale
+    x,y,z,w=q; a=1-2*(y*y+z*z); b=2*(x*z+y*w); return (a*v[0]+b*v[2],v[1],-b*v[0]+a*v[2])
+def asseoir(t,A):
+    import math
+    an,bm,lm,ba,la=A; q=t['q']; P=t['pos']; h=tourne(q,bm); bassin=[P[i]+h[i] for i in range(3)]
+    d=math.radians(la-lm)/2; y,w=q[1],q[3]; q2=(0.,y*math.cos(d)+w*math.sin(d),0.,w*math.cos(d)-y*math.sin(d)) # meme face
+    g=tourne(q2,ba); sol=SOL.get(t['nom'],P[1]); t['pos']=(bassin[0]-g[0],min(max(bassin[1]-g[1],sol-.2),sol+.2),bassin[2]-g[2]); t['q']=q2
 if __name__=='__main__': main(sys.argv[1],sys.argv[2])
