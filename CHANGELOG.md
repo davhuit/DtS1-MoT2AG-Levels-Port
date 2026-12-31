@@ -12,7 +12,7 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 ## 2026-12-31: first lightmaps
 
 - The 13 extra doors and the open airlock doors are tested and work.
-- MoT's lightmap list is now fully read: the 105 entries are 51 room lightmaps and 54 small shadow textures.
+- MoT's lightmap list is now fully read: the 105 entries are 54 lightmaps and 51 small companion textures.
 - The converter works out, point by point, how much light MoT puts on a wall, takes away what our lamps already give there, and stores
   the rest as the grey map Alekhine's Gun expects. The room models carried over from MoT already have the second set of texture
   coordinates this needs.
