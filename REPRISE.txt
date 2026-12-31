@@ -180,7 +180,7 @@ Niveaux deja exportes : Bureau, Bureau with Billard Table from MoT, ProjectY (et
 - 18:14 : ProjectY_portes3.slp VALIDE par l'utilisateur. Suite : essai lightmaps sur UNE piece.
 
 
-31/12 18:20 - LIGHTMAPS, premier essai : ProjectY_lightmap1.slp (PAS ENCORE TESTE), couloir bleu seulement (korydor01_1 et 01_2).
+31/12 18:20 - LIGHTMAPS, premier essai : ProjectY_lightmap1.slp (PAS ENCORE TESTE), couloir MARRON du haut seulement (korydor01_1 et 01_2, celui avec la rambarde d'escalier ; le couloir BLEU est korydor02_*). Reference MoT : _vieux\video_mot2\couloir_marron.jpg
 Repli si ca plante : ProjectY_portes3.slp (version validee).
 - Outil : source_slp\lightmaps.py entree.slp sortie.slp dossier_tga motif (+ salle.py, y2.py). Les TGA vont dans Editor\Lightmaps\ProjectY.
 - MoT : les 105 entrees SPTL = 51 lightmaps + 54 petites ombres (_sm) ; tout est lu. Rendu MoT = texture x lightmap x 2.

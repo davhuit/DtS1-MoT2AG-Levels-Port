@@ -16,13 +16,13 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 - The converter works out, point by point, how much light MoT puts on a wall, takes away what our lamps already give there, and stores
   the rest as the grey map Alekhine's Gun expects. The room models carried over from MoT already have the second set of texture
   coordinates this needs.
-- First try on a single place, the blue corridor and its airlocks. On paper, the average difference with MoT's light there drops from
+- First try on a single place, the brown upper corridor around the stairs. On paper, the average difference with MoT's light there drops from
   0.13 to 0.03 for the first half and from 0.13 to 0.05 for the second (0 is identical, 1 is black against white).
 - Known limit: a grey map can only darken. Rooms where MoT is brighter than our ambient light (grey corridors, stairs) will need
   a brighter ambient as well.
 - Next: check the corridor in game, then convert the other rooms.
 
-![The blue corridor's lightmaps: Moment of Truth on the left, converted for Alekhine's Gun on the right](docs/mot2ag/lightmap-corridor.jpg)
+![The brown corridor's lightmaps: Moment of Truth on the left, converted for Alekhine's Gun on the right](docs/mot2ag/lightmap-corridor.jpg)
 
 ## 2026-12-30: VisAreas, lights and doors
 
