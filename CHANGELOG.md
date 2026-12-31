@@ -9,6 +9,22 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
 ![MoT's characters in Alekhine's Gun](docs/mot2ag/characters-ingame.jpg)
 
+## 2027-01-01: tour of the outfits and ladders
+
+![Soldier outfit, green walls and platform, climbing the ladder, stuck behind the railing](docs/mot2ag/ladder-tour.jpg)
+
+- **Tested in game, and it works:** the player starts as a scientist, a soldier's uniform now shows MoT's clothes, and the upper walls of the
+  big hall are pale green like in MoT. The two ladders of the cyclotron platform can be climbed up and down.
+- **White screen when changing clothes (fixed, to be tested):** in the brown corridor, the camera rose just above the top of the VisArea,
+  which stopped 1.2 units below the real ceiling. Outside every area the game only draws the background colour, which was almost white.
+  The area now goes above the ceiling, and the background colour is black.
+- **Stuck at the bottom of the inner ladder (fixed, to be tested):** the player landed on the wrong side of the railing (last picture).
+  An invisible wall now stands behind the railing there.
+- Known limit: Alekhine's Gun makes the player let go of a ladder near the bottom, and its own ladders are all at least 28.7 units high.
+  These two are only 23.2 high, so the player lets go right after stepping down from the platform and drops the last part.
+- The control room window does not break when shot: that is normal, it cannot be broken in MoT either.
+- Still to be tested: the laboratory windows and the third ladder.
+
 ## 2026-12-31: lightmaps
 
 - The 13 extra doors and the open airlock doors are tested and work.
@@ -50,15 +66,15 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
   ![MoT's characters on Alekhine's Gun skeleton, preview drawn by the converter](docs/mot2ag/characters-mot.jpg)
 
-- **Pale green light in the big hall (to be tested):** MoT's baked light is slightly green there, and Alekhine's Gun only reads grey shadow
+- **Pale green light in the big hall (tested in game):** MoT's baked light is slightly green there, and Alekhine's Gun only reads grey shadow
   maps. Measured on both videos, our walls had about 8% too much red. The three wall and ceiling textures used only in that hall now
   carry the tint, so characters and objects keep their own colours.
 
-- **The player's disguises (to be tested):** when the player takes a uniform, he now wears MoT's clothes (soldier, officer, scientist)
+- **The player's disguises (soldier tested in game):** when the player takes a uniform, he now wears MoT's clothes (soldier, officer, scientist)
   instead of the ones from Alekhine's Gun. His head, eyes and facial expressions are still those of Alekhine's Gun: only the clothes
   change.
 
-  The player also starts the level dressed as a scientist, like in MoT (to be tested). Guards do not recognise this disguise yet: that
+  The player also starts the level dressed as a scientist, like in MoT (tested in game). Guards do not recognise this disguise yet: that
   comes with the zones and routines.
 
   ![Soldier, officer and scientist outfits for the player, preview drawn by the converter](docs/mot2ag/player-outfits.jpg)
