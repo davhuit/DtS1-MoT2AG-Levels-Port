@@ -28,7 +28,7 @@ def main(src,dst,out,motif,T=512):
         print('%-28s <- %-28s %.2f (2e %.2f) zones %s amb %s gris moy %.2f sature %.0f%% ; ecart a MoT avant %.3f apres %.3f'%(nom,r[0][1],r[0][0],r[1][0],[x['name'].decode() for x in zz],np.round(a,2),g[ok].mean(),100*(g[ok]>=1).mean(),av.mean(),er.mean()))
         im=(g*255+.5).astype('u1'); h=struct.pack('<BBBHHBHHHHBB',0,0,2,0,0,0,0,0,T,T,24,0x20); open(f'{out}/{ln}.tga','wb').write(h+np.repeat(im[...,None],3,2).tobytes())
         Image.fromarray(im).save(f'/tmp/prev_{ln}.png'); s=ln.encode()+b'\0'
-        edits.append((o+40,struct.pack('<IBIH',fl|8,0,1,len(s))+s)); noms.append(s)
+        edits.append((o+40,struct.pack('<IBIH',fl|8,0,1,len(s))+s+struct.pack('<I',0))); noms.append(s)  # u32 final = indice de la Lightmap dans la liste
     for o,x in reversed(edits): b[o:o+9]=x
     t=open('/tmp/slp/Level02_Mole.slp','rb').read(); q=t.find(b'hotel_indoor_nomer03Lightmap\0')+29; queue=bytearray(t[q:q+85]); struct.pack_into('<II',queue,0,T,T)
     pm=struct.pack('<I',len(noms))+b''.join(struct.pack('<IH',0x107,len(s))+s+queue for s in noms)

@@ -18,6 +18,8 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
   coordinates this needs.
 - First try on a single place, the brown upper corridor around the stairs. On paper, the average difference with MoT's light there drops from
   0.13 to 0.03 for the first half and from 0.13 to 0.05 for the second (0 is identical, 1 is black against white).
+- First file: the editor froze while loading it. Every object with a lightmap needs one more number after the lightmap's name, and ours
+  did not have it. Fixed in a second file, to be tested.
 - Known limit: a grey map can only darken. Rooms where MoT is brighter than our ambient light (grey corridors, stairs) will need
   a brighter ambient as well.
 - Next: check the corridor in game, then convert the other rooms.
