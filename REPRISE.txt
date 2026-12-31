@@ -228,3 +228,9 @@ Repli si ca plante : ProjectY_portes3.slp (version validee).
   propriete 0x1f, bit 22, LE MEME BIT DANS MoT ET ALEKHINE) sa collision n'existe plus des qu'on change de zone. MoT l'a sur 56 objets : 34 portes + 22 autres (4 cyclotrons, cables, tubes...).
   0x4000000 = CastReflection (et pas IntersectPortal comme ecrit plus haut). source_slp\cheval.py recopie le drapeau. A TESTER : ProjectY_passerelle1.slp (= vapeur1 + ces 22 drapeaux), exporter.
   A FAIRE POUR TOUS LES NIVEAUX : recopier ce drapeau. Les reparations de cyclotron2/3/4.SMF restent en place (sans danger, defauts reels mais pas la cause).
+- 21:28 : ProjectY_passerelle1.slp VALIDE (video OBS 2026-12-31_21-25-56) : tour complet de la passerelle du cyclotron sans tomber. La cause etait bien le drapeau IntersectPortal. C'est la version de reference.
+  Dans le .SWD d'Alekhine, ce drapeau est le bit 0x4000 (56 objets : controle a faire apres un export).
+- 21:35 : ProjectY_cyclotron1.slp (A TESTER, exporter) = passerelle1 + lightmaps des 4 cyclotrons et de lab_railroad (54 images de MoT sur 54 utilisees), grande salle remontee a x1,6 comme les autres pieces.
+  Chaine complete : lightmaps.py portes3 -> a.slp (motif (laboratory_.*|cyclotron\d|lab_railroad), ambiance.json) ; vapeur.py a -> b ; cheval.py b -> sortie.
+  Lien des lightmaps : u32 en +53 = NOMBRE d'images de l'objet (1 = couleur seule, 2 = couleur + _sm), indice en +57.
+  Retour en arriere : ProjectY_passerelle1.slp + TGA de _vieux\lightmaps_claires.zip dans Editor\Lightmaps\ProjectY.

@@ -25,7 +25,6 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 - Known limit: a grey map can only darken. Rooms where MoT is brighter than our ambient light (grey corridors, stairs) will need
   a brighter ambient as well.
 - All 49 room pieces of the level are now converted. MoT's map says exactly which lightmap belongs to which room, so nothing is guessed.
-  The cyclotron itself is not done yet.
 - First tour with all of them: wrong shadows everywhere. Every room was showing the brown corridor's lightmap, because the editor keeps
   its old packed images unless a lightmap is marked as "not packed yet". Ours are now always marked that way.
 - **Second tour: the soft shadows are in the right place in the whole level**, stairs, offices, laboratories and the big hall included.
@@ -34,6 +33,8 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
   match. On paper the average difference with MoT goes from about 0.13 to 0.05. In game, the blue corridors, stairs and
   airlocks are now very close to MoT, and the character does not look too bright. The big hall is still a little darker: it was raised
   less on purpose, until the cyclotron gets its own lightmaps.
+- The four parts of the cyclotron and one last object now have their lightmaps too: all 54 images from MoT are in use, and the big hall is
+  raised to MoT's light like the other rooms. To be tested in game.
 - **Steam:** MoT's 15 steam jets are added, 11 of them in the two decontamination airlocks. Both games use the same smoke
   texture, but the editor refused MoT's effect files: their format is one version older. They are now converted.
   **Tested in game: the steam works.**
@@ -222,6 +223,6 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
 ## Still to do
 
-- Lightmaps for the cyclotron, sounds (129) and music.
+- Glowing lampshades, sounds (129) and music.
 - Guards, waypoints, anchors, objectives and mission scripts.
 - Drivable vehicles do not exist in Alekhine's Gun, so missions that need them would have to be reworked.

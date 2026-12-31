@@ -8,17 +8,17 @@ def charge(t):
     return {os.path.basename(f)[:-14]:np.asarray(Image.open(f).convert('RGB').resize((t,t),Image.BOX)).astype(float)/255 for f in sorted(glob.glob('/tmp/lm/*Lightmap_0.png'))}
 def main(src,dst,out,motif,amb=None,T=512):
     AMB=json.load(open(amb)) if amb else {}   # zone -> facteur d'ambiance (ambiance.py)
-    LM=charge(T); fs={os.path.basename(f)[:-4].lower():f for f in glob.glob('/tmp/smf/ProjectY/*')}
+    LM=charge(T); fs={os.path.basename(f)[:-4].lower():f for f in glob.glob('/tmp/smf/ProjectY/*')+glob.glob('/tmp/hall/[cl]*')}
     Z=motzones(open('/tmp/slp/visa.bin','rb').read()); d=bytearray(open(src,'rb').read()); os.makedirs(out,exist_ok=True)
     B={t:(p,n) for t,p,n in blocs(bytes(d))}; p,n=B[b'HSRB']; b=bytearray(d[p+8:p+8+n]); edits=[]; noms=[]; vus={}
-    # lien exact pose -> lightmap, lu dans la carte de MoT (indice i32 en +57 apres le nom du modele, fanion u32 = 2 en +53)
+    # lien exact pose -> lightmap, lu dans la carte de MoT (indice i32 en +57 apres le nom du modele, nombre d'images u32 en +53)
     c=bloc(F,b'HSRB'); sp=bloc(F,b'SPTL'); NL=[]; pp=16; LIEN=[]
     for _ in range(u(sp,4)):
         NL.append(re.search(rb'(laboratory_\w+?Lightmap(?:_sm)?|\w+)\0',sp[pp+8:pp+120]).group(1).decode()); pp+=8+u(sp,pp+4)
     for m in re.finditer(rb'models:([ -~]{3,100})\.smf\0',c,re.I):
         e=m.end()
-        if u(c,e+53)==2: LIEN.append((m.group(1).split(b'\\')[-1].decode().lower(),struct.unpack_from('<3f',c,e+13),NL[u(c,e+57)]))
-    for m in re.finditer(rb'(laboratory_[ -~]{2,60})\.smf\0',b,re.I):
+        if u(c,e+53)>=1: LIEN.append((m.group(1).split(b'\\')[-1].decode().lower(),struct.unpack_from('<3f',c,e+13),NL[u(c,e+57)]))
+    for m in re.finditer(rb'(?:[ -~]*\\)?([\w-]{3,60})\.smf\0',b,re.I):
         nom=m.group(1).decode(); 
         if nom.lower() not in fs or not re.fullmatch(motif,nom.lower()): continue
         e=m.end(); off=min((0,1),key=lambda o:abs(sum(x*x for x in struct.unpack_from('<4f',b,e+o+24))-1)); o=e+off
