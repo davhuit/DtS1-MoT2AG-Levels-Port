@@ -50,6 +50,14 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
   ![MoT's characters on Alekhine's Gun skeleton, preview drawn by the converter](docs/mot2ag/characters-mot.jpg)
 
+- **Reflections, glass, mirrors and ladders (to be tested):**
+  - MoT's 25 room reflection images are placed and linked to the same 53 objects as in MoT. Alekhine's Gun computes reflections
+    in a different way and MoT's default strength was not found, so the strength is a first guess that may need adjusting.
+  - 60 panes of glass are marked as breakable, the way Alekhine's Gun marks its own.
+  - The 9 mirrors and one-way windows were plain grey. Alekhine's Gun no longer has MoT's real mirrors, so they now show a fixed image
+    of the room: characters will not be seen in them.
+  - The 3 ladders of the cyclotron use Alekhine's Gun's own ladder object.
+  - The 2 glasses and 2 plates are there as scenery only: they cannot be picked up and thrown like in MoT.
 - **Necks (fixed, to be tested):** some necks were too long and twisted badly. Head and neck now keep MoT's own length, and the neck bends
   like the ones of Alekhine's Gun.
 
@@ -251,7 +259,5 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
 ## Still to do
 
-- Reflections, one-way mirrors, breakable glass, a few glasses and plates. Ladders: Alekhine's Gun no longer has MoT's ladder function,
-  so another way has to be found.
 - Character routines: patrols, waypoints, anchors, objectives and mission scripts.
 - Drivable vehicles do not exist in Alekhine's Gun, so missions that need them would have to be reworked.
