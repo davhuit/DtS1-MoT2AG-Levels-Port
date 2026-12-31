@@ -37,7 +37,7 @@ def main(src,dst,out,motif,T=512):
         Image.fromarray(im).save(f'/tmp/prev_{ln}.png'); s=ln.encode()+b'\0'
         edits.append((o+40,struct.pack('<IBIH',fl|8,0,1,len(s))+s+struct.pack('<I',0))); noms.append(s)  # u32 final = indice de la Lightmap dans la liste
     for o,x in reversed(edits): b[o:o+9]=x
-    t=open('/tmp/slp/Level02_Mole.slp','rb').read(); q=t.find(b'hotel_indoor_nomer03Lightmap\0')+29; queue=bytearray(t[q:q+85]); struct.pack_into('<II',queue,0,T,T)
+    t=open('/tmp/slp/Level02_Mole.slp','rb').read(); q=t.find(b'hotel_indoor_nomer03Lightmap\0')+29; queue=bytearray(t[q:q+85]); struct.pack_into('<II',queue,0,T,T); struct.pack_into('<H',queue,77,0xffff)  # page ffff = pas encore rangee : force l'editeur a refaire les Lightmaps\\*.dds a l'export
     pm=struct.pack('<I',len(noms))+b''.join(struct.pack('<IH',0x107,len(s))+s+queue for s in noms)
     res=bytes(d[:8])
     for t_,p_,n_ in blocs(bytes(d)):

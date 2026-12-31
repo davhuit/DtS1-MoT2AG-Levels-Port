@@ -7,9 +7,9 @@ Newest first. Still an experiment: nothing to download yet.
 All code and analysis are done by Claude (Anthropic's AI assistant). Hiei- had the idea and does all the testing
 in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
-![Moment of Truth on the left, Alekhine's Gun with the first lightmaps on the right](docs/mot2ag/lightmaps-corridor-ingame.jpg)
+![In each pair, Moment of Truth on the left and Alekhine's Gun with its lightmaps on the right](docs/mot2ag/lightmaps-all-rooms.jpg)
 
-## 2026-12-31: first lightmaps
+## 2026-12-31: lightmaps
 
 - The 13 extra doors and the open airlock doors are tested and work.
 - MoT's lightmap list is now fully read: the 105 entries are 54 lightmaps and 51 small companion textures.
@@ -25,7 +25,19 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 - Known limit: a grey map can only darken. Rooms where MoT is brighter than our ambient light (grey corridors, stairs) will need
   a brighter ambient as well.
 - All 49 room pieces of the level are now converted. MoT's map says exactly which lightmap belongs to which room, so nothing is guessed.
-  This version is still to be tested in game. The cyclotron itself is not done yet.
+  The cyclotron itself is not done yet.
+- First tour with all of them: wrong shadows everywhere. Every room was showing the brown corridor's lightmap, because the editor keeps
+  its old packed images unless a lightmap is marked as "not packed yet". Ours are now always marked that way.
+- **Second tour: the soft shadows are in the right place in the whole level**, stairs, offices, laboratories and the big hall included.
+- Still darker than MoT in several places (blue corridors, laboratories, some stairs). That is next.
+- **Falling through the floor:** on the metal walkway around the cyclotron, a few steps after the stairs, the player fell through the grating,
+  three times out of three. The mistake is in MoT's own model: on that side, three corners of the invisible floor sit as low as its
+  underside, so the floor has no thickness there. The corners are raised and the thin gaps between the four parts of the cyclotron are
+  covered. Still to be tested in game.
+
+![The first room with lightmaps: Moment of Truth on the left, Alekhine's Gun on the right](docs/mot2ag/lightmaps-corridor-ingame.jpg)
+
+![Falling through the walkway](docs/mot2ag/walkway-fall.jpg)
 
 ![The brown corridor's lightmaps: Moment of Truth on the left, converted for Alekhine's Gun on the right](docs/mot2ag/lightmap-corridor.jpg)
 

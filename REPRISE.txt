@@ -197,3 +197,15 @@ Repli si ca plante : ProjectY_portes3.slp (version validee).
 - 18:58 : ProjectY_lightmap3.slp = LES 49 SALLES (A TESTER). Lien exact pose -> lightmap lu dans HSRB de MoT : apres le nom du modele, u32 = 2 en +53 puis indice SPTL en +57 (et l'ombre _sm en +65).
   lm2.py extrait les 54 lightmaps couleur. Pas encore faits : cyclotron2 et cyclotron3 (Cyclotron02/03Lightmap).
 - Camera au stick droit qui ralentit par moments (signale par l'utilisateur a 18:54) : pas un lag (107 a 121 images/s). Cause non trouvee.
+- 19:03 : camera au stick droit : PAS de changement. Mesuree sur la video d'hier et celles du jour : meme vitesse, meme acceleration (~0,4 largeur d'ecran/s au depart, plus du double apres 1 s), 120 images/s les deux jours. C'est le comportement normal du jeu.
+  Alekhine n'a aucun reglage de sensibilite de la manette. DEMANDE DE L'UTILISATEUR, plus tard : ajouter une option de vitesse de camera (sans modifier AlekhinesGun.exe sur le disque).
+  Pistes : manette = XInputGetState appele en 0x871a4a (objet manette pointe par 0xbce380), zone morte du stick droit en 0x871b0e. Trouver ou l'acceleration est calculee.
+- 19:10 : ProjectY_lightmap3.slp RATE en jeu (video OBS 2026-12-31_19-05-29) : toutes les salles avaient les ombres du couloir marron, l'editeur n'avait pas refait Levels\ProjectY\Lightmaps\000.dds.
+  Regle de l'editeur : il ne refait les pages que si une entree PMTL a la page 0xffff (u16, 8 octets avant la fin de l'entree) ou si un NNN.dds manque. lightmaps.py ecrit maintenant ffff partout.
+  A TESTER : ProjectY_lightmap4.slp. Preuve d'un bon export dans editor.log : "Packing N lightmaps" (environ 25 pages), et 000.dds, 001.dds... dans Levels\ProjectY\Lightmaps.
+- 19:22 : ProjectY_lightmap4.slp VALIDE en jeu (video OBS 2026-12-31_19-14-21, planches _vieux\video_lm4) : 49 lightmaps au bon endroit dans tout le niveau (25 pages dds).
+- 19:40 : CHUTE a travers la passerelle du cyclotron (2:42, 2:55, 3:08 de cette video). Cause : defaut du modele de MoT, 3 coins du dessus de la collision de cyclotron2 (et de cyclotron3) sont a la hauteur du
+  dessous, epaisseur nulle cote est. Repare par source_slp\passerelle.py (coins remontes, fentes entre les morceaux bouchees), cyclotron2/3/4.SMF remplaces dans Alekhine's Gun\Models\Indoor\Devices\lab
+  (fichiers ajoutes par nous). Originaux : _vieux\hall. Pas besoin d'exporter. A TESTER.
+  Format CMID (fin de CSHP) : u32 taille, u32 nombre de faces, u8 0, puis 1 octet de matiere par face.
+- A faire ensuite : pieces trop sombres (couloirs bleus, escaliers, labos) : monter l'ambiance des zones et refaire le gris ; lightmaps des cyclotrons 2 et 3.
