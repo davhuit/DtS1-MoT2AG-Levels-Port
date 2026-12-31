@@ -190,3 +190,10 @@ Repli si ca plante : ProjectY_portes3.slp (version validee).
 - .slp : bloc PMTL entre SSIM et FNIL ; objet : drapeau |8, octet 0, u32 1, nom.
 - Pour toutes les salles : calcul deja fait a blanc (49 poses). A confirmer : cab2, cab1, reaktor07, supportroom, lestnica02 et lockerroom (plusieurs lightmaps possibles, chercher le lien dans le SWD de MoT).
 - Limite : le gris ne depasse pas 1, donc pieces a ambiance basse encore plus sombres que MoT (korydor02_*, escaliers) : ambiance a revoir.
+- 18:52 : ProjectY_lightmap1.slp BLOQUAIT l'editeur au chargement (4 octets oublies) -> range dans _vieux. A TESTER : ProjectY_lightmap2.slp.
+  Format objet : drapeau |8, octet 0, u32 nombre, noms, PUIS u32 = indice de la Lightmap dans la liste (0, ou ffffffff s'il n'y a que des _SM). Ce u32 n'existe que si le drapeau 8 est mis.
+  Le jeu tourne toujours avec portes3 (export de 18:10) tant que lightmap2 n'est pas exporte.
+- 18:54 : ProjectY_lightmap2.slp VALIDE en jeu (video OBS 2026-12-31_18-52-09, planche _vieux\video_lm2\z.jpg) : ombre de la rambarde sur le mur, ombres autour des portes, recoins sombres, comme dans MoT.
+- 18:58 : ProjectY_lightmap3.slp = LES 49 SALLES (A TESTER). Lien exact pose -> lightmap lu dans HSRB de MoT : apres le nom du modele, u32 = 2 en +53 puis indice SPTL en +57 (et l'ombre _sm en +65).
+  lm2.py extrait les 54 lightmaps couleur. Pas encore faits : cyclotron2 et cyclotron3 (Cyclotron02/03Lightmap).
+- Camera au stick droit qui ralentit par moments (signale par l'utilisateur a 18:54) : pas un lag (107 a 121 images/s). Cause non trouvee.

@@ -10,6 +10,13 @@ def main(src,dst,out,motif,T=512):
     LM=charge(T); fs={os.path.basename(f)[:-4].lower():f for f in glob.glob('/tmp/smf/ProjectY/*')}
     Z=motzones(open('/tmp/slp/visa.bin','rb').read()); d=bytearray(open(src,'rb').read()); os.makedirs(out,exist_ok=True)
     B={t:(p,n) for t,p,n in blocs(bytes(d))}; p,n=B[b'HSRB']; b=bytearray(d[p+8:p+8+n]); edits=[]; noms=[]; vus={}
+    # lien exact pose -> lightmap, lu dans la carte de MoT (indice i32 en +57 apres le nom du modele, fanion u32 = 2 en +53)
+    c=bloc(F,b'HSRB'); sp=bloc(F,b'SPTL'); NL=[]; pp=16; LIEN=[]
+    for _ in range(u(sp,4)):
+        NL.append(re.search(rb'(laboratory_\w+?Lightmap(?:_sm)?|\w+)\0',sp[pp+8:pp+120]).group(1).decode()); pp+=8+u(sp,pp+4)
+    for m in re.finditer(rb'models:([ -~]{3,100})\.smf\0',c,re.I):
+        e=m.end()
+        if u(c,e+53)==2: LIEN.append((m.group(1).split(b'\\')[-1].decode().lower(),struct.unpack_from('<3f',c,e+13),NL[u(c,e+57)]))
     for m in re.finditer(rb'(laboratory_[ -~]{2,60})\.smf\0',b,re.I):
         nom=m.group(1).decode(); 
         if nom.lower() not in fs or not re.fullmatch(motif,nom.lower()): continue
@@ -19,7 +26,7 @@ def main(src,dst,out,motif,T=512):
         r=[]
         for l,L in LM.items():
             g=L.mean(-1); mm=g>.04; r.append(((mm&K).sum()/(mm|K).sum()+np.corrcoef(np.minimum(2*g[K],1),g0)[0,1],l))
-        r.sort(reverse=True); L=2*LM[r[0][1]]
+        r.sort(reverse=True); vrai=[l for n_,p_,l in LIEN if n_==nom.lower() and max(abs(p_[i]-pos[i]) for i in range(3))<.5]; assert len(vrai)==1,(nom,vrai); r=[x for x in r if x[1]+'Lightmap'==vrai[0]]+[r[0]]; L=2*LM[r[0][1]]
         c=w.mean(0); zz=[a for a,*_ in Z if all(min(v[i] for v in a['bsp']['V'])-3<=c[i]<=max(v[i] for v in a['bsp']['V'])+3 for i in range(3))]
         a=np.array([x/255 for x in zz[0]['amb'][:3]][::-1]); R=L-L_; g=np.clip((R*a).sum(-1)/(a*a).sum(),0,1)
         ok=K&(L.mean(-1)>.06); idx=distance_transform_edt(~ok,return_indices=True)[1]; g=g[idx[0],idx[1]]

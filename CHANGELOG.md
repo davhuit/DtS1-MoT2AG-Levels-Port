@@ -7,9 +7,9 @@ Newest first. Still an experiment: nothing to download yet.
 All code and analysis are done by Claude (Anthropic's AI assistant). Hiei- had the idea and does all the testing
 in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
-![EXIT door: Moment of Truth, then Alekhine's Gun](docs/mot2ag/exit-now.jpg)
+![Moment of Truth on the left, Alekhine's Gun with the first lightmaps on the right](docs/mot2ag/lightmaps-corridor-ingame.jpg)
 
-## 2026-12-31: first lightmaps (not tested in game yet)
+## 2026-12-31: first lightmaps
 
 - The 13 extra doors and the open airlock doors are tested and work.
 - MoT's lightmap list is now fully read: the 105 entries are 51 room lightmaps and 54 small shadow textures.
@@ -19,10 +19,13 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 - First try on a single place, the brown upper corridor around the stairs. On paper, the average difference with MoT's light there drops from
   0.13 to 0.03 for the first half and from 0.13 to 0.05 for the second (0 is identical, 1 is black against white).
 - First file: the editor froze while loading it. Every object with a lightmap needs one more number after the lightmap's name, and ours
-  did not have it. Fixed in a second file, to be tested.
+  did not have it. Fixed in a second file, which loads and exports normally.
+- **Tested in game, and it works:** the shadow of the stair railing falls on the wall, door frames have their soft shadow and the corners
+  get dark away from the lamps, like in MoT.
 - Known limit: a grey map can only darken. Rooms where MoT is brighter than our ambient light (grey corridors, stairs) will need
   a brighter ambient as well.
-- Next: check the corridor in game, then convert the other rooms.
+- All 49 room pieces of the level are now converted. MoT's map says exactly which lightmap belongs to which room, so nothing is guessed.
+  This version is still to be tested in game. The cyclotron itself is not done yet.
 
 ![The brown corridor's lightmaps: Moment of Truth on the left, converted for Alekhine's Gun on the right](docs/mot2ag/lightmap-corridor.jpg)
 
@@ -70,6 +73,8 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 - Comparing with fresh MoT screenshots: its soft shadows (behind bookcases, under pipes, above the bulbs) come from 105 precomputed
   lightmaps stored in the map. Porting them is probably the real way to get the same look.
 - Also added: a small launcher for testing, which starts the game straight in a given level.
+
+![EXIT door: Moment of Truth, then Alekhine's Gun](docs/mot2ag/exit-now.jpg)
 
 ![VisAreas (orange) and portals (green and purple) from MoT in the editor](docs/mot2ag/visareas-editor.jpg)
 
@@ -187,6 +192,6 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
 ## Still to do
 
-- Lightmaps for the other rooms, sounds (129) and music.
+- Lightmaps for the cyclotron, sounds (129) and music.
 - Guards, waypoints, anchors, objectives and mission scripts.
 - Drivable vehicles do not exist in Alekhine's Gun, so missions that need them would have to be reworked.
