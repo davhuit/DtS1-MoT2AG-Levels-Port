@@ -24,6 +24,9 @@ def officiels(f):
         except Exception: break
         R.append(r)
     return R
+# packs d'armes de MoT ; Alekhine n'a ni Garand ni carabine M1 : Thompson a la place
+PACKS=[('Machingunner','ThompsonM1',45,'',0),('Rifle','ThompsonM1',45,'',0),('M1Carbine','ThompsonM1',45,'',0),('Officer','',0,'Colt',16)]
+def packs(L_): return P('<III',0x102,len(L_),16)+b''.join(S(n)+S(a)+P('<I',x)+S(b)+P('<I',y)+S('')*18 for n,a,x,b,y in L_)
 DEBOUT={'Soldier':['Custom_HandsBack','Custom_Guard2','Custom_HandSide'],'Scientis':['Custom_HandSide','Custom_CrossedHands','Custom_HandsBack'],'Officer':['Custom_HandsBack','Custom_HandSide'],'Madam':['Custom_HandSide','Custom_HandsBack']}
 POSE={'Relaxed_Idle_Guard':'Custom_Guard2','Relaxed_Idle_GuardLook':'Custom_HandsBack','Relaxed_Act1':'Custom_HandSide'}
 def main(e,s):
@@ -44,8 +47,9 @@ def main(e,s):
             a=list(a)
             if a[3]=='AI_IdleGroup': a[4]=0
             if a[3]=='BlockTakedown': a[4]=0
-            if a[3]=='Glasses': a[4]=(a[4][0],len(out)%2)
-            if a[3]=='EquipmentPack' and not PM['EquipmentPack']: a[4]=''
+            # couvre-chefs comme dans MoT (casque, casquette, calot+masque)
+            if a[3] in('Hat','Glasses','Cap','Hair'): a[4]=(a[4][0],max([PM[c][1] for c in('Caska','Kepka','Furajka') if PM.get(c)]+[0]) if a[3] in('Hat','Glasses') else 0)
+            if a[3]=='EquipmentPack': a[4]=PM['EquipmentPack']; assert a[4]=='' or a[4] in [k[0] for k in PACKS],a[4]
             pr.append(tuple(a))
         t['props']=pr
         k=[k for k in DEBOUT if k in r['cls']][0]; i=n.get(k,0); n[k]=i+1
@@ -53,10 +57,14 @@ def main(e,s):
         if J.get('Animation name') in ASSIS: an=ASSIS[J['Animation name']]
         t['job']=job['job']; t['jh']=job['jh']; t['jph']=job['jph']
         t['jp']=[(a[0],a[1],a[2],a[3],an if a[3]=='Animation name' else a[4]) for a in job['jp']]
-        out.append(t); print(t['nom'],t['tag'],J.get('Animation name'),'->',an)
+        out.append(t); 
     corps=P('<I',len(out))+b''.join(map(fiche,out))
     d=open(e,'rb').read(); res=d[:8]
+    of=open('Level11_LivingTwice.slp','rb').read(); of=[of[p+8:p+8+m] for t,p,m in blocs(of) if t==b'KPQE'][0]
+    assert packs([('pist','',0,'PM',16),('colt','',0,'Colt',16),('hg','ThompsonM1',45,'',0)])==of; print('packs : ecriture identique a l officiel')
     for t,p,m in blocs(d):
+        assert t!=b'KPQE'
+        if t==b'LIFP': k=packs(PACKS); res+=b'KPQE'+P('<I',len(k))+k
         assert t!=b'YTNE','deja des personnages'
         if t==b'PGAT': res+=b'YTNE'+P('<I',len(corps))+corps
         res+=d[p:p+8+m]
