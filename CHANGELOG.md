@@ -45,6 +45,9 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 - **Doors:** the 34 real doors now open and close, each linked to its portal, with MoT's 90 degree angle and automatic closing and the door
   sounds of Alekhine's Gun. Tested on a full tour: they work, including looking through the keyhole and picking a lock, and rooms that were
   out of reach can be visited (toilets, changing room, tiled laboratories).
+- 13 more doors were missing (toilet cubicles, a wooden door in the basement, safes, metal doors): they open inside a single area, without a
+  portal, so the first version had skipped them. They now open too. The four glass doors of the two airlocks are placed open: in MoT a guard
+  walks through them and they never close by themselves.
 - **Lightmaps (started):** MoT's lightmaps can now be extracted. They hold the baked light and soft shadows of each room, in colour.
   Alekhine's Gun only reads grey shadows and multiplies them by the ambient colour of the area, so they need to be converted.
 - Comparing with fresh MoT screenshots: its soft shadows (behind bookcases, under pipes, above the bulbs) come from 105 precomputed
