@@ -34,10 +34,10 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
   match. On paper the average difference with MoT goes from about 0.13 to 0.05. The risk is that furniture and characters get too bright.
 - **Steam:** MoT's 15 steam jets are added, 11 of them in the two decontamination airlocks. Both games use the same effect format and
   the same smoke texture. To be tested in game.
-- **Falling through the floor:** on the metal walkway around the cyclotron, a few steps after the stairs, the player fell through the grating,
-  three times out of three. The mistake is in MoT's own model: on that side, three corners of the invisible floor sit as low as its
-  underside, so the floor has no thickness there. The corners are raised and the thin gaps between the four parts of the cyclotron are
-  covered. Still to be tested in game.
+- **Falling through the floor:** on the metal walkway around the cyclotron, right after the stairs, the player falls through the grating
+  every time. First repair, based on a real flaw in MoT's model (three corners of the invisible floor sit as low as its underside):
+  not enough, still falling at the same spot. Looking at it from above, the stair landing and the walkway are two separate plates with
+  a thin slit between them, and a 15 cm hole in the corner against the railing. The whole joint is now covered. To be tested.
 
 ![The first room with lightmaps: Moment of Truth on the left, Alekhine's Gun on the right](docs/mot2ag/lightmaps-corridor-ingame.jpg)
 

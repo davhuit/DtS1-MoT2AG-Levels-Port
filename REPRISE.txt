@@ -215,3 +215,7 @@ Repli si ca plante : ProjectY_portes3.slp (version validee).
 - 19:50 : ProjectY_vapeur1.slp (A TESTER, exporter) = lightmap5 + les 15 jets de vapeur de MoT (11 dans les deux sas de decontamination, 2 pres du cyclotron, 2 ailleurs). source_slp\vapeur.py : bloc LCTP de MoT -> objets de type 1 du bloc TFFE.
   tube_smoke01/02/03.sef copies dans Alekhine's Gun\Levels\ProjectY (meme format SEFFV001, smokes.dds identique dans les deux jeux). Nom pour les scripts : PS02 (Level.EnableEffect('PS02', false) pour les couper).
   Leurs bruits sont dans SNDS de MoT : steam1_loop.wav x4, steam2_loop.wav x12 (a faire avec les sons).
+- 19:55 : video OBS 2026-12-31_19-37-36 (lightmap5) : lumieres plus claires OK sur les planches (avis de l'utilisateur attendu). CHUTE TOUJOURS LA au meme endroit : la 1re reparation ne suffisait pas.
+  Vraie zone : jonction palier d'escalier / passerelle de cyclotron2 (monde -113, 10, 168) : fente sur toute la largeur + trou de 15 cm dans le coin contre la rambarde.
+  2e reparation (passerelle.py) : 2 dalles par-dessus la jonction, 4 parois cachees enlevees. A TESTER, sans exporter.
+  Si ca tombe encore : le probleme n'est pas un trou -> regarder la taille du corps du joueur entre les rambardes, ou ajouter une boite de collision a part.
