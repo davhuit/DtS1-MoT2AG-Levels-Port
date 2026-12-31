@@ -50,6 +50,12 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
   ![MoT's characters on Alekhine's Gun skeleton, preview drawn by the converter](docs/mot2ag/characters-mot.jpg)
 
+- **The player's disguises (to be tested):** when the player takes a uniform, he now wears MoT's clothes (soldier, officer, scientist)
+  instead of the ones from Alekhine's Gun. His head, eyes and facial expressions are still those of Alekhine's Gun: only the clothes
+  change.
+
+  ![Soldier, officer and scientist outfits for the player, preview drawn by the converter](docs/mot2ag/player-outfits.jpg)
+
 - **Reflections, glass, mirrors and ladders (to be tested):**
   - First tour: the level exports and runs, but the mirrors were still grey and no reflection could be seen. MoT's reflection images are very
     dark, and the mirror's own grey picture covered them. Floors and mirrors now reflect much more, and mirrors have an almost black
@@ -60,8 +66,8 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
     ![Showers in game: first try, then with reflections](docs/mot2ag/mirrors.jpg)
 
   - There is no mission briefing yet, so the level now gives the player a pistol at the start, the same way the official levels do.
-  - **Tested in game: the pistol is there and the mirrors break when shot.** Taking a soldier's uniform works too, but it is still
-    the uniform of Alekhine's Gun, not MoT's. Laboratory windows and ladders are still to be tested.
+  - **Tested in game: the pistol is there and the mirrors break when shot.** Taking a soldier's uniform works too (with the
+    uniform of Alekhine's Gun at that point). Laboratory windows and ladders are still to be tested.
 
     ![Two broken mirrors, one intact, and the player in a soldier's uniform](docs/mot2ag/mirrors-broken.jpg)
   - MoT's 25 room reflection images are placed and linked to the same 53 objects as in MoT. Alekhine's Gun computes reflections
