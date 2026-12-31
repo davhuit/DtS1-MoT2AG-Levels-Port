@@ -59,8 +59,11 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
     ![Showers in game: first try, then with reflections](docs/mot2ag/mirrors.jpg)
 
-  - There is no mission briefing yet, so the level now gives the player a pistol at the start, the same way the official levels do
-    (to be tested). It is needed to try the breakable glass.
+  - There is no mission briefing yet, so the level now gives the player a pistol at the start, the same way the official levels do.
+  - **Tested in game: the pistol is there and the mirrors break when shot.** Taking a soldier's uniform works too, but it is still
+    the uniform of Alekhine's Gun, not MoT's. Laboratory windows and ladders are still to be tested.
+
+    ![Two broken mirrors, one intact, and the player in a soldier's uniform](docs/mot2ag/mirrors-broken.jpg)
   - MoT's 25 room reflection images are placed and linked to the same 53 objects as in MoT. Alekhine's Gun computes reflections
     in a different way and MoT's default strength was not found, so the strength is a first guess that may need adjusting.
   - 60 panes of glass are marked as breakable, the way Alekhine's Gun marks its own.
