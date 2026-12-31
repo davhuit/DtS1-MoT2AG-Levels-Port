@@ -44,11 +44,14 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 - **The real cause of the fall:** it was never a hole. The big hall is split into eight VisAreas, and the walkway crosses from one to the
   next. Objects that do this need a flag called "IntersectPortal"; without it, the game forgets the walkway under the player's feet as
   soon as he enters the next area. MoT stores the same flag, on the same bit, on 56 objects: the 34 doors, which already had it, and 22
-  others, including the four parts of the cyclotron. All of them have it now. To be tested in game.
+  others, including the four parts of the cyclotron. All of them have it now.
+  **Tested in game: a full lap of the walkway without falling.** The script copies this flag for every future level.
 
 ![Left: Moment of Truth. Middle: first lightmaps. Right: brighter version](docs/mot2ag/lights-before-after.jpg)
 
 ![The first room with lightmaps: Moment of Truth on the left, Alekhine's Gun on the right](docs/mot2ag/lightmaps-corridor-ingame.jpg)
+
+![A full lap of the cyclotron walkway](docs/mot2ag/walkway-ok.jpg)
 
 ![Steam in the decontamination airlock](docs/mot2ag/steam.jpg)
 
