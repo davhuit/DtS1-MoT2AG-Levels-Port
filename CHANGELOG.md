@@ -40,6 +40,9 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
   laboratory areas also had the wrong room tone number and are fixed.
 - **Music (to be tested):** the level now plays MoT's own three tracks for this mission (calm, suspicion, alert) at the same volume, instead
   of a track from Alekhine's Gun. Only the calm one can be heard for now: the other two need guards.
+- **Characters (to be tested):** MoT's 72 characters are placed: 33 soldiers, 26 scientists, 8 women and 5 officers, each at the same spot,
+  facing the same way and with the same internal name as in MoT. No routine yet, on purpose: they stand (or sit) in place. Both games
+  describe characters almost the same way. For now they wear the closest outfits found in Alekhine's Gun, not MoT's own models.
 - **Table lamps (to be tested):** the bulb sits inside the lampshade and did not light its outer side. The level now uses its own copy of the
   lamp, whose shade lets the light through.
 - Checked against MoT: all 214 models used by the level have exactly the same shape as in the original game.
@@ -233,6 +236,5 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
 - Reflections, one-way mirrors, breakable glass, a few glasses and plates. Ladders: Alekhine's Gun no longer has MoT's ladder function,
   so another way has to be found.
-- Music.
-- Guards, waypoints, anchors, objectives and mission scripts.
+- Character routines: patrols, waypoints, anchors, objectives and mission scripts.
 - Drivable vehicles do not exist in Alekhine's Gun, so missions that need them would have to be reworked.
