@@ -50,6 +50,10 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
   ![MoT's characters on Alekhine's Gun skeleton, preview drawn by the converter](docs/mot2ag/characters-mot.jpg)
 
+- **Pale green light in the big hall (to be tested):** MoT's baked light is slightly green there, and Alekhine's Gun only reads grey shadow
+  maps. Measured on both videos, our walls had about 8% too much red. The three wall and ceiling textures used only in that hall now
+  carry the tint, so characters and objects keep their own colours.
+
 - **The player's disguises (to be tested):** when the player takes a uniform, he now wears MoT's clothes (soldier, officer, scientist)
   instead of the ones from Alekhine's Gun. His head, eyes and facial expressions are still those of Alekhine's Gun: only the clothes
   change.
@@ -285,6 +289,5 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
 - Doors: the player is sometimes stuck in front of an open door until it is closed and opened again. This bug comes from the original
   Alekhine's Gun; it will be looked at last.
-- The upper walls of the big hall are pale green in MoT and greyish white here.
 - Character routines: patrols, waypoints, anchors, objectives and mission scripts.
 - Drivable vehicles do not exist in Alekhine's Gun, so missions that need them would have to be reworked.
