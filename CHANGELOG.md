@@ -54,6 +54,13 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
   - First tour: the level exports and runs, but the mirrors were still grey and no reflection could be seen. MoT's reflection images are very
     dark, and the mirror's own grey picture covered them. Floors and mirrors now reflect much more, and mirrors have an almost black
     background. Breaking glass and climbing ladders have not been tried yet.
+  - Second tour: **the mirrors now reflect the room** (the shower pipes can be seen), but too dark and too green. Their images are now
+    brighter, less green and smoother (to be tested).
+
+    ![Showers in game: first try, then with reflections](docs/mot2ag/mirrors.jpg)
+
+  - There is no mission briefing yet, so the level now gives the player a pistol at the start, the same way the official levels do
+    (to be tested). It is needed to try the breakable glass.
   - MoT's 25 room reflection images are placed and linked to the same 53 objects as in MoT. Alekhine's Gun computes reflections
     in a different way and MoT's default strength was not found, so the strength is a first guess that may need adjusting.
   - 60 panes of glass are marked as breakable, the way Alekhine's Gun marks its own.
