@@ -54,6 +54,9 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
   instead of the ones from Alekhine's Gun. His head, eyes and facial expressions are still those of Alekhine's Gun: only the clothes
   change.
 
+  The player also starts the level dressed as a scientist, like in MoT (to be tested). Guards do not recognise this disguise yet: that
+  comes with the zones and routines.
+
   ![Soldier, officer and scientist outfits for the player, preview drawn by the converter](docs/mot2ag/player-outfits.jpg)
 
 - **Reflections, glass, mirrors and ladders (to be tested):**
