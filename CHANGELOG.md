@@ -38,6 +38,8 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 - **Sounds (to be tested):** MoT's 129 sounds are placed: machines, steam, dripping water, phones, loudspeaker music, and the room tone of
   each area. Both games use the same sound settings; only the distances had to be converted from game units to metres. Twelve
   laboratory areas also had the wrong room tone number and are fixed.
+- **Music (to be tested):** the level now plays MoT's own three tracks for this mission (calm, suspicion, alert) at the same volume, instead
+  of a track from Alekhine's Gun. Only the calm one can be heard for now: the other two need guards.
 - **Table lamps (to be tested):** the bulb sits inside the lampshade and did not light its outer side. The level now uses its own copy of the
   lamp, whose shade lets the light through.
 - Checked against MoT: all 214 models used by the level have exactly the same shape as in the original game.
