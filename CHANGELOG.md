@@ -9,13 +9,22 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
 ![MoT's characters in Alekhine's Gun](docs/mot2ag/characters-ingame.jpg)
 
-## 2027-01-01: tour of the outfits and ladders
+## 2027-01-01: tour of the outfits, ladders and glass
+
+- **Tested in game: windows break.** The office window, the airlock window and the glass doors of the airlock all shatter when shot, and the
+  guards nearby shoot back. Small flaw: one of the shower mirrors took two bullets without breaking, then broke after reloading the save.
+
+  ![Glass shattering: office, airlock window, airlock door](docs/mot2ag/glass-breaking.jpg)
+
+- **Random crash:** the game closed without any message in the big hall, after reloading a save four times. The cause is not known. Our
+  separate copy of the game may now use 4 GB of memory instead of 2, and the launcher records memory use and crash details, to find out
+  whether memory is to blame (to be tested). The original game file is not changed.
 
 ![Soldier outfit, green walls and platform, climbing the ladder, stuck behind the railing](docs/mot2ag/ladder-tour.jpg)
 
 - **Tested in game, and it works:** the player starts as a scientist, a soldier's uniform now shows MoT's clothes, and the upper walls of the
   big hall are pale green like in MoT. The two ladders of the cyclotron platform can be climbed up and down.
-- **White screen when changing clothes (fixed, to be tested):** in the brown corridor, the camera rose just above the top of the VisArea,
+- **White screen when changing clothes (fixed, tested in game):** in the brown corridor, the camera rose just above the top of the VisArea,
   which stopped 1.2 units below the real ceiling. Outside every area the game only draws the background colour, which was almost white.
   The area now goes above the ceiling, and the background colour is black.
 - **Stuck at the bottom of the inner ladder (fixed, to be tested):** the player landed on the wrong side of the railing (last picture).
@@ -23,7 +32,7 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 - Known limit: Alekhine's Gun makes the player let go of a ladder near the bottom, and its own ladders are all at least 28.7 units high.
   These two are only 23.2 high, so the player lets go right after stepping down from the platform and drops the last part.
 - The control room window does not break when shot: that is normal, it cannot be broken in MoT either.
-- Still to be tested: the laboratory windows and the third ladder.
+- Still to be tested: the third ladder.
 
 ## 2026-12-31: lightmaps
 

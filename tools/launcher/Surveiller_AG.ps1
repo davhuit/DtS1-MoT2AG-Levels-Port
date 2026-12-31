@@ -1,0 +1,47 @@
+# Lance la COPIE d'Alekhine's Gun (jamais l'original) avec 4 Go autorises, note la memoire, et garde les journaux si le jeu se ferme.
+param([string]$Jeu, [string]$Sortie)
+$exe = Join-Path $Jeu 'AlekhinesGun.exe'
+$jour = Get-Date -Format 'yyyy-MM-dd_HH-mm-ss'
+$dos = Join-Path $Sortie $jour
+New-Item -ItemType Directory -Force -Path $dos | Out-Null
+$notes = Join-Path $dos 'resume.txt'
+function Note($t) { Add-Content -LiteralPath $notes -Value $t -Encoding UTF8 }
+# reglage "4 Go" (LARGE_ADDRESS_AWARE) dans l'en-tete de la copie
+try {
+  $b = [IO.File]::ReadAllBytes($exe)
+  $pe = [BitConverter]::ToInt32($b, 0x3c)
+  if ($b[0] -ne 0x4D -or $b[1] -ne 0x5A -or [BitConverter]::ToUInt32($b, $pe) -ne 0x4550) { throw 'en-tete inattendu' }
+  $c = $pe + 22
+  if (($b[$c] -band 0x20) -eq 0) { $b[$c] = [byte]($b[$c] -bor 0x20); [IO.File]::WriteAllBytes($exe, $b) }
+  $relu = [IO.File]::ReadAllBytes($exe)
+  Note ('4 Go autorises : ' + (($relu[$c] -band 0x20) -ne 0))
+} catch { Note ('4 Go : ECHEC ' + $_) }
+$debut = Get-Date
+$p = Start-Process -FilePath $exe -ArgumentList '-console' -WorkingDirectory $Jeu -PassThru
+$null = $p.Handle
+$mem = Join-Path $dos 'memoire.csv'
+Set-Content -LiteralPath $mem -Value 'secondes;reserve_Mo;utilise_Mo' -Encoding ASCII
+$maxV = 0; $maxP = 0
+while (-not $p.HasExited) {
+  try {
+    $p.Refresh()
+    $v = [int]($p.VirtualMemorySize64 / 1MB); $q = [int]($p.PrivateMemorySize64 / 1MB)
+    if ($v -gt $maxV) { $maxV = $v }
+    if ($q -gt $maxP) { $maxP = $q }
+    Add-Content -LiteralPath $mem -Value ('{0};{1};{2}' -f [int]((Get-Date) - $debut).TotalSeconds, $v, $q) -Encoding ASCII
+  } catch { }
+  Start-Sleep -Seconds 2
+}
+Note ('Duree (s) : ' + [int]((Get-Date) - $debut).TotalSeconds)
+try { Note ('Code de sortie : 0x{0:X8}' -f $p.ExitCode) } catch { Note 'Code de sortie : inconnu' }
+Note ('Memoire reservee max (Mo) : ' + $maxV)
+Note ('Memoire utilisee max (Mo) : ' + $maxP)
+$log = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'My Games\AlekhinesGun\dts3.log'
+if (Test-Path -LiteralPath $log) { Copy-Item -LiteralPath $log -Destination $dos }
+Start-Sleep -Seconds 4
+try {
+  $ev = Get-WinEvent -FilterHashtable @{LogName='Application'; ProviderName='Application Error'; StartTime=(Get-Date).AddDays(-7)} -ErrorAction Stop |
+    Where-Object { $_.Message -like '*AlekhinesGun*' } | Select-Object -First 15
+  $ev | ForEach-Object { $_.TimeCreated.ToString('yyyy-MM-dd HH:mm:ss') + "`r`n" + $_.Message + "`r`n" } |
+    Set-Content -LiteralPath (Join-Path $dos 'plantages_windows.txt') -Encoding UTF8
+} catch { Note ('Plantages Windows : aucun (' + $_.Exception.Message + ')') }
