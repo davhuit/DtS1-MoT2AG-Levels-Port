@@ -19,6 +19,11 @@ try {
 $debut = Get-Date
 $p = Start-Process -FilePath $exe -ArgumentList '-console' -WorkingDirectory $Jeu -PassThru
 $null = $p.Handle
+# suivi : note le chemin exact d'un plantage dans suivi.txt
+$suivi = Join-Path $PSScriptRoot 'Suivi_AG.exe'
+if (Test-Path -LiteralPath $suivi) {
+  try { Start-Process -FilePath $suivi -ArgumentList ('{0} "{1}"' -f $p.Id, (Join-Path $dos 'suivi.txt')) -WindowStyle Hidden } catch { Note ('Suivi : ECHEC ' + $_) }
+}
 $mem = Join-Path $dos 'memoire.csv'
 Set-Content -LiteralPath $mem -Value 'secondes;reserve_Mo;utilise_Mo' -Encoding ASCII
 $maxV = 0; $maxP = 0

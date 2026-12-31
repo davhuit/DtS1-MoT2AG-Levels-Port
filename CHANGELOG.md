@@ -11,14 +11,24 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
 ## 2027-01-01: tour of the outfits, ladders and glass
 
+- **Inner ladder, second try (to be tested):** the invisible wall below did not help. The real cause: when the player lets go of a ladder,
+  Alekhine's Gun moves him 7 units backwards. Here the railing is only 8 units behind him, so he ended up inside it and could not move.
+  The invisible shape of the railing now has a small recess in front of the ladder, and he hangs slightly closer to the rungs. The
+  railing looks the same.
+
+  ![On the ladder, stuck inside the railing after letting go, and a laboratory window shattering](docs/mot2ag/ladder-stuck.jpg)
+
+- **Laboratory windows: tested in game, they break too.**
+
 - **Tested in game: windows break.** The office window, the airlock window and the glass doors of the airlock all shatter when shot, and the
   guards nearby shoot back. Small flaw: one of the shower mirrors took two bullets without breaking, then broke after reloading the save.
 
   ![Glass shattering: office, airlock window, airlock door](docs/mot2ag/glass-breaking.jpg)
 
 - **Random crash:** the game closed without any message in the big hall, after reloading a save four times. The cause is not known. Our
-  separate copy of the game may now use 4 GB of memory instead of 2, and the launcher records memory use and crash details, to find out
-  whether memory is to blame (to be tested). The original game file is not changed.
+  separate copy of the game may now use 4 GB of memory instead of 2, but memory is not to blame: it stays around 850 MB, even after
+  several reloads. Windows recorded four crashes, each in a different place (sound, display, interface). The launcher now records the exact
+  path to a crash. The original game file is not changed.
 
 ![Soldier outfit, green walls and platform, climbing the ladder, stuck behind the railing](docs/mot2ag/ladder-tour.jpg)
 
@@ -27,7 +37,7 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 - **White screen when changing clothes (fixed, tested in game):** in the brown corridor, the camera rose just above the top of the VisArea,
   which stopped 1.2 units below the real ceiling. Outside every area the game only draws the background colour, which was almost white.
   The area now goes above the ceiling, and the background colour is black.
-- **Stuck at the bottom of the inner ladder (fixed, to be tested):** the player landed on the wrong side of the railing (last picture).
+- **Stuck at the bottom of the inner ladder (first try, did not work):** the player landed on the wrong side of the railing (last picture).
   An invisible wall now stands behind the railing there.
 - Known limit: Alekhine's Gun makes the player let go of a ladder near the bottom, and its own ladders are all at least 28.7 units high.
   These two are only 23.2 high, so the player lets go right after stepping down from the platform and drops the last part.
