@@ -234,3 +234,11 @@ Repli si ca plante : ProjectY_portes3.slp (version validee).
   Chaine complete : lightmaps.py portes3 -> a.slp (motif (laboratory_.*|cyclotron\d|lab_railroad), ambiance.json) ; vapeur.py a -> b ; cheval.py b -> sortie.
   Lien des lightmaps : u32 en +53 = NOMBRE d'images de l'objet (1 = couleur seule, 2 = couleur + _sm), indice en +57.
   Retour en arriere : ProjectY_passerelle1.slp + TGA de _vieux\lightmaps_claires.zip dans Editor\Lightmaps\ProjectY.
+- 21:50 : ProjectY_complet1.slp (A TESTER, exporter ; l'utilisateur veut des lots plus gros, pas un test toutes les 5 minutes) = cyclotron1 + 129 sons + masques de son des zones + abat-jour.
+  SONS : source_slp\sons.py (lecture sons_lire.py). SDNS de MoT -> SDNS du .slp, memes drapeaux (1 Enabled, 2 Looped, 4 MixSounds, 0x10 UseRegion, 0x20 Ambient, 0x40 RoomOnly, 0x80 MuteOnAlarm, 0x100 RunOnAlarm, 0x200 Synchro).
+  Rayons : unites dans MoT, metres dans le .slp (/10). Les 3 sons d'ambiance suivent un masque 1/2/4 ; masque des zones = octet fin[13] de VISA, ecrit en +9 du champ "fix" (12 zones de labo avaient 1 au lieu de 4).
+  23 .wav de MoT ajoutes dans Alekhine's Gun\Sounds\Fon (dossier nouveau, 12 Mo).
+  ABAT-JOUR : Models\Indoor\Misc\table_lampY2.SMF (copie de table_lamp02, normales de l'abat-jour tournees vers l'ampoule), 5 lampes. Les 214 modeles du niveau ont la meme geometrie que dans MoT (verifie).
+  RESTE du decor : 25 EnvSamples (reflets ; dans le .slp = lumieres de type 5 + reference TSUC 0x100 classe 13 sur l'objet), 9 miroirs/vitres sans tain (module RTAW), 60 vitres cassables (module SALG),
+  4 verres/assiettes (YTNE Throw:Stakan, Throw:Tarelka4), 6 LadderTrigger (echelles : Actor.EnterStairArea n'existe plus dans AlekhinesGun.exe, il reste les animations Ladder_* -> autre methode a trouver, AnimTaskTrigger ?).
+  Chaine complete : lightmaps.py -> vapeur.py -> cheval.py -> sons.py.

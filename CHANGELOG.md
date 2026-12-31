@@ -35,6 +35,12 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
   less on purpose, until the cyclotron gets its own lightmaps.
 - The four parts of the cyclotron and one last object now have their lightmaps too: all 54 images from MoT are in use, and the big hall is
   raised to MoT's light like the other rooms. To be tested in game.
+- **Sounds (to be tested):** MoT's 129 sounds are placed: machines, steam, dripping water, phones, loudspeaker music, and the room tone of
+  each area. Both games use the same sound settings; only the distances had to be converted from game units to metres. Twelve
+  laboratory areas also had the wrong room tone number and are fixed.
+- **Table lamps (to be tested):** the bulb sits inside the lampshade and did not light its outer side. The level now uses its own copy of the
+  lamp, whose shade lets the light through.
+- Checked against MoT: all 214 models used by the level have exactly the same shape as in the original game.
 - **Steam:** MoT's 15 steam jets are added, 11 of them in the two decontamination airlocks. Both games use the same smoke
   texture, but the editor refused MoT's effect files: their format is one version older. They are now converted.
   **Tested in game: the steam works.**
@@ -223,6 +229,8 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
 ## Still to do
 
-- Glowing lampshades, sounds (129) and music.
+- Reflections, one-way mirrors, breakable glass, a few glasses and plates. Ladders: Alekhine's Gun no longer has MoT's ladder function,
+  so another way has to be found.
+- Music.
 - Guards, waypoints, anchors, objectives and mission scripts.
 - Drivable vehicles do not exist in Alekhine's Gun, so missions that need them would have to be reworked.
