@@ -1,5 +1,5 @@
-*** ETAT AU 30/12/2026 06:30 (lire d'abord ceci ; le detail date est a la fin du fichier) ***
-- Fichier a utiliser : ProjectY_portes.slp (VALIDE en jeu le 30/12 a 06:43, niveau exporte dans le jeu et dans ProjectY_test.zip).
+*** ETAT AU 31/12/2026 18:15 (lire d'abord ceci ; le detail date est a la fin du fichier) ***
+- Fichier a utiliser : ProjectY_portes3.slp (VALIDE en jeu le 31/12 a 18:14 : 43 vraies portes + 4 vitrees ouvertes). ProjectY_test.zip = version d'avant.
 - Version d'avant, sans portes : ProjectY_commeMoT3.slp.
 - Version d'avant (ampoules qui clignotent) : ProjectY_commeMoT2.slp (zones + portails + 120 halos + lampes x1,8 portee d'origine), avec le HDR coupe dans Levels\ProjectY\ProjectY.lua.
   Valide en jeu partout (video du 30/12 06:12). PROJET EN PAUSE a la demande de l'utilisateur : a la reprise, continuer les LIGHTMAPS (voir la fin du fichier).
@@ -165,3 +165,28 @@ Niveaux deja exportes : Bureau, Bureau with Billard Table from MoT, ProjectY (et
 - Video des portes : OBS 2026-12-30_06-37-39.mp4 (planche _vieux\video_portes\p.jpg).
 - 06:52 : DEPOT de sauvegarde : github.com/davhuit/DtS1-MoT2AG-Levels-Port (niveau jouable avec modeles et textures, .slp, outils, scripts, REPRISE).
   Le changelog est UNIQUEMENT la-bas (CHANGELOG.md, images docs/mot2ag) ; retire du depot DtS-MoT-Controller le 30/12. Depot passe en PUBLIC par l'utilisateur.
+- 07:00 : DEUX DEPOTS. davhuit/DtS1-MoT2AG-Levels-Port (changelog, .slp, outils, scripts, REPRISE ; SANS fichiers de MoT, historique nettoye, a passer en public par l'utilisateur)
+  et davhuit/DtS1-MoT2AG-Levels-Port-Assets (prive : niveau jouable avec modeles et textures, map_data = prtl.bin, visa.bin, ancienne archive).
+
+==== 31/12 17:55 : 13 PORTES OUBLIEES ====
+- Signalees par l'utilisateur (video OBS 2026-12-30_16-20-38 : 2:34, 2:53, 4:11). Vraies portes de MoT SANS portail (module ROOD, portail 0, pas de drapeau 0x400000) :
+  1203-1205 cabines des toilettes, 1211 et 1218 bois (1218 = 2:34), 1223 1224 1228 1229 vitrees des sas, 1225 (double, jumelle 1226) et 1227 metal, 1258 et 1259 coffres.
+- ProjectY_portes2.slp = ProjectY_portes + ces 13 (47 portes en tout), toutes deverrouillees. A TESTER.
+- Portes vitrees des sas : PAS de fermeture automatique dans MoT (drapeaux 0) ; un PNJ les ouvre et elles restent ouvertes. Chez nous fermees au depart, a ouvrir une fois.
+- 18:02 : ProjectY_portes3.slp (A TESTER, remplace portes2) : les 4 portes vitrees des sas sont posees OUVERTES (43 vraies portes). L'utilisateur les trouve toujours
+  ouvertes dans MoT ; dans la carte, des chemins de PNJ (WAYP) traversent les deux sas, aucun script ne les ouvre. Alekhine n'a pas de commande lua Level.OpenDoor.
+  QUAND LES GARDES SERONT LA : vider OUVERTES dans portes.py pour en refaire de vraies portes.
+- Nom d'une porte (Level.FindDoor) = 4 lettres a l'envers au debut des 16 octets de queue de l'objet (ex. 01RD = DR10). Coffres de MoT : SEF1, SEF2.
+- 18:14 : ProjectY_portes3.slp VALIDE par l'utilisateur. Suite : essai lightmaps sur UNE piece.
+
+
+31/12 18:20 - LIGHTMAPS, premier essai : ProjectY_lightmap1.slp (PAS ENCORE TESTE), couloir bleu seulement (korydor01_1 et 01_2).
+Repli si ca plante : ProjectY_portes3.slp (version validee).
+- Outil : source_slp\lightmaps.py entree.slp sortie.slp dossier_tga motif (+ salle.py, y2.py). Les TGA vont dans Editor\Lightmaps\ProjectY.
+- MoT : les 105 entrees SPTL = 51 lightmaps + 54 petites ombres (_sm) ; tout est lu. Rendu MoT = texture x lightmap x 2.
+- Alekhine : rendu = texture x (gris x ambiance de zone + lampes). gris = (2 x lightmap - lampes) / ambiance, borne 0..1.
+- La couleur d'ambiance des zones est en B,G,R,A.
+- SMF : les indices de FACE sont relatifs au groupe de matiere (MGRP), ajouter le debut des sommets du groupe. UV2 = morceau TCNL canal 1.
+- .slp : bloc PMTL entre SSIM et FNIL ; objet : drapeau |8, octet 0, u32 1, nom.
+- Pour toutes les salles : calcul deja fait a blanc (49 poses). A confirmer : cab2, cab1, reaktor07, supportroom, lestnica02 et lockerroom (plusieurs lightmaps possibles, chercher le lien dans le SWD de MoT).
+- Limite : le gris ne depasse pas 1, donc pieces a ambiance basse encore plus sombres que MoT (korydor02_*, escaliers) : ambiance a revoir.

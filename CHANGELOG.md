@@ -1,7 +1,7 @@
 # MoT2AG Changelog
 
 Side project: bringing **Death to Spies: Moment of Truth** content into **Alekhine's Gun**, with the official
-level editor. This has nothing to do with the controller mod; the file is parked here for now.
+level editor.
 Newest first. Still an experiment: nothing to download yet.
 
 All code and analysis are done by Claude (Anthropic's AI assistant). Hiei- had the idea and does all the testing
@@ -9,7 +9,22 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
 ![EXIT door: Moment of Truth, then Alekhine's Gun](docs/mot2ag/exit-now.jpg)
 
-## 2026-12-30: VisAreas and portals (being tested)
+## 2026-12-31: first lightmaps (not tested in game yet)
+
+- The 13 extra doors and the open airlock doors are tested and work.
+- MoT's lightmap list is now fully read: the 105 entries are 51 room lightmaps and 54 small shadow textures.
+- The converter works out, point by point, how much light MoT puts on a wall, takes away what our lamps already give there, and stores
+  the rest as the grey map Alekhine's Gun expects. The room models carried over from MoT already have the second set of texture
+  coordinates this needs.
+- First try on a single place, the blue corridor and its airlocks. On paper, the average difference with MoT's light there drops from
+  0.13 to 0.03 for the first half and from 0.13 to 0.05 for the second (0 is identical, 1 is black against white).
+- Known limit: a grey map can only darken. Rooms where MoT is brighter than our ambient light (grey corridors, stairs) will need
+  a brighter ambient as well.
+- Next: check the corridor in game, then convert the other rooms.
+
+![The blue corridor's lightmaps: Moment of Truth on the left, converted for Alekhine's Gun on the right](docs/mot2ag/lightmap-corridor.jpg)
+
+## 2026-12-30: VisAreas, lights and doors
 
 - Goal from here on: the complete level first. Walking around freely, opening and closing every door, with the right
   lights and tints. Guards and the mission itself come after.
@@ -170,6 +185,6 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
 ## Still to do
 
-- Lightmaps (105), sounds (129) and music.
+- Lightmaps for the other rooms, sounds (129) and music.
 - Guards, waypoints, anchors, objectives and mission scripts.
 - Drivable vehicles do not exist in Alekhine's Gun, so missions that need them would have to be reworked.
