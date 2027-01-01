@@ -17,13 +17,13 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
   ![Airlock window: wavy glass, the shot, then a clear view once it is broken](docs/mot2ag/wavy-glass.jpg)
 
-- **Short ladders (new fix, to be tested):** near the top, the player still dropped back a little, as if he missed a few rungs. Frame by frame, the
+- **Short ladders (fixed, tested in game):** near the top, the player still dropped back a little, as if he missed a few rungs. Frame by frame, the
   whole body snaps down in a single frame. Alekhine's Gun starts every climb with an animation that already lifts the player by several units. On a
   ladder this short he is past the arrival point before that animation ends, so the game pulls him back down to play the last one. The tall ladder
   leaves enough room, which is why it looks fine.
   In our copy of the game, that first animation now stops early on short ladders, at the moment where the body best matches the start of the last one, and
   the two are blended over 0.4 seconds. Tall ladders are not changed. `$EchelleCourte = 0` at the top of the launcher script brings the old behaviour back.
-  - Going down: the game slides at 60 units per second, so the end of a short ladder went by in 0.06 seconds; our copy now slides at 18 (to be tested).
+  - Going down: the game slides at 60 units per second, so the end of a short ladder went by in 0.06 seconds; our copy now slides at 18 (tested in game).
   - We also measured that nearly all of the official ladders checked have a rung every 3.7 units, while MoT's are 4.85 apart, so the hands do not
     land exactly on them. Not changed for now.
 
