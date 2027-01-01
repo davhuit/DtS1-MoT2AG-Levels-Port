@@ -8,9 +8,9 @@
   Critere : aucun plantage d'ici la fin du niveau. Pas besoin de le provoquer.
 
 --- LA SUITE, DANS L'ORDRE ---
-1. A EXPORTER PUIS TESTER : ProjectY_serrures1.slp (= dialogues1 + 5 portes verrouillees). Dans dialogues1 : alarme et musique de fond VALIDEES ; conversations a ecouter. Details tout en bas (04:45 a 05:15).
+1. EN PLACE : ProjectY_serrures1.slp (EXPORTEE le 01/01 a 05:04 ; = dialogues1 + bruit de 5 portes). Alarme et musique VALIDEES, conversations entendues par bribes. Details tout en bas (04:45 a 05:30).
    Restent de ce lot : 4 ancres SCRT (liees a la mission), CheckGuardian (SCTI x3), direction des 164 points de tir, peut-etre "chair = CHxx".
-2. Serrures (objets 1206, 1208, 1220, 1222 verrouilles dans MoT).
+2. Serrures : FAIT depuis les portes (voir 05:30). Une seule porte verrouillee dans MoT : objet 1245. Restent les 2 coffres (serrure 3 deja la), avec la mission.
 3. Mission : briefing, objectifs, equipement, script lua de MoT.
 4. Mixage sons / musique ; bug de porte du jeu de base.
 5. TOUT A LA FIN : reaction des gardes selon la tenue (zones, deguisement ; "Can't find form ..." dans le journal). Ca lui evite les triches pour tester.
@@ -202,12 +202,12 @@ Niveaux deja exportes : Bureau, Bureau with Billard Table from MoT, ProjectY (et
 - Module "Door" + "TSUC" a la fin de l'objet : octet 0x12, drapeaux, vitesse 1.0, angle 90, portail (ptr, classe 5), u32, son ouverture, son fermeture, 0, 1.0.
   Drapeaux : 1 RightHand (gonds a droite), 2 SeeThrough, 4 CloseByTime, 0x10 OnUserOpen, 0x20 NoCollision, 0x40 NotifyScript, 0x80 LayCanOpen, 0x20000000 serrure (+ 1 flottant).
   MoT : meme chose (bloc ROOD), toutes en 6 = SeeThrough + CloseByTime. Objet porte = drapeaux 0x4440005 (0x400000 porte, 0x4000000 IntersectPortal suppose).
-- 4 portes VERROUILLEES dans MoT (0,25 ou 0,5) : objets 1206, 1208, 1220, 1222 ; mises deverrouillees a la demande de l'utilisateur, a remettre plus tard.
+- 4 portes VERROUILLEES dans MoT (0,25 ou 0,5) : objets 1206, 1208, 1220, 1222 ; mises deverrouillees a la demande de l'utilisateur, a remettre plus tard. [FAUX, voir 05:30 : ce nombre est un BRUIT d'ouverture, pas une serrure]
 - Sons : wood_door_open/clos et metal2_door_open/clos d'Alekhine (MoT : open_door_woo002, open_door_meta14).
 - LIGHTMAPS, a savoir : l'objet cite ses lightmaps par leur nom juste apres ses drapeaux ("hotel_indoor_barLightmap", nombre + liste) et l'editeur lit les images dans
   X:\AG_Tools\Editor\Lightmaps\<niveau>\<nom>.tga (exemples complets dans Lightmaps\Hotel).
 - 06:43 : PORTES VALIDEES en jeu par l'utilisateur ("sinon top"). Deux restes a voir :
-  1) une porte etait verrouillee mais il a pu la crocheter (nos 34 sont pourtant sans serrure : trouver laquelle et pourquoi) ;
+  1) une porte etait verrouillee mais il a pu la crocheter (nos 34 sont pourtant sans serrure : trouver laquelle et pourquoi) ; [RESOLU 05:30 : c'est la 1245, vraie serrure de MoT]
   2) une porte ne s'ouvre pas, apres le second escalier a gauche (dans MoT, un PNJ l'ouvre, croit-il). Verifier si elle est dans les 34.
   L'utilisateur confirme : une des deux est fermee aussi dans MoT, donc normal. Changelog portes FAIT (docs/mot2ag/doors.jpg).
 - ProjectY_test.zip = niveau jouable a partager (925 fichiers). A refaire apres chaque export.
@@ -439,8 +439,13 @@ Repli si ca plante : ProjectY_portes3.slp (version validee).
   Pas encore vus : depart par "a vu un corps", civil en panique, fin de la sirene apres 180 s, CONVERSATIONS (Hiei- les ecoutera en faisant le niveau entier), MS03 et MS05 qui suivent leur officier.
   Journal : 1 "Assertion failed ... VARIANT_TYPE_LUA_OBJECT" a l'evenement EssAttentionAlarm (donnee annexe d'un autre type ; on ne l'utilise pas ; Hotel.lua emploie le meme evenement) : sans effet vu.
   Le garde crie "Alert! We have intruders!" en donnant l'alarme (entendu par Hiei-). Image du changelog : video a 0:59,5.
-- 01/01 05:15 : SERRURES (A EXPORTER, A TESTER) : ProjectY_serrures1.slp (source_slp\serrures.py), rien d'autre de change par rapport a dialogues1. CINQ portes et pas quatre : 1206 (-179,38,-457), 1220 (147,-32,-870), 1222 (268,3,-388) et 1227 (porte metal, 130,3,-240) a 0,25 ; 1208 (-139,38,-481) a 0,5.
+- 01/01 05:15 : SERRURES (A EXPORTER, A TESTER) : ProjectY_serrures1.slp (source_slp\serrures.py), rien d'autre de change par rapport a dialogues1. CINQ portes et pas quatre : 1206 (-179,38,-457), 1220 (147,-32,-870), 1222 (268,3,-388) et 1227 (porte metal, 130,3,-240) a 0,25 ; 1208 (-139,38,-481) a 0,5. [FAUX POUR LA PARTIE SERRURE, voir 05:30]
   Format AG : 1er octet du module Door |= 4, drapeau 0x20000000, flottant de difficulte ajoute juste apres les deux sons (module +4 octets), compare a une serrure officielle de Level04. Coffres SEF1/SEF2 pas faits (cles : avec la mission).
   Le crochet est integre au joueur (propriete NoLockpick seulement sur Olga, OlgaDress et GermanBoyde) : rien a donner dans le lua. A verifier en jeu : les gens qui doivent passer ces 5 portes y arrivent-ils ?
   GARDES ET CROCHETAGE : dans AG, crocheter = zone "#lockpick" du zones.shadvs du niveau (reaction Interrupt pour les gardes, Decamouflage pour les civils, et il faut etre VU). Notre niveau n'a pas de zones.shadvs : pas de reaction au crochetage, meme vu. A remettre avec le point 5.
   Reste possible : le moteur signale a part "lockpicked door" quand la porte cede (rayons 50 / 100) ; effet pas verifie.
+- 01/01 05:30 : CORRECTION SERRURES (lu dans le code d'AG, chargement des portes 0x73cdf0) : la serrure est l'ENTIER juste apres le portail (0 = ouverte, sinon niveau ; > 0 met le drapeau 8 "verrouillee"). Le flottant 0,25 / 0,5 (drapeau 0x20000000, +0x20c) est un BRUIT signale a l'IA quand la porte s'ouvre (type 7, rayon = valeur x 50 : 12,5 ou 25 u).
+  MoT n'a que 3 serrures dans ce niveau, toutes de niveau 3 : la porte 1245 (-130,38,-398) et les coffres 1258 / 1259. Les trois sont DEJA dans notre SWD depuis le lot des portes. Les 5 portes de serrures1 ne sont donc pas verrouillees, elles sont bruyantes comme dans MoT : on GARDE ce .slp, rien a refaire.
+  Ou est la 1245 : apres la 1re porte en haut de l'escalier, tout droit dans le couloir marron (ne pas tourner a droite), 1re porte a droite, a 8 m environ.
+- 01/01 05:30 : video 2027-01-01_05-11-41 (serrures1, 414 s, code 0, pas de plantage) : Hiei- entend des BRIBES de conversation ("pas autant que MoT mais normal" ; dans MoT les gardes reagissent en plus a ses mouvements : point 5). Il a beaucoup regle les volumes dans le menu : voir si nos voix sont trop basses. Reconnaissance des voix : rien de net (0,38 au mieux).
+  CARTE DU JEU VIDE dans AG (menu carte) : a faire avec la mission ; MoT a map.dds, map.shadvs et floor01.map.

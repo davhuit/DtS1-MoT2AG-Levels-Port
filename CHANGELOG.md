@@ -11,10 +11,14 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
 ## 2027-01-01: tour of the outfits, ladders and glass
 
-- **Locked doors (to be tested):** the doors that are locked in Moment of Truth are locked here too, with the same difficulty. There are five of them,
-  not four as we first counted: a metal door had been missed. Alekhine's Gun stores a lock almost like MoT does, with the difficulty in a different place.
-  The two safes will come with the mission, since they open with keys. Guards do not react to lockpicking yet: in Alekhine's Gun that
-  is part of each level's zone and outfit rules, which we are keeping for the end.
+- **Conversations heard in game:** Hiei- caught bits of MoT's dialogue while walking through the level. Less than in MoT, where guards also
+  comment on what the player does: that belongs to the outfit and zone rules, kept for the end. Seven minutes of play, no crash.
+
+- **Locked doors: we had it wrong, and they were already done.** The number we took for a lock on five doors is the noise the door makes for
+  the AI when it opens. The test showed it at once: the first of the five, at the top of the starting stairs, simply opened. Reading the game's own loading code
+  gave the real lock setting, and MoT only uses it three times in this mission: one door in the brown corridor and the two safes. All three
+  have been locked in our level since the doors were first added, which also explains an old mystery: a door Hiei- had to lockpick when we thought none was locked.
+  The five noisy doors stay, since MoT has them too.
 
 - **Alarm buttons working (tested in game):** after a shot, the guard who was on alert waits a few seconds, walks to the button on the wall, presses it, and the siren starts.
   He even shouts "Alert! We have intruders!": that line was never heard in our tests before.
