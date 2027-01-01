@@ -11,6 +11,8 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
 ## 2027-01-01: tour of the outfits, ladders and glass
 
+- **Slow map cursor (to be tested):** with a controller, the cursor of the map crawls. This comes from the game: it moves the cursor by a fixed step per frame instead of per second, so it gets slower with our 60 FPS limit. Our copy of the game now moves it three times faster.
+
 - **Two funny poses fixed (to be tested):** Hiei- caught a scientist peeing in a washbasin. The original game does it too: it reuses that animation in front of the basin of the showers. Alekhine's Gun has a real "wash hands" animation, so he now uses that one.
   In the control room, a scientist had his whole hand inside a cabinet. He and his colleague at the same kind of cabinet now stand 22 cm further back.
 

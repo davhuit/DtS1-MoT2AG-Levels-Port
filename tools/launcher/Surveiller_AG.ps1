@@ -106,6 +106,14 @@ try {
   $mix = $okm -and ([BitConverter]::ToString($b, 0x1149e7, 6).Replace('-', '').ToLower() -eq '0f8534010000')
   if ($mix) { $h = Hexa '909090909090'; [Array]::Copy($h, 0, $b, 0x1149e7, $h.Length) }
   Note ('Conversations mixtes : ' + $mix)
+  # curseur de la carte a la manette : le jeu le deplace par image et non par seconde, donc trop lent avec la limite a 60 images/s ; ici x3 (0,75 -> 2,25)
+  $car = @(
+    @(0x6c8dc0, '0000000000000000', '0000000000000240'),
+    @(0x3e7ec7, 'f20f5905e0dfac00', 'f20f5905c08dac00'))
+  $okc = $b.Length -eq 8531968
+  foreach ($e in $car) { if ($okc -and [BitConverter]::ToString($b, $e[0], $e[1].Length / 2).Replace('-', '').ToLower() -ne $e[1]) { $okc = $false } }
+  if ($okc) { foreach ($e in $car) { $h = Hexa $e[2]; [Array]::Copy($h, 0, $b, $e[0], $h.Length) } }
+  Note ('Curseur de carte plus rapide : ' + $okc)
   [IO.File]::WriteAllBytes($exe, $b)
   $relu = [IO.File]::ReadAllBytes($exe)
   Note ('4 Go autorises : ' + (($relu[$c] -band 0x20) -ne 0))
