@@ -11,6 +11,9 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
 ## 2027-01-01: tour of the outfits, ladders and glass
 
+- **Two funny poses fixed (to be tested):** Hiei- caught a scientist peeing in a washbasin. The original game does it too: it reuses that animation in front of the basin of the showers. Alekhine's Gun has a real "wash hands" animation, so he now uses that one.
+  In the control room, a scientist had his whole hand inside a cabinet. He and his colleague at the same kind of cabinet now stand 22 cm further back.
+
 - **Conversations are done (tested in game):** people now answer each other properly all over the level, without having to look for them. The whole fishing conversation was heard from start to end.
 
 - **First test of the photos and of the fake failure:** the camera opens right in front of the drawing, but the photo was not accepted. Alekhine's Gun has a small focus game there, and nothing explains it on screen: the red circle has to fade first.

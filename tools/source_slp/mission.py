@@ -71,6 +71,18 @@ def fumee(c):
     nom=b'Panne_01'; path=b'game:Levels\\ProjectY\\smoke.sef'; p=(153.,-3.,-356.); lo,hi=(-8,-1.5,-8),(8,40,8)
     o=P('<IIBH',1,0x804,0,len(nom)+1)+nom+b'\0'+P('<II',0x25010000,7690)+P('<3f3f4f',*p,1,1,1,0,0,0,1)+b'\0\xff\0\xff'+b'SMKS'[::-1]+P('<16f',1,0,0,0,0,1,0,0,0,0,1,0,*p,1)
     o+=P('<6f',*[a+b for a,b in zip(p,lo)],*[a+b for a,b in zip(p,hi)])+P('<IH',6,len(path)+1)+path+b'\0'; return P('<I',u(c,0)+1)+c[4:]+o
+def lavabo(c):   # AN48 : MoT reutilise "uriner" devant un lavabo ; Alekhine a une vraie animation pour se laver les mains
+    i=c.index(b'84NA'); a=S('Custom_Toilet'); j=c.index(a,i); assert j-i<200; return c[:j]+S('Custom_HandsWash')+c[j+len(a):]
+RECUL=[((2.0,65.0,69.7),(-2.2,0,0)),((1.7,65.0,116.2),(-2.2,0,0))]   # Custom_TurnRadio devant les armoires vertes : la main entrait dedans (video 18-30-57, 3:43)
+def reculer(c):
+    import verif_tagp
+    L,_=verif_tagp.lire(c); o=bytearray(c)
+    for (x,y,z),d in RECUL:
+        r,=[r for r in L if r['typ']==1 and abs(r['pos'][0]-x)<.06 and abs(r['pos'][1]-y)<.1 and abs(r['pos'][2]-z)<.06]; p=r['pos']; b=P('<3f',*p)
+        i=c.index(b); j=c.index(b,i+12); assert c.count(b)==2 and j-i==12+12+16+48,(c.count(b),j-i)   # position, puis derniere ligne de la matrice
+        n=[a+e for a,e in zip(p,d)]; B=struct.unpack_from('<6f',c,j+16); assert B[0]<p[0]<B[3]
+        o[i:i+12]=o[j:j+12]=P('<3f',*n); o[j+16:j+40]=P('<6f',*[v+d[k%3] for k,v in enumerate(B)]); print('recul',[round(v,1) for v in p],'->',[round(v,1) for v in n])
+    return bytes(o)
 def main(e,s):
     d=open(e,'rb').read(); res=d[:8]; T=[t for t,_,_ in blocs(d)]; assert b'RGRT' not in T
     h=[d[p+8:p+8+m] for t,p,m in blocs(d) if t==b'HSRB'][0]; R=objs(h); vue={}
@@ -83,7 +95,7 @@ def main(e,s):
         if t==b'HSRB': c=coffres(c)
         if t==b'ASIV': c=etages(c)
         if t==b'TFFE': c=fumee(c)
-        if t==b'PGAT': A=ancres(); c=P('<I',u(c,0)+len(A))+c[4:]+b''.join(A)
+        if t==b'PGAT': A=ancres(); c=reculer(lavabo(c)); c=P('<I',u(c,0)+len(A))+c[4:]+b''.join(A)
         if t==b'SDNS': k=trg_ag.ecrire(TR); res+=b'RGRT'+P('<I',len(k))+k
         res+=t+P('<I',len(c))+c
     res+=d[p+8+m:]; open(s,'wb').write(res); print(len(d),'->',len(res))
