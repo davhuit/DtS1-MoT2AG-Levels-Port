@@ -7,13 +7,20 @@ Newest first. Still an experiment: nothing to download yet.
 All code and analysis are done by Claude (Anthropic's AI assistant). Hiei- had the idea and does all the testing
 in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
-![A guard stops the player in front of a room for officers only](docs/mot2ag/guard-stop.jpg)
+![The alarm has been raised: three minutes before the exits are locked](docs/mot2ag/alarm-countdown.jpg)
 
 ## 2027-01-01, evening: the whole mission
 
 **Where we are:** everything planned for Project Y is now in the level, from the briefing to the exit. This is a candidate version: most of this evening's work has been exported, but not played yet.
 
-- **A guard who gives up (fix to be tested):** Hiei- ignored the guard and walked into the office reserved for officers. The guard followed him, waved his arms, then went back to his post and left him there. In Moment of Truth, the same walk ends with the player being shot after about 8 seconds.
+- **Reactions work from start to end (tested):** the guard of the office no longer gives up and shoots the player about 14 seconds after his warning. An officer saw through the disguise in about 9 seconds and fired. The professor recognised the player, cowered, and the alarm followed ten seconds later: siren, 29 guards on high alert and the three-minute countdown. Loading a saved game works too.
+  Everything is slower than in Moment of Truth (8, 2.5 and 2 seconds for the same scenes). Hiei- finds these times reasonable, so they stay.
+
+  ![The professor hides after recognising the player](docs/mot2ag/professor-hides.jpg)
+
+- **Guards with their back to the door (fix to be tested):** the guard of the cyclotron room still let a scientist walk past. He stands with his back to the room he protects, so he never saw anyone enter it. Seven guards now also watch a small area in front of their door.
+
+- **A guard who gives up (fixed, tested):** Hiei- ignored the guard and walked into the office reserved for officers. The guard followed him, waved his arms, then went back to his post and left him there. In Moment of Truth, the same walk ends with the player being shot after about 8 seconds.
   The forbidden zone only covered the entrance of the room. For the eight guards, it now covers the room behind them, so staying inside should have consequences.
 
   ![The same office: Moment of Truth on the left, Alekhine's Gun on the right](docs/mot2ag/guard-office.jpg)
@@ -27,6 +34,9 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 - **Not copied on purpose:** in Moment of Truth, people see through the disguise so fast that Hiei- finds the level unplayable. The level uses the speeds of Alekhine's Gun.
 
 - **First short test without cheats (6 minutes, no crash):** the first guard does his job. When the player opens a door reserved for officers, he raises his hand, the message appears, and the player has to step back.
+
+  ![A guard stops the player in front of a room for officers only](docs/mot2ag/guard-stop.jpg)
+
   The scientist outfit held for the whole walk, with no alarm. The French subtitles fit on two lines. Saving during the mission went through; loading that save has not been tried yet.
   Still to be tested: the photos, the safes, the diversions, the full alarm and the exit.
 

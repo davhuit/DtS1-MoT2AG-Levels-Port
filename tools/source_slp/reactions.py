@@ -11,6 +11,8 @@ SCI,SOL,OFF='Scientist','Soldier','Officer'; TENUES=(SCI,SOL,OFF)
 # MS09 : sa "piece" est la salle du cyclotron entiere ; seulement le sas et la passerelle derriere sa porte
 BARRE={'AS02':((-80,-8,-556,-472),26,(SCI,SOL)),'AS06':((53,203,-363,-211),-9,(SCI,)),'AS08':((214,275,-363,-241),-9,(SCI,SOL)),'AS13':((113,163,-869,-786),-44,(SCI,)),
  'AS14':((-41,112,-868,-821),-44,(SCI,SOL)),'MS08':((-38,13,-75,257),61,(SOL,)),'MS09':((-240,-120,-44,0),26,(SCI,SOL)),'MS18':((-167,-121,-197,-45),26,(SOL,))}
+# + une bande devant la porte, jusqu'a 50 cm devant le garde : il tourne le DOS a la piece, sans elle il ne voit jamais le joueur y entrer (MS09, videos 22-31-35 et 23-26-27). Zone d'AS02 : deja des deux cotes.
+DEVANT={'AS06':(62,90,-374,-363),'AS08':(233,261,-374,-363),'AS13':(127,155,-786,-775),'AS14':(112,127,-855,-823),'MS08':(-56,-38,-70,-46),'MS09':(-161,-134,-56,-44),'MS18':(-151,-122,-212,-197)}
 NOMS={'AS06':'AmericanSoldier06'}   # MoT donne AS06 a trois soldats ; seul celui qui a une AI_GuardRoom barre le passage
 BASE={'Actor\\Ranger':SOL,'Actor\\MajorUS':OFF,'Actor\\Scientist':SCI,'Actor\\LieutenantFemale':'Woman'}
 def vues(d,a):   # tenues reconnues (tout le temps, pendant l'alarme)
@@ -36,10 +38,10 @@ def personnages(b,F):
     assert p==len(b) and vus==set(BARRE),vus; return o
 def zones_trg(c):
     T,p=trg_ag.lire(c); assert p==len(c) and trg_ag.ecrire(T)==c and not any('ZoneTrigger' in t['lua'] for t in T)
-    for i,(g,((x0,x1,z0,z1),sol,_)) in enumerate(BARRE.items()):
+    for i,(g,n,lettre,(x0,x1,z0,z1),sol) in enumerate([(g,'Stop_'+g,'Z',b[0],b[1]) for g,b in BARRE.items()]+[(g,'Devant_'+g,'Y',b,BARRE[g][1]) for g,b in DEVANT.items()]):
         y0,y1=sol-1,sol+19; c=((x0+x1)/2,(y0+y1)/2,(z0+z1)/2)
-        T.append(dict(tete='0000000003010000000000000408000000',nom='Stop_'+g,id=P('<II',0x5B780000+i*0x200,31700+i).hex(),pos=c,ech=(1,1,1),quat=(0,0,0,1),mat=(1,0,0,0,0,1,0,0,0,0,1,0,*c,1),
-          mn=(x0,y0,z0),mx=(x1,y1,z1),col='32ffffff',taille=(x1-x0,y1-y0,z1-z0),lua='scripts:Triggers\\ZoneTrigger.lua',cmd='',uid='00000000',par=['stop_'+g,g[0]+'Z'+g[2:],'','false','0','false','','','false','true','','false']))
+        T.append(dict(tete='0000000003010000000000000408000000',nom=n,id=P('<II',0x5B780000+i*0x200,31700+i).hex(),pos=c,ech=(1,1,1),quat=(0,0,0,1),mat=(1,0,0,0,0,1,0,0,0,0,1,0,*c,1),
+          mn=(x0,y0,z0),mx=(x1,y1,z1),col='32ffffff',taille=(x1-x0,y1-y0,z1-z0),lua='scripts:Triggers\\ZoneTrigger.lua',cmd='',uid='00000000',par=['stop_'+g,g[0]+lettre+g[2:],'','false','0','false','','','false','true','','false']))
     return trg_ag.ecrire(T)
 def points_tir(x):
     """MoT : direction + drapeaux (1 mur, 2 caisse, 0x10|0x20 tir vers +x, 0x10 tir vers -x ; verifie : 58 points sur 72 et 58 sur 65 ont bien ce cote libre). AG : orientation du point + fiche de 40 octets"""
