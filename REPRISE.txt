@@ -537,3 +537,7 @@ Repli si ca plante : ProjectY_portes3.slp (version validee).
   TEST AVANT PUBLICATION : Hiei- finira tout le jeu en ligne droite, invisible + silence. NE PAS modifier son exe Steam sans son accord explicite.
   CHEATS (lus dans le code) : invisible, silence et disable ai sont vraiment consultes par le jeu ; shtirlits (sans doute "perfect disguise"), camouflage et general s'allument mais rien ne semble les lire.
   RESTE A TESTER : ProjectY_couple2.slp (a exporter).
+- 01/01 18:20 : PATCH DES PLANTAGES, 1re VERSION FAITE (0.1, PAS PUBLIEE) : depot https://github.com/davhuit/Alekhine-s-Gun-Random-Crashes-Fix (cree par Hiei- ; sources, README, CHANGELOG ; pas d'exe ni de release tant qu'il ne le dit pas). Programme : X:\AG_Tools\AG_CrashFix\AG_CrashFix.exe.
+  13 modifs, 469 octets (verrou + compteurs + 4 Go), rien de Project Y. Boutons : installer / restaurer / jouer avec un rapport (AG_report_*.txt a cote du programme, nom d'utilisateur retire, rien n'est envoye). Anglais, francais si Windows est en francais.
+  Essaye seulement sous Wine, sur une COPIE de l'exe : resultat identique a l'octet pres (corrige 2339d0c2..., origine d99c5559...), faux plantage bien note. JAMAIS ENCORE ESSAYE avec le vrai jeu ni sous Windows.
+  L'exe Steam de Hiei- n'est PAS modifie. Test prevu : il clique lui-meme "Installer", puis finit le jeu en ligne droite (invisible + silence).
