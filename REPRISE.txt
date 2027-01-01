@@ -522,3 +522,7 @@ Repli si ca plante : ProjectY_portes3.slp (version validee).
   HOMME/FEMME : la transcription confirme 03 a 06 et donne les autres equivalences (table EQ de repliques_mixtes.py : F07=H11, F08=H24, F12=H17, F13=H18, F14=H22, F15=H23, F16 a F19 = H33 a H36) : chacun repond comme si quelqu'un de son sexe avait parle.
   Pour tout refaire : repliques_mixtes.py <_vieux\avant_mixtes> <ConfLogic>, puis sons_phrases.py (une fois, sur un pysoundsfx sans les sons _NN), puis soustitres.py. Avant : _vieux\avant_vrais_textes.
   A regarder au test : les phrases longues (28 : 10 s) passent-elles a la ligne correctement ?
+- 01/01 16:15 : LANGUES DES SOUS-TITRES (A FAIRE A LA FIN, decide par Hiei-) : il fera traduire les 91 phrases dans TOUTES les langues du jeu : anglais, allemand, francais, italien, espagnol, portugais, russe. US et FR deja faits.
+  Langue choisie dans le menu du jeu (liste "Languages" d'engine.shadvs) ; prefixe en memoire : texte a [0xbcad00] + 0x2f4 ("FR_", "GE_", "IT_", "SP_", "PT_", "RU_", vide = anglais), sert a charger ui\<prefixe>strings.shadvs. A donner a ProjectY.lua par notre copie de l'exe (comme AI.GetDebugPoint), anglais si la langue manque.
+  A prevoir : une ligne par langue dans la feuille (GE/IT/SP/PT/RU) et dans soustitres.py ; accents et cyrillique a verifier en jeu (polices *_RU a part pour le russe).
+  Avertissements "Can't identify animation <@idle_anim>" : ON N'Y TOUCHE PAS (les 4 fichiers de discussion officiels demandent la meme animation).
