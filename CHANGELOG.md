@@ -13,6 +13,11 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
 **Where we are:** everything planned for Project Y is now in the level, from the briefing to the exit. This is a candidate version: most of this evening's work has been exported, but not played yet.
 
+- **A guard who gives up (fix to be tested):** Hiei- ignored the guard and walked into the office reserved for officers. The guard followed him, waved his arms, then went back to his post and left him there. In Moment of Truth, the same walk ends with the player being shot after about 8 seconds.
+  The forbidden zone only covered the entrance of the room. For the eight guards, it now covers the room behind them, so staying inside should have consequences.
+
+  ![The same office: Moment of Truth on the left, Alekhine's Gun on the right](docs/mot2ag/guard-office.jpg)
+
 - **Some people are quicker than others (to be tested):** Alekhine's Gun has a speed setting for each type of character, and its own targets use it. The more outfits somebody sees through, the faster he now recognises the player: about 6.5, 5 or 4 seconds according to the code, instead of 10 for everybody.
   This is hard on purpose: it will be lowered after the first tests if needed.
 

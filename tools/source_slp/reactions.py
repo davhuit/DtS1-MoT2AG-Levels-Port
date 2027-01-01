@@ -7,15 +7,17 @@ from y2 import blocs
 import pnj,pnj_lire as L,pnj_mot,wp_mot,wp_ag,trg_ag,shv2
 P=struct.pack; U=lambda b,p:struct.unpack_from('<I',b,p)[0]
 SCI,SOL,OFF='Scientist','Soldier','Officer'; TENUES=(SCI,SOL,OFF)
-# garde : (zone de MoT, limitee au rayon du garde ; AS02 : boite donnee par le script de MoT), sol, tenues arretees
-BARRE={'AS02':((-63,-36,-488,-472),26,(SCI,SOL)),'AS06':((53,92,-363,-344),-9,(SCI,)),'AS08':((231,275,-363,-344),-9,(SCI,SOL)),'AS13':((125,163,-805,-786),-44,(SCI,)),
- 'AS14':((97,112,-868,-825),-44,(SCI,SOL)),'MS08':((-38,-23,-75,-23),61,(SOL,)),'MS09':((-174,-138,-44,-33),26,(SCI,SOL)),'MS18':((-166,-126,-197,-187),26,(SOL,))}
+# garde : (piece gardee x0,x1,z0,z1), sol, tenues arretees. TOUTE la piece (VisArea de MoT) depuis le 01/01 23:20 : avec le seul rayon du garde, il abandonnait des que le joueur avancait dans la piece (MoT, lui, tire).
+# MS09 : sa "piece" est la salle du cyclotron entiere ; seulement le sas et la passerelle derriere sa porte
+BARRE={'AS02':((-80,-8,-556,-472),26,(SCI,SOL)),'AS06':((53,203,-363,-211),-9,(SCI,)),'AS08':((214,275,-363,-241),-9,(SCI,SOL)),'AS13':((113,163,-869,-786),-44,(SCI,)),
+ 'AS14':((-41,112,-868,-821),-44,(SCI,SOL)),'MS08':((-38,13,-75,257),61,(SOL,)),'MS09':((-240,-120,-44,0),26,(SCI,SOL)),'MS18':((-167,-121,-197,-45),26,(SOL,))}
 NOMS={'AS06':'AmericanSoldier06'}   # MoT donne AS06 a trois soldats ; seul celui qui a une AI_GuardRoom barre le passage
 BASE={'Actor\\Ranger':SOL,'Actor\\MajorUS':OFF,'Actor\\Scientist':SCI,'Actor\\LieutenantFemale':'Woman'}
 def vues(d,a):   # tenues reconnues (tout le temps, pendant l'alarme)
     return TENUES[:d],TENUES[:d if a==0 else a-1]
 VITESSE={1:2.,2:4.,3:8.}   # niveau 0 a 3 -> DecamouflageTimeCoeff : plus c'est grand, plus on est reconnu vite (1 : 10 s, 2 : 6,5 s, 4 : 4,8 s, 8 : 3,9 s). Choix de Hiei- le 01/01 : commencer dur, baisser ensuite
 def niveau(d,a): return max(d,a-1)   # le plus haut des deux, sans ou avec l'alarme
+def vitesse(v): x=niveau(v[1],v[2]); return max(4. if v[3] else 0,VITESSE.get(x,0))   # un garde qui barre un passage : au moins 4
 def roles():
     R={}
     for r in pnj_mot.mot(open('enty_mot.bin','rb').read()):
@@ -73,7 +75,7 @@ def fichier(F,S):
                 if k in('KnowPlayer','Guard','ScoreCivilian'): i=lambda k,v,t=v[0][0]:(k,[(t,v)])
     Z=[b('Zone','global'),b('Zone','global:know',[i('KnowPlayer',1)]),b('Zone','#body'),b('Zone','#lockpick'),b('Zone','alarm')]+[b('Zone','stop_'+g) for g in BARRE]
     fo=[b('Form',t,([i('ScoreCivilian',1)] if t==SCI else [i('Guard',1)] if t==SOL else [])) for t in TENUES]
-    fo+=[b('Form',f,([('DecamouflageTimeCoeff',[(1,VITESSE[niveau(v[1],v[2])])])] if niveau(v[1],v[2])>0 else [])+([i('ScoreCivilian',1)] if v[0] in(SCI,'Woman') else [i('Guard',1)] if v[0]==SOL else [])) for f,v in sorted(F.items()) if f not in TENUES]
+    fo+=[b('Form',f,([('DecamouflageTimeCoeff',[(1,vitesse(v))])] if vitesse(v) else [])+([i('ScoreCivilian',1)] if v[0] in(SCI,'Woman') else [i('Guard',1)] if v[0]==SOL else [])) for f,v in sorted(F.items()) if f not in TENUES]
     re=[]; r=lambda f,t,z,x:re.append(b('Reaction','',[s('ActorForm',f),s('PlayerForm',t),s('PlayerZone',z),s('Reaction',x)]))
     for f,(base,d,a,g) in sorted(F.items()):
         arme=base in(SOL,OFF)
