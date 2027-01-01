@@ -7,14 +7,22 @@ Newest first. Still an experiment: nothing to download yet.
 All code and analysis are done by Claude (Anthropic's AI assistant). Hiei- had the idea and does all the testing
 in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
-![The objectives of Project Y in the menu of Alekhine's Gun](docs/mot2ag/mission-objectives.jpg)
+![Photographing a drawing of Project Y with the camera of Alekhine's Gun](docs/mot2ag/mission-photo.jpg)
 
 ## 2027-01-01: tour of the outfits, ladders and glass
+
+- **Conversations are done (tested in game):** people now answer each other properly all over the level, without having to look for them. The whole fishing conversation was heard from start to end.
+
+- **First test of the photos and of the fake failure:** the camera opens right in front of the drawing, but the photo was not accepted. Alekhine's Gun has a small focus game there, and nothing explains it on screen: the red circle has to fade first.
+  The fake failure did nothing visible: no smoke, no sound, no reaction. Both actions were also too hard to reach, the zones of the original being very small.
+  Changed since (to be tested): much larger zones, a hint for the focus, and smoke that is now part of the level.
 
 - **Objectives and map show up in game (tested):** the three objectives, the original radio message and the marks on the map are there on the first try.
   The photos, the safes, the diversions and the end of the mission are still to be tested.
 
-- **Four floors on the map (to be tested):** Hiei- asked for the floor button to work. The original game shows the whole building on one plan; the map now has a basement, a ground floor and two upper floors,
+  ![The objectives of Project Y in the menu of Alekhine's Gun](docs/mot2ag/mission-objectives.jpg)
+
+- **Four floors on the map (tested):** Hiei- asked for the floor button to work. The original game shows the whole building on one plan; the map now has a basement, a ground floor and two upper floors,
   and the stairs can be clicked to change floor. The game finds the floor of the player from the zones of the level, so they were numbered too.
 
 - **Map and titles fixed, same weapons as the original (to be tested):** some rooms were empty or had a zigzag outline, because Alekhine's Gun only draws shapes turned one way. Long titles also ran into each other.

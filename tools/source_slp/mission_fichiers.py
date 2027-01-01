@@ -20,7 +20,7 @@ T={'PLCN':'LOS ALAMOS LABORATORY','PLCD':'12/6/1944','MSPY':'PROJECT Y','MP00':'
 'TSK4':'LEAVE THE BUILDING','TS4S':plie(txt('leave_task.txt')),'TS4L':nl(txt('leave_task.txt')),
 'PHOT':'TAKE A PHOTO','DOCS':'GET DOCUMENTS','SMKS':'FAKE A FAILURE','CRAL':'ALARM SIGNAL','CLLA':'CALL OFFICER',
 'KLAB':'KEY TO THE SAFE IN THE LABORATORY','KKAB':"KEY TO THE SAFE IN THE COLONEL'S OFFICE",
-'FMAD':'The drawing has been photographed','NKEY':'You have no key to unlock the safe..',
+'FMAD':'The drawing has been photographed','PHLP':'LB / RB: adjust the focus until the circle is no longer red. Then A: take the photo.','NKEY':'You have no key to unlock the safe..',
 'FCOL':'Colonel Scott Baker has been killed','FPRO':'Professor Charles Brown has been killed',
 'KILS':'You have killed too many soldiers.','KILC':'You have killed too many scientists.','KILO':'You have killed too many officers.','KILN':'more left before the guards discover it and raise alarm.'}
 b=lambda n,t='',p=(),s=():{'n':n,'t':t,'p':list(p),'s':list(s)}
@@ -99,7 +99,7 @@ for num,L0 in PG.items():
         if len(r)<nv: c|=1
         G2+=P('<4I2H',c,len(r),len(V2),len(I2),nv,nt)+mm; V2+=[v[z] for z in ordre]; I2+=[w[z] for x in T for z in x]
     open(S+'map_floor0%d.svm'%num,'wb').write(b'PAMS'+P('<2I',0x101,len(V2))+b''.join(P('<3f',*x) for x in V2)+P('<I',len(I2))+P('<%dH'%len(I2),*I2)+P('<I',len(L0))+G2); print('page',num,len(L0),'formes')
-import sef_mot2ag; open(S+'smoke.sef','wb').write(sef_mot2ag.convertit(open(O+'smoke.sef','rb').read()))
+import sef_mot2ag; F=bytearray(sef_mot2ag.convertit(open(O+'smoke.sef','rb').read())); assert F[0x3c:0x40]==bytes(4); F[0x3c]=1; open(S+'smoke.sef','wb').write(F)   # en boucle, comme tube_smoke : c'est le script qui l'eteint
 # --- script
 L=open(N+'ProjectY.lua',newline='').read(); crlf='\r\n' in L; L=L.replace('\r\n','\n'); L=re.sub(r'-- <MISSION>.*?-- </MISSION>\n+','',L,flags=re.S)
 V=json.load(open('mission_photos.json')); m=open('mission.lua').read().replace('--PHOTOS--','\n'.join('\t{ '+', '.join('%.4f'%c for c in V[str(z)]['oeil']+V[str(z)]['dir'])+' },' for z in(1,2,3,4)))

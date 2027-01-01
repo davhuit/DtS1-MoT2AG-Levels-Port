@@ -14,7 +14,7 @@ def tourne(v,q):   # rotation par quaternion (x,y,z,w)
     return (v[0]+w*t[0]+y*t[2]-z*t[1],v[1]+w*t[1]+z*t[0]-x*t[2],v[2]+w*t[2]+x*t[1]-y*t[0])
 def objet(h,R,i): a,n=R[i]; q=a+len(n)+1; return n,struct.unpack_from('<3f',h,q),struct.unpack_from('<4f',h,q+24)
 ACTION='scripts:Triggers\\ActionTrigger.lua'; ZONE='scripts:Triggers\\FunctionTrigger.lua'
-def act(f,txt,uid,test='true'): return ACTION,[f,'','',txt,'0','false',uid,'','false',test,'','false']
+def act(f,txt,uid,test='false'): return ACTION,[f,'','',txt,'0','false',uid,'','false',test,'','false']
 def zone(f): return ZONE,[f]+['']*3+['false']+['']*7
 QUOI={'FotoTrigger_1':act('OnAction_FOT1','PHOT','FOT1'),'FotoTrigger_02':act('OnAction_FOT2','PHOT','FOT2'),'FotoTrigger_03':act('OnAction_FOT3','PHOT','FOT3'),'FotoTrigger_04':act('OnAction_FOT4','PHOT','FOT4'),
  'GetDocsTrigger01':act('OnAction_SEF1','DOCS','SEF1','false'),'GetDocsTrigger02':act('OnAction_SEF2','DOCS','SEF2','false'),
@@ -31,6 +31,8 @@ def declencheurs(vue):
         bas=RO.sol((pos[0],mi[1]-4,pos[2])); bas=bas if mi[1]-9<bas<mi[1]+2 else mi[1]
         y0=min(mi[1],bas+.3); pos=[(mi[0]+ma[0])/2,(y0+ma[1])/2,(mi[2]+ma[2])/2]; h=ma[1]-y0
         if abs(n[0])>.85: w,d=d,w       # boite de MoT alignee sur les axes -> boite tournee d'Alekhine
+        if t['nom'].startswith('Foto'): w=d=26.; pos[0]+=6*n[0]; pos[2]+=6*n[2]   # Hiei- : trop dur de bien se placer avec les boites de MoT
+        elif lua==ACTION: k=14. if 'Docs' in t['nom'] else 20.; w,d=max(w,k),max(d,k)
         ax=abs(math.cos(s))*w/2+abs(math.sin(s))*d/2; az=abs(math.sin(s))*w/2+abs(math.cos(s))*d/2
         C,Z=math.cos(s),math.sin(s)
         L.append(dict(tete='0000000003010000000000000408000000',nom=t['nom'],id=P('<II',0x5B700000+i*0x200,31500+i).hex(),pos=pos,ech=(1,1,1),quat=(0,math.sin(s/2),0,math.cos(s/2)),
@@ -65,6 +67,10 @@ def etages(c):   # numero d'etage de chaque zone (fix[8]) : le jeu ouvre la cart
         et=2 if nom=='VisArea09' else 0 if bas<-20 else 1 if bas<10 else 2 if bas<50 else 3
         o[k+8]=et; C[et]+=1
     assert p==len(c); print('zones par etage',dict(C)); return bytes(o)
+def fumee(c):
+    nom=b'Panne_01'; path=b'game:Levels\\ProjectY\\smoke.sef'; p=(153.,-3.,-356.); lo,hi=(-8,-1.5,-8),(8,40,8)
+    o=P('<IIBH',1,0x804,0,len(nom)+1)+nom+b'\0'+P('<II',0x25010000,7690)+P('<3f3f4f',*p,1,1,1,0,0,0,1)+b'\0\xff\0\xff'+b'SMKS'[::-1]+P('<16f',1,0,0,0,0,1,0,0,0,0,1,0,*p,1)
+    o+=P('<6f',*[a+b for a,b in zip(p,lo)],*[a+b for a,b in zip(p,hi)])+P('<IH',6,len(path)+1)+path+b'\0'; return P('<I',u(c,0)+1)+c[4:]+o
 def main(e,s):
     d=open(e,'rb').read(); res=d[:8]; T=[t for t,_,_ in blocs(d)]; assert b'RGRT' not in T
     h=[d[p+8:p+8+m] for t,p,m in blocs(d) if t==b'HSRB'][0]; R=objs(h); vue={}
@@ -76,6 +82,7 @@ def main(e,s):
         c=d[p+8:p+8+m]
         if t==b'HSRB': c=coffres(c)
         if t==b'ASIV': c=etages(c)
+        if t==b'TFFE': c=fumee(c)
         if t==b'PGAT': A=ancres(); c=P('<I',u(c,0)+len(A))+c[4:]+b''.join(A)
         if t==b'SDNS': k=trg_ag.ecrire(TR); res+=b'RGRT'+P('<I',len(k))+k
         res+=t+P('<I',len(c))+c

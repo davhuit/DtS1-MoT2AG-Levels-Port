@@ -65,6 +65,9 @@ function Level.CoffresMission()
 	end;
 	if ( Level.CrashSound2 == true ) then
 		Level.SonPanne( 'broke02', true );
+		Level.EnableEffect( 'SMKS', true );
+	else
+		Level.EnableEffect( 'SMKS', false );
 	end;
 end
 
@@ -190,6 +193,9 @@ function Level.PrendrePhoto( n )
 	local v = Level.PhotoVues[n];
 	if ( Level.StartFotoCameraGame( v[1], v[2], v[3], v[4], v[5], v[6], 1 ) == true ) then
 		Level.PhotoEnCours = n;
+		print( "Project Y : appareil photo ouvert " .. n );
+		-- mini-jeu du moteur : LB / RB reglent la nettete, le rond n'est plus rouge quand c'est bon
+		Level.SetSubtitle( Level.GetMissionText( 'PHLP' ), 10.0 );
 		Level.StartPlayerCustomAnim( "Custom_Binocular", true, 'FOTO', false );
 		AI.Invoke( "Level.StopPlayerCustomAnim(false)", 0.2 );
 	end;
@@ -208,6 +214,7 @@ function Level.OnFotoCameraGame( finished )
 	if ( finished == false ) then
 		Level.PhotoEnCours = 0;
 		Level.FotoMade[n] = true;
+		print( "Project Y : photo reussie " .. n );
 		Level.StartFotoCameraGame( false );
 		Level.EnableMapMark( 'FOT' .. tostring( n ), false );
 		AI.StartDecamouflage( 50.0, 150.0, 3.0, true );
@@ -220,6 +227,7 @@ function Level.OnFotoCameraGame( finished )
 	else
 		-- appareil range sans photo : on repropose l'action
 		Level.PhotoEnCours = 0;
+		print( "Project Y : appareil range sans photo" );
 		local joueur = Entity.GetNode( Level.GetPlayer() );
 		if ( n == 1 ) then
 			FotoTrigger_1.OnEnterArea( FotoTrigger_1, joueur );
@@ -287,6 +295,7 @@ end
 -------------------------------- diversions --------------------------------
 function Level.SonPanne( nom, marche )
 	local s = Level.FindSound( nom );
+	print( "Project Y : son " .. nom .. " " .. tostring( s ) .. " " .. tostring( marche ) );
 	if ( s == -1 or s == nil ) then
 		return;
 	end;
@@ -302,11 +311,13 @@ function Level.OnAction_SMKS()
 	Level.StationSmoke = true;
 	Level.CrashSound2  = true;
 	Level.EnableMapMark( 'MAK5', false );
-	Level.PlayEffect( "levels\\projecty\\smoke.sef", 153.0, -3.0, -356.0 );
+	print( "Project Y : fausse panne" );
+	Level.EnableEffect( 'SMKS', true );
 	Level.SonPanne( 'broke02', true );
 	AI.StartDecamouflage( 50.0, 80.0, 0.5, true );
 	local npc = AI.FindNPC( 'MP07' );
-	if ( npc != nil and AI.IsDefault( npc ) == true ) then
+	if ( npc != nil ) then
+		print( "Project Y : panne, MP07 disponible " .. tostring( AI.IsDefault( npc ) ) );
 		Level.RunAnchorJob3_Run( npc, 'AN66', 'AN69', 'AN67', true );
 	end;
 end
@@ -321,6 +332,8 @@ end
 function Level.OnExecute_ResetStation()
 	Level.CrashSound2 = false;
 	Level.SonPanne( 'broke02', false );
+	Level.EnableEffect( 'SMKS', false );
+	print( "Project Y : panne reparee" );
 end
 
 -- signal de panne du sous-sol : le soldat MS06 court prevenir l'officier MO01, qui envoie un scientifique
