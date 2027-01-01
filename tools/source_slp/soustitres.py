@@ -36,6 +36,8 @@ function Level.ST( nom, duree, texte )
 	Level.SousTitres[nom] = texte;
 	Level.SousTitresDuree[nom] = duree;
 end
+-- Temps qu'il reste a la phrase affichee : un rire ou une petite reponse (_v_talk_) ne l'efface pas avant la fin.
+Level.SousTitreReste = 0.0;
 """+''.join('Level.ST( "%s", %g, "%s" );\n'%(a,d,t) for a,t,d in L)+"""
 function Level.AfficherReplique( npc, nom )
 	local texte = Level.SousTitres[nom];
@@ -53,7 +55,12 @@ function Level.AfficherReplique( npc, nom )
 	local dz = p.z - z;
 	local d = dx * dx + dy * dy + dz * dz;
 	if ( d < Level.SousTitresDistance * Level.SousTitresDistance ) then
-		Level.SetSubtitle( texte, Level.SousTitresDuree[nom] );
+		if ( string.find( nom, "_v_talk_", 1, true ) == nil ) then
+			Level.SetSubtitle( texte, Level.SousTitresDuree[nom] );
+			Level.SousTitreReste = Level.SousTitresDuree[nom] - 0.8;
+		elseif ( Level.SousTitreReste <= 0.0 ) then
+			Level.SetSubtitle( texte, Level.SousTitresDuree[nom] );
+		end;
 	end;
 	local m = 0;
 	local r = 0.0;
@@ -61,11 +68,17 @@ function Level.AfficherReplique( npc, nom )
 		r = r + 10.0;
 		m = m + 1;
 	end;
-	print( "Project Y : " .. texte .. " a " .. m .. " m" );
+	local ligne = string.gsub( texte, "\\n", " " ); -- la console ne compte qu'une ligne par message
+	print( "Project Y : " .. ligne .. " a " .. m .. " m" );
 end
 
 function Level.LireRepliques( vider )
 	AI.Invoke( "Level.LireRepliques( false )", 0.1 );
+	if ( vider == true ) then
+		Level.SousTitreReste = 0.0;
+	elseif ( Level.SousTitreReste > 0.0 ) then
+		Level.SousTitreReste = Level.SousTitreReste - 0.11;
+	end;
 	for i = 1, 16 do
 		local npc, nom = AI.GetDebugPoint();
 		if ( npc == nil or nom == nil ) then

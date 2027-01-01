@@ -13,6 +13,8 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
 **Where we are:** everything planned for Project Y is now in the level, from the briefing to the exit. This is a candidate version: most of this evening's work has been exported, but not played yet.
 
+- **Laughs no longer wipe a subtitle (to be tested):** when someone laughed during a colleague's story, "(laugh)" replaced the sentence halfway through. Laughs and short answers now wait until the current sentence is over. The console also stops writing two messages on top of each other.
+
 - **Subtitles in five more languages (tested):** Hiei- played the level in Russian, German, Portuguese, Spanish and Italian, and the subtitles show up in all of them. One small flaw in Russian: the game's font has no "ё", which left a hole in some words. It is now written "е", as in the official missions.
 
   ![Subtitles in Russian, German, Portuguese, Spanish and Italian](docs/mot2ag/subtitles-languages.jpg)
