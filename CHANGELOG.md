@@ -11,6 +11,9 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
 ## 2027-01-01: tour of the outfits, ladders and glass
 
+- **Characters should now answer each other (to be tested):** found why a line was never followed by its answer. MoT calls the links between two lines "Dest",
+  Alekhine's Gun only reads links called "Transition". We had kept MoT's name, so all 157 links were silently ignored and every line started a new subject.
+
 - **Subtitles shown in game, doors fixed (tested in game):** the first placeholder subtitle appeared on screen at the first attempt, while two scientists were talking.
   With MoT's player width, Hiei- did not get stuck in a single door.
   The new log also shows a problem we could not see before: a character says a line, but the other one never gives the matching answer. Still to be solved.

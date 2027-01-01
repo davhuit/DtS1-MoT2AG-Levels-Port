@@ -1,6 +1,6 @@
 """Conversations de MoT -> Alekhine's Gun (rien n'est modifie dans le jeu d'origine).
 python3 dialogues.py <dossier de MoT> <dossier d'Alekhine's Gun> <Scripts_ProjectY> [ecrire]
- - Scripts_ProjectY/ConfLogic/py_*.shadvs : lots de repliques convertis (0x101 -> 0x200 ; poses equivalentes ; Node/Dest -> State/Dest)
+ - Scripts_ProjectY/ConfLogic/py_*.shadvs : lots de repliques convertis (0x101 -> 0x200 ; poses equivalentes ; Node/Dest -> State/Transition ; Alekhine IGNORE "Dest")
  - Scripts_ProjectY/pysoundsfx.shadvs     : basesoundsfx.shadvs d'Alekhine + un groupe "py" avec les voix de MoT (lu a la place de l'original par NOTRE COPIE de l'exe, voir Surveiller_AG.ps1)
  - Alekhine's Gun/Sounds/Enemies/Voice/MoT/... : les .wav (fichiers ajoutes)"""
 import sys,os,struct,shutil
@@ -47,7 +47,7 @@ def conv(lot):
     for x in fsm['s']:
         assert x['t'] in noms; D=[]
         for y in x['s']:
-            assert y['n']=='Dest' and y['t'] in noms,(y['n'],y['t']); D.append({'n':'Dest','t':y['t'],'s':[],'p':[(k,[(TY.get(k,4),float(V[0][1]) if TY.get(k)==1 else int(V[0][1]))]) for k,V in y['p']]})
+            assert y['n']=='Dest' and y['t'] in noms,(y['n'],y['t']); D.append({'n':'Transition','t':y['t'],'s':[],'p':[(k,[(TY.get(k,4),float(V[0][1]) if TY.get(k)==1 else int(V[0][1]))]) for k,V in y['p']]})
         S2.append({'n':'State','t':x['t'],'p':[],'s':D})
     return {'n':'root','t':'','p':[],'s':[{'n':'conferention','t':'','p':[],'s':[{'n':'Nodes','t':'','p':[],'s':N2},{'n':'FSM','t':'','p':[],'s':S2}]}]},inf
 def verifie(r,f=None):
