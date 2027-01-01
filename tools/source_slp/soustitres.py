@@ -52,17 +52,20 @@ function Level.AfficherReplique( npc, nom )
 	local dy = p.y - y;
 	local dz = p.z - z;
 	local d = dx * dx + dy * dy + dz * dz;
-	local m = 0;
-	while ( m < 60 and m * m * 100 < d ) do
-		m = m + 1;
-	end;
-	print( "Project Y : " .. texte .. " a " .. m .. " m" );
 	if ( d < Level.SousTitresDistance * Level.SousTitresDistance ) then
 		Level.SetSubtitle( texte, Level.SousTitresDuree[nom] );
 	end;
+	local m = 0;
+	local r = 0.0;
+	while ( r < 600.0 and r * r < d ) do
+		r = r + 10.0;
+		m = m + 1;
+	end;
+	print( "Project Y : " .. texte .. " a " .. m .. " m" );
 end
 
 function Level.LireRepliques( vider )
+	AI.Invoke( "Level.LireRepliques( false )", 0.1 );
 	for i = 1, 16 do
 		local npc, nom = AI.GetDebugPoint();
 		if ( npc == nil or nom == nil ) then
@@ -72,7 +75,6 @@ function Level.LireRepliques( vider )
 			Level.AfficherReplique( npc, nom );
 		end;
 	end;
-	AI.Invoke( "Level.LireRepliques( false )", 0.1 );
 end
 """+FIN+'\n'
 raw=open(f,'rb').read(); crlf=b'\r\n' in raw; s=raw.decode('latin1').replace('\r\n','\n')
