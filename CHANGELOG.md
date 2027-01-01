@@ -11,6 +11,10 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
 ## 2027-01-01: tour of the outfits, ladders and glass
 
+- **The officer and the scientist kept being bumped (fix to be tested):** another scientist walks back and forth to the stairs, and the pair stood exactly on that path.
+  Each bump sent them back to their places instead of letting them talk. They now stand 2.5 m further, along the wall, and a small push no longer interrupts them.
+  The real English sentences do show up in the game's log.
+
 - **Real English subtitles (to be tested):** Hiei- wrote down all 91 sentences, in English and in French. The English ones now replace the placeholders.
   Short answers are no longer a problem either: each sentence has its own sound name, so the text always matches the voice.
   The text also showed which lines mean the same thing for men and women, so they can now answer each other properly in every mixed conversation.
