@@ -45,10 +45,12 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
   ![Glass shattering: office, airlock window, airlock door](docs/mot2ag/glass-breaking.jpg)
 
-- **Random crash:** the game closed without any message in the big hall, after reloading a save four times. The cause is not known. Our
-  separate copy of the game may now use 4 GB of memory instead of 2, but memory is not to blame: it stays around 850 MB, even after
-  several reloads. Windows recorded four crashes, each in a different place (sound, display, interface). The launcher now records the exact
-  path to a crash. The original game file is not changed.
+- **Random crash (a known problem of the original game):** the game closed without any message in the big hall, after reloading a save four
+  times. Alekhine's Gun itself is known for random crashes: PCGamingWiki lists them as unresolved, with the checkpoint system and the
+  sound engine (XAudio2) as suspects. We will try to fix this along the way. First clues: Windows recorded four crashes, each in a
+  different place (sound, display, interface). Memory does not seem to be to blame: it stays around 850 MB, even after several reloads,
+  although our separate copy of the game may now use 4 GB instead of 2. The launcher now records the exact path to a crash. The
+  original game file is not changed.
 
 ![Soldier outfit, green walls and platform, climbing the ladder, stuck behind the railing](docs/mot2ag/ladder-tour.jpg)
 
