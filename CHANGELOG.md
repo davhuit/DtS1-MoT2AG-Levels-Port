@@ -11,6 +11,16 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
 ## 2027-01-01: tour of the outfits, ladders and glass
 
+- **Patrols and routines (to be tested):** MoT's own data for this mission is now read and converted.
+  - 5 soldiers walk their original patrols, including the round on the walkway around the cyclotron.
+  - 33 characters go from one work spot to the next: machines, radios, desks, railings, sweeping, smoking... with MoT's order and durations
+    (88 spots).
+  - MoT's 38 animations do not exist in Alekhine's Gun. Each one is replaced by the closest pose of the game, mostly chosen by measuring the position of
+    the hands and the body in both games. When needed, the character is moved so that the body ends up in the same place.
+  - Still missing: conversations, the alarm buttons, and the spots that belong to the mission itself. The other 34 characters keep their fixed pose or a short loop.
+
+  ![The five patrols and the work spots, seen from above](docs/mot2ag/routines-map.jpg)
+
 - **Random crashes: a cause found in the original game, and a fix (to be tested in game):** the launcher caught a new crash, 79 seconds into a game.
   The guards' AI runs on two threads at once: the main one, and a background one that computes what each guard can see and where he can go.
   Two things were missing in the original code:
