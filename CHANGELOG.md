@@ -11,7 +11,22 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
 ## 2027-01-01: tour of the outfits, ladders and glass
 
-- **60 Hz in full screen (to be tested):** Alekhine's Gun always picks the highest refresh rate of the screen, so it ran at 120 frames per second here.
+- **Half-buried characters (cause found, new fix to be tested):** the first routines work: the characters now go from one work spot to the next. But many
+  of them walk around with their legs under the floor, and some sit next to their chair. Two mistakes in our conversion:
+  - In the official levels, a work spot floats about 3.9 units above the floor and the game lowers the character onto it. Ours were on the floor,
+    so everyone ended up about 4 units too low as soon as they used one. This probably also explains the two characters stuck inside each other.
+  - A work spot points the opposite way from the character who uses it. We had not taken this into account when moving the body to match MoT's pose, so the shift went in the
+    wrong direction. Every seated character now lands within 2 units of a real chair, instead of 8 to 12 units away for most of them.
+
+  ![Before the fix: a scientist and an officer with their legs under the floor](docs/mot2ag/sunk-legs.jpg)
+
+- **Mirror that would not break (new fix, to be tested):** in the basement toilets, the first mirror took several bullets without breaking. The glass
+  is only a few hundredths of a unit in front of the solid box of its frame, so the bullet could hit the frame first. That box is now set further back on
+  both mirror models.
+- **60 Hz, second try (to be tested):** the game did switch to 60 Hz according to its own log, yet it still ran at 120. Most likely Windows keeps the screen at its
+  own refresh rate. Our copy of the game now also spaces its frames itself.
+
+- **60 Hz in full screen (not enough, see above):** Alekhine's Gun always picks the highest refresh rate of the screen, so it ran at 120 frames per second here.
   Our copy of the game now asks for 60. It is a single number at the top of the launcher script; 0 brings the original behaviour back.
 - **Wavy glass (tested in game):** the airlock windows now distort what is behind them, as in MoT, and they still shatter when shot.
 

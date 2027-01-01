@@ -56,11 +56,14 @@ try {
     $f = '{0:x2}{1:x2}0000' -f ($Frequence -band 255), ($Frequence -shr 8)
     $frq = @(
     @(0x501f0d, '8b46148b4e0c', 'e98e6b1c0090'),
-    @(0x6c8aa0, '000000000000000000000000000000000000000000000000', ('837e14007507c74614' + $f + '8b46148b4e0ce95b94e3ff')))
+    @(0x6c8aa0, '000000000000000000000000000000000000000000000000', ('837e14007507c74614' + $f + '8b46148b4e0ce95b94e3ff')),
+    # limite reelle (Windows peut laisser l'ecran a 120 malgre la demande) : voir source_slp\limite_images.py
+    @(0x6c8c30, '000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000', ($f + '0000000000000000000000009c60833d44eabd0000751d6848eabd00ff15b490ac00a148eabd0031d2f735308cac00a344eabd006848eabd00ff15b090ac00a148eabd002b0540eabd003b0544eabd00730a6a00ff155091ac00ebd88b0d40eabd00030d44eabd002b0544eabd003b0544eabd0072068b0d48eabd00890d40eabd00619de93365e3ff')),
+    @(0x3f59d6, 'e815981000', 'e865322d00'))
     $okf = $okv
     foreach ($e in $frq) { if ($okf -and [BitConverter]::ToString($b, $e[0], $e[1].Length / 2).Replace('-', '').ToLower() -ne $e[1]) { $okf = $false } }
     if ($okf) { foreach ($e in $frq) { $h = Hexa $e[2]; [Array]::Copy($h, 0, $b, $e[0], $h.Length) } }
-    Note ('Plein ecran a ' + $Frequence + ' Hz : ' + $okf)
+    Note ('Limite a ' + $Frequence + ' images/s : ' + $okf)
   }
   # petites echelles : l'animation de depart finissait plus haut que le point d'arrivee, le perso etait ramene en bas (voir source_slp\echelle_courte.py)
   if ($EchelleCourte -eq 1) {

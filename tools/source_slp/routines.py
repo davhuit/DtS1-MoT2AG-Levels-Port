@@ -28,6 +28,8 @@ def sol(p):
     w=min((w for w in W if abs(w['pos'][1]-p[1])<14),key=lambda w:math.hypot(w['pos'][0]-p[0],w['pos'][2]-p[2])); y=w['pos'][1]-.03
     return y if -.3<p[1]-y<2 else p[1]
 HORS=[]
+HAUT=3.93   # les ancres officielles sont ~3,9 au-dessus du sol ; posees au sol, le personnage s'enfonce de ~4 u
+def demi(q): return (0.,q[3],0.,-q[1])   # demi-tour vertical
 PTS={P('<I',r['z'])[::-1].decode('latin1') for r in wp_mot.lit(open('mot_PYAW.bin','rb').read())[0] if r['z']}
 def libre(p):
     return any(w['min'][0]<=p[0]<=w['max'][0] and w['min'][2]<=p[2]<=w['max'][2] and w['min'][1]-1<=p[1]<=w['max'][1] for w in W)
@@ -35,14 +37,15 @@ def ancre(i,a):
     t={'nom':'','pos':(a['pos'][0],sol(a['pos']),a['pos'][2]),'q':a['q']}; n=a['par'][0].split(':')[0] if a['type']=='CAIR' else 'Relaxed_Talk_Scratch1' # CheckGuardian : un simple regard
     e=E[n]
     if len(e)>1:
-        p0,q0=t['pos'],t['q']; pnj.asseoir(t,e); ok=libre(t['pos']); ok0=libre(p0)
+        # l'ancre regarde a l'oppose du personnage (les deux jeux) : on tourne d'un demi-tour pour placer le corps, puis on revient
+        p0=t['pos']; t['q']=demi(t['q']); pnj.asseoir(t,e); t['q']=demi(t['q']); ok=libre(t['pos']); ok0=libre(p0)
         if not ok and ok0 and 'Sit' not in e[0]:   # trop pres du meuble : on recule jusqu'a la zone libre
             for f in(.75,.5,.25,0):
                 c=tuple(a+(b-a)*f for a,b in zip(p0,t['pos']))
                 if libre(c): break
             t['pos']=c; ok='recule %g'%f
         HORS.append((a['nom'],e[0],ok0,ok))
-    p=t['pos']; g=a['groupes'][0] if a['groupes'] else 0
+    p=(t['pos'][0],t['pos'][1]+HAUT,t['pos'][2]); g=a['groupes'][0] if a['groupes'] else 0
     k=tete(0x101,0x804,a['nom'],0x5B500000+i*0x200,31000+i,p,t['q'],(p[0]-6,p[1]-4,p[2]-6),(p[0]+6,p[1]+5.86,p[2]+6))
     w=a['par'][1] if a['type']=='CAIR' else ''; assert not w or w in PTS,w   # point de secours (TeleportWaypoint), texte a la fin de la fiche
     pr=[(17,0xffffffff,0,'Animation Name',e[0]),(1,0xffffffff,0,'Use time',a['duree']),(2,0xffffffff,0,'Use Group',g)]
