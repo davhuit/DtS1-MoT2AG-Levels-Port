@@ -12,6 +12,7 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 ## 2027-01-01: tour of the outfits, ladders and glass
 
 - **Alarm buttons working (tested in game):** after a shot, the guard who was on alert waits a few seconds, walks to the button on the wall, presses it, and the siren starts.
+  He even shouts "Alert! We have intruders!": that line was never heard in our tests before.
   As far as Liz Shaw and we know, nobody ever sounds an alarm in Alekhine's Gun. The code inherited from Moment of Truth turns out to be still there and
   still working: it only needed something to start it. Our level script now does.
   MoT's background music also starts in the level, on top of the loudspeaker music that was already there.
@@ -220,6 +221,9 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
   facing the same way and with the same internal name as in MoT. No routine yet, on purpose: they stand (or sit) in place. Both games
   describe characters almost the same way. The first file had no weapons ("EquipmentPack not found"): each level has
   to define its own weapon sets. Fixed; Alekhine's Gun has no Garand or M1 Carbine, so all soldiers carry a Thompson.
+
+  ![MoT's characters in Alekhine's Gun](docs/mot2ag/characters-ingame.jpg)
+
 - **MoT's own character models, tested in game, they work:** the two games use different skeletons, so a script lines up each MoT body with
   Alekhine's skeleton and passes the bone weights over, fingers included. Soldier, officer, scientist (5 variants) and woman are done.
   They are used through a separate launcher: the original game files are not changed.
