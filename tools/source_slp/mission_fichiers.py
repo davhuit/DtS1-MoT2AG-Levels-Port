@@ -13,7 +13,7 @@ def plie(t,n=58):   # ShortDesc : lignes courtes coupees a la main, comme les of
         l+=(' ' if l else '')+m
     return '\\n'.join(o+[l])+'\\n'
 nl=lambda t:'   '+t.strip().replace('\n','\\n')
-T={'PLCN':'LOS ALAMOS LABORATORY','PLCD':'12/6/1944','MSPY':'PROJECT Y','MP00':'LABORATORY',
+T={'PLCN':'LOS ALAMOS LABORATORY','PLCD':'12/6/1944','MSPY':'PROJECT Y','MP00':'BASEMENT','MP01':'GROUND FLOOR','MP02':'1ST FLOOR','MP03':'2ND FLOOR',
 'TSK1':'COPY THE DRAWINGS','TS1S':plie(txt('foto_task.txt')),'TS1L':nl(txt('brief_vch.txt').replace('Berkeley Lab. The Chief','Berkeley Lab.\n   The Chief')),
 'TSK2':'GET THE LABORATORY DOCUMENTS','TS2S':plie(txt('docs1_task.txt')),'TS2L':nl(txt('docs1_task.txt')),
 'TSK3':"GET THE COLONEL'S DOCUMENTS",'TS3S':plie(txt('docs2_task.txt')),'TS3L':nl(txt('docs2_task.txt')),
@@ -30,19 +30,26 @@ def ecrit(nom,r):
 for l in ('','FR_','GE_','IT_','SP_','PT_','RU_'): ecrit(l+'missiontext.shadvs',b('root','',[s(k,v) for k,v in T.items()]))
 # photographie : pas d'appareil a choisir dans AG, il fait partie de l'action
 ecrit('briefing.shadvs',b('root','',[i('EquipmentProductionDate',1945)]+[s('EquipItem',x) for x in('KnifeNR43','HiStandart','Chloroform')]))
+def hall(x,z): return -442<x<-39 and -44<z<258   # salle du cyclotron : une seule page (sous-sol), passerelles comprises
+def etage(p):   # position d'une marque -> page
+    x,y,z=p
+    return 0 if hall(x,z) or y<-15 else 1 if y<15 else 2 if y<50 else 3
 def marque(nom,pos,lien=None,**k):
-    p=[f('Position',*pos),i('Floors',0),]
+    et=etage(pos); p=[f('Position',*pos),i('Floors',et),]
     if nom in('SEF1','SEF2','LEAV'): p.append(o('LinkTask'))
     elif lien: p+=[o('LinkTask'),s('LinkId',lien)]
-    return b('mark',nom,p+[o('ShowOnCompass'),i('CompassFloor',0)])
+    return b('mark',nom,p+[o('ShowOnCompass'),i('CompassFloor',et)])
 import sh1
 M=[]
 for x in [x for x in sh1.lire(O+'map.shadvs')[0]['s'] if x['n']=='marks'][0]['s']:
     d=dict(x['p']); n=x['t']
     if n=='LEVV': continue   # dans AG la marque LEAV suffit
     M.append(marque(n,[v for _,v in d['pos']],d['LinkTask'][0][1] if 'LinkTask' in d else None))
+# zones cliquables (x0,z0,x1,z1) -> page : les escaliers, et la porte de la salle du cyclotron
+E01=(148,-687,184,-639); E12=[(-157,-549,-122,-497),(-16,-479,36,-460)]; E23=[(-51,-242,-1,-206),(-96,-325,-45,-289),(-106,-81,-53,-46)]
+SAUTS={0:[(E01,1),((-158,-43,-131,-25),2)],1:[(E01,0)]+[(r,2) for r in E12],2:[(r,1) for r in E12]+[(r,3) for r in E23]+[((-441,-43,-40,257),0)],3:[(r,2) for r in E23]}
 ecrit('map.shadvs',b('root','',[s('placeName','$PLCN'),s('placeDate','$PLCD'),s('missionName','$MSPY')],[
- b('floor','0',[s('vmap','Levels\\ProjectY\\map_floor00.svm'),f('DefaultZoom',.65),f('MinZoom',.3),s('Desc','$MP00')]),
+ *[b('floor',str(z),[s('vmap','Levels\\ProjectY\\map_floor0%d.svm'%z),f('DefaultZoom',.65),f('MinZoom',.3),s('Desc','$MP0%d'%z)],[b('JumpZones','',[('zone',[(1,float(c)) for c in r]+[(3,v)]) for r,v in SAUTS[z]])]) for z in range(4)],
  b('Tasks','',(),[b('Task',k,[s('LongDesc','$TS%dL'%z),s('ShortDesc','$TS%dS'%z)]+([s('ShowOnBriefing','TSK%d'%z)] if z<4 else [])) for z,k in enumerate(('FOTO','SEF1','SEF2','LEAV'),1)]),
  b('Marks','',(),M)]))
 # --- carte vectorielle 0x100 -> 0x101
@@ -69,16 +76,29 @@ def contour(T):   # bord de la forme : aretes vues une seule fois, mises bout a 
     r=[next(iter(B))]
     while B.get(r[-1]) not in (None,r[0]) and len(r)<=len(B): r.append(B[r[-1]])
     return r if len(r)==len(B) else None
-for fl,a,nv,ii,nt,mm in G:
-    c=style(fl,mm); st[c]=st.get(c,0)+1; v=VT[a:a+nv]; T=[IX[ii+3*z:ii+3*z+3] for z in range(nt)]
-    # Alekhine ne dessine que les triangles tournes dans le sens negatif (tous les .svm officiels)
-    T=[(x,y,w) if sens(v[x],v[y],v[w])<=0 else (x,w,y) for x,y,w in T]; r=contour(T)
-    if r is None: print('  forme repliee, ordre d origine',a,nv); r=list(range(nv))
-    r=r[::-1]; ordre=r+[z for z in range(nv) if z not in r]; w={o:z for z,o in enumerate(ordre)}   # bord d'abord, puis le point central s'il y en a un
-    if r and len(r)<nv: c|=1
-    G2+=P('<4I2H',c,len(r),len(V2),len(I2),nv,nt)+mm; V2+=[v[z] for z in ordre]; I2+=[w[z] for x in T for z in x]
-out=b'PAMS'+P('<2I',0x101,n)+b''.join(P('<3f',*x) for x in V2)+P('<I',k)+P('<%dH'%k,*I2)+P('<I',g)+G2
-open(S+'map_floor00.svm','wb').write(out); print('carte',n,'sommets',g,'formes',{hex(a):b for a,b in st.items()})
+def pages(mm):
+    x0,y0,z0,x1,y1,z1=struct.unpack('<6f',mm); x,z=(x0+x1)/2,(z0+z1)/2; R=set()
+    if (x1<-39 and x0<-40 and z0>-44) or (x1<-200 and z1<-780): R={0}   # salle du cyclotron ; escalier du hall ouest
+    else:
+        for y in (y0,y1): R.add(0 if y<-20 else 1 if y<15 else 2 if y<50 else 3)
+    for r,(u0,u1) in [(E01,(0,1))]+[(r,(1,2)) for r in E12]+[(r,(2,3)) for r in E23]:   # cages d'escalier : sur les deux pages
+        if x0<(r[0]+r[2])/2<x1 and z0<(r[1]+r[3])/2<z1 and max(x1-x0,z1-z0)<110: R|={u0,u1}
+    if (x1-x0)>390: R.add(2)   # la salle du cyclotron se voit aussi au 1er (on y entre par la)
+    return R
+PG={z:[] for z in range(4)}
+for g0 in G:
+    for z in pages(g0[5]): PG[z].append(g0)
+for num,L0 in PG.items():
+    V2=[]; I2=[]; G2=b''
+    for fl,a,nv,ii,nt,mm in L0:
+        c=style(fl,mm); st[c]=st.get(c,0)+1; v=VT[a:a+nv]; T=[IX[ii+3*z:ii+3*z+3] for z in range(nt)]
+        # Alekhine ne dessine que les triangles tournes dans le sens negatif (tous les .svm officiels)
+        T=[(x,y,w) if sens(v[x],v[y],v[w])<=0 else (x,w,y) for x,y,w in T]; r=contour(T)
+        if r is None: r=list(range(nv))   # passerelles repliees : ordre d'origine
+        r=r[::-1]; ordre=r+[z for z in range(nv) if z not in r]; w={o:z for z,o in enumerate(ordre)}   # bord d'abord, puis le point central s'il y en a un
+        if len(r)<nv: c|=1
+        G2+=P('<4I2H',c,len(r),len(V2),len(I2),nv,nt)+mm; V2+=[v[z] for z in ordre]; I2+=[w[z] for x in T for z in x]
+    open(S+'map_floor0%d.svm'%num,'wb').write(b'PAMS'+P('<2I',0x101,len(V2))+b''.join(P('<3f',*x) for x in V2)+P('<I',len(I2))+P('<%dH'%len(I2),*I2)+P('<I',len(L0))+G2); print('page',num,len(L0),'formes')
 import sef_mot2ag; open(S+'smoke.sef','wb').write(sef_mot2ag.convertit(open(O+'smoke.sef','rb').read()))
 # --- script
 L=open(N+'ProjectY.lua',newline='').read(); crlf='\r\n' in L; L=L.replace('\r\n','\n'); L=re.sub(r'-- <MISSION>.*?-- </MISSION>\n+','',L,flags=re.S)

@@ -54,6 +54,17 @@ def coffres(h):
         n,p,_=objet(h,R,i); assert b'seif_mod_door' in n.lower(); z=R[i+1][0]; q=h.rfind(bytes(5)+b'\x20'+bytes(8)+b'\x80\x3f\x04\0\0\0\0',0,z); assert R[i][0]<q and z-q<48,(z-q)
         c[q:q+4]=nom[::-1]; print('coffre',i,nom,[round(x,1) for x in p])
     return bytes(c)
+def etages(c):   # numero d'etage de chaque zone (fix[8]) : le jeu ouvre la carte sur la page de la zone du joueur
+    from visa import zone,tail
+    import collections
+    n=u(c,0); p=4; o=bytearray(c); C=collections.Counter()
+    for _ in range(n):
+        r,p=zone(c,p); q=p; t,p=tail(c,p,r['fl']); k=c.index(t['fix'],q)
+        assert c.count(t['fix'],q,p)==1
+        bas=r['pos'][1]+r['min'][1] if r['min'][1]<0 else r['min'][1]; nom=r['name'].decode()
+        et=2 if nom=='VisArea09' else 0 if bas<-20 else 1 if bas<10 else 2 if bas<50 else 3
+        o[k+8]=et; C[et]+=1
+    assert p==len(c); print('zones par etage',dict(C)); return bytes(o)
 def main(e,s):
     d=open(e,'rb').read(); res=d[:8]; T=[t for t,_,_ in blocs(d)]; assert b'RGRT' not in T
     h=[d[p+8:p+8+m] for t,p,m in blocs(d) if t==b'HSRB'][0]; R=objs(h); vue={}
@@ -64,6 +75,7 @@ def main(e,s):
     for t,p,m in blocs(d):
         c=d[p+8:p+8+m]
         if t==b'HSRB': c=coffres(c)
+        if t==b'ASIV': c=etages(c)
         if t==b'PGAT': A=ancres(); c=P('<I',u(c,0)+len(A))+c[4:]+b''.join(A)
         if t==b'SDNS': k=trg_ag.ecrire(TR); res+=b'RGRT'+P('<I',len(k))+k
         res+=t+P('<I',len(c))+c

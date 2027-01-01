@@ -14,6 +14,9 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 - **Objectives and map show up in game (tested):** the three objectives, the original radio message and the marks on the map are there on the first try.
   The photos, the safes, the diversions and the end of the mission are still to be tested.
 
+- **Four floors on the map (to be tested):** Hiei- asked for the floor button to work. The original game shows the whole building on one plan; the map now has a basement, a ground floor and two upper floors,
+  and the stairs can be clicked to change floor. The game finds the floor of the player from the zones of the level, so they were numbered too.
+
 - **Map and titles fixed, same weapons as the original (to be tested):** some rooms were empty or had a zigzag outline, because Alekhine's Gun only draws shapes turned one way. Long titles also ran into each other.
   The player now starts with the equipment recommended by the original: silenced pistol, knife and chloroform.
 
@@ -21,7 +24,7 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
   *First version, in game.*
 
-  ![The map after the fix](docs/mot2ag/mission-map-fixed.png)
+  ![The map after the fix, split into four floors](docs/mot2ag/mission-map-floors.png)
 
   *After the fix, drawn by our own tool.*
 
