@@ -7,15 +7,22 @@ Newest first. Still an experiment: nothing to download yet.
 All code and analysis are done by Claude (Anthropic's AI assistant). Hiei- had the idea and does all the testing
 in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
-![A scientist and a woman talking in the classroom, with voices and placeholder subtitles](docs/mot2ag/classroom-talk.jpg)
+![The officer and the scientist talking, with the real English subtitles](docs/mot2ag/real-subtitle.jpg)
 
 ## 2027-01-01: tour of the outfits, ladders and glass
 
-- **The officer and the scientist kept being bumped (fix to be tested):** another scientist walks back and forth to the stairs, and the pair stood exactly on that path.
+- **Real English subtitles on screen (tested in game):** with nobody bumping into them, the officer and the scientist talk again, now with Hiei-'s transcribed sentences.
+
+  ![Officer and scientist with a real subtitle](docs/mot2ag/real-subtitle.jpg)
+
+- **Back to their original place (to be tested):** moved against the wall, the pair looked out of place. They return to where MoT puts them,
+  and the people who take the stairs now walk around them instead.
+
+- **The officer and the scientist kept being bumped (confirmed, see above):** another scientist walks back and forth to the stairs, and the pair stood exactly on that path.
   Each bump sent them back to their places instead of letting them talk. They now stand 2.5 m further, along the wall, and a small push no longer interrupts them.
   The real English sentences do show up in the game's log.
 
-- **Real English subtitles (to be tested):** Hiei- wrote down all 91 sentences, in English and in French. The English ones now replace the placeholders.
+- **Real English subtitles (work, see above):** Hiei- wrote down all 91 sentences, in English and in French. The English ones now replace the placeholders.
   Short answers are no longer a problem either: each sentence has its own sound name, so the text always matches the voice.
   The text also showed which lines mean the same thing for men and women, so they can now answer each other properly in every mixed conversation.
 
