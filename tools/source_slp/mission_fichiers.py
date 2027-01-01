@@ -20,7 +20,7 @@ T={'PLCN':'LOS ALAMOS LABORATORY','PLCD':'12/6/1944','MSPY':'PROJECT Y','MP00':'
 'TSK4':'LEAVE THE BUILDING','TS4S':plie(txt('leave_task.txt')),'TS4L':nl(txt('leave_task.txt')),
 'PHOT':'TAKE A PHOTO','DOCS':'GET DOCUMENTS','SMKS':'FAKE A FAILURE','CRAL':'ALARM SIGNAL','CLLA':'CALL OFFICER',
 'KLAB':'KEY TO THE SAFE IN THE LABORATORY','KKAB':"KEY TO THE SAFE IN THE COLONEL'S OFFICE",
-'FMAD':'The drawing has been photographed','PHLP':'LB / RB: adjust the focus until the circle is no longer red. Then A: take the photo.','NKEY':'You have no key to unlock the safe..',
+'FMAD':'The drawing has been photographed','PHLP':'LB / RB: adjust the focus until the circle is no longer red. Then A: take the photo.','NKEY':'You have no key to unlock the safe.',
 'FCOL':'Colonel Scott Baker has been killed','FPRO':'Professor Charles Brown has been killed',
 'KILS':'You have killed too many soldiers.','KILC':'You have killed too many scientists.','KILO':'You have killed too many officers.','KILN':'more left before the guards discover it and raise alarm.',
 'ALRM':'The alarm has been raised. Guards are on high alert.','ALTM':'left before all exits from the building are locked','ALTS':'seconds left','ALFA':'All exits from the building have been blocked','ALFI':'Guards are standing down.',
@@ -46,12 +46,13 @@ for l in open('../../Traductions/ProjectY_textes.txt',encoding='utf-8-sig').read
     if m: cur=m.group(1)
     elif l[:2] in TR and l[2:3]==':': TR[l[:2]][cur]=l[3:].strip()
 US=TR['US']; CODE={v.replace('\\n',' '):k for k,v in US.items()}
-E1=dict(T); E1.update((k,coupe(v)) for k,v in US.items())
+MSG=('FMAD','PHLP','NKEY','ALRM','ALFI','STP1','STP2','STP3','STP4','STP5')   # affiches comme les sous-titres
+E1=dict(T); E1.update((k,coupe(v)) for k,v in US.items()); E1.update((k,coupe(T[k])) for k in MSG)
 ecrit('missiontext.shadvs',b('root','',[s(k,v) for k,v in E1.items()]))
 for g,(pre,cp) in LG.items():   # texte absent = anglais
     F1=dict(E1)
     for k,v in TR[g].items():
-        if k in US: F1[k]=coupe(v)
+        if k in US or k in MSG: F1[k]=coupe(v)
         elif k in('TS1S','TS2S','TS3S','TS4S'):
             F1[k]=plie(v)
             if k!='TS1S': F1[k[:3]+'L']=nl(v)

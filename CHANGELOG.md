@@ -11,7 +11,7 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
 ## 2027-01-01: tour of the outfits, ladders and glass
 
-- **Subtitles in the seven languages of the game (to be tested):** the conversations now also have German, Italian, Spanish, Portuguese and Russian subtitles. They are machine translations for now, and still have to be checked by people who speak the languages. In these five languages, the objectives and messages are still in English.
+- **The whole mission in the seven languages of the game (to be tested):** briefing, objectives, map, messages and conversations now exist in English, French, German, Italian, Spanish, Portuguese and Russian. The German, Italian, Spanish, Portuguese and Russian texts are first versions: they still have to be checked by people who speak the languages.
 
 - **Guards react to your outfit (to be tested):** as in Moment of Truth, eight guards now block a passage and tell you who is allowed: officers only, no scientists, or no soldiers. Some people can also see through your disguise: a few of them all the time, many more once the alarm is raised.
   Moment of Truth has four levels of suspicion, Alekhine's Gun only one, so they all recognise you at the same speed. Picking a lock in front of somebody is now noticed too.

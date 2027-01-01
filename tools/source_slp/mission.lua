@@ -16,6 +16,10 @@ Level.AlarmeTemps['60']  = "01:00";
 Level.AlarmeTemps['45']  = "00:45";
 Level.AlarmeTemps['30']  = "00:30";
 Level.AlarmeTemps['20']  = "00:20";
+for i = 1, 9 do
+	Level.AlarmeTemps[tostring( i )] = "00:0" .. tostring( i );
+end;
+Level.AlarmeTemps['10']  = "00:10";
 
 -- Bouton enfonce, ou trop de morts
 function Level.OnAlert( alertGroupId )
@@ -93,10 +97,12 @@ function Level.TicAlarme( reste )
 	end;
 	local texte = Level.AlarmeTemps[reste];
 	if ( texte != nil ) then
-		Level.SetPlayerMessage( Level.GetPlayer(), texte .. " " .. Level.GetMissionText( 'ALTM' ), 6.0 );
+		local duree = 6.0;
+		if ( Level.AlarmeReste <= 10 ) then
+			duree = 1.0; -- les 10 dernieres secondes une par une
+		end;
+		Level.SetPlayerMessage( Level.GetPlayer(), texte .. " " .. Level.GetMissionText( 'ALTM' ), duree );
 		Level.DireTest( "[test alarme] reste " .. texte );
-	elseif ( Level.AlarmeReste <= 10 ) then
-		Level.SetPlayerMessage( Level.GetPlayer(), reste .. " " .. Level.GetMissionText( 'ALTS' ), 1.0 );
 	end;
 	if ( reste == '120' or reste == '60' ) then
 		Level.AlerterGardes(); -- ceux qui se sont calmes
