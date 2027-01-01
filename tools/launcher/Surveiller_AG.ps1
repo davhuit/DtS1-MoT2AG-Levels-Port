@@ -20,6 +20,8 @@ try {
     # descente : lachait a 10 u du bas ; descend maintenant les barreaux tant qu'il reste de la place
     @(0x2dab1b, 'F2-0F-58-15-78-C4-AC-00', 'F2-0F-58-15-68-9B-AC-00'),
     @(0x2daab5, 'F2-0F-10-0D-40-6B-B0-00', 'F2-0F-10-0D-A8-F6-AC-00'),
+    # descente : glissade de 60 a 18 u/s (sur une petite echelle, la fin passait en 0,06 s)
+    @(0x2da625, 'F2-0F-59-0D-70-BA-AC-00', 'F2-0F-59-0D-D0-E1-AC-00'),
     # montee : sans fondu de 0,1 s vers l'animation d'arrivee (les bras retombaient pendant ce fondu)
     @(0x2da1d0, 'D9-05-60-C8-AC-00-57-6A', 'D9-EE-90-90-90-90-57-6A'))
   $ok = $b.Length -eq 8531968

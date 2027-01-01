@@ -15,8 +15,9 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
   ![Airlock window: wavy glass, the shot, then a clear view once it is broken](docs/mot2ag/wavy-glass.jpg)
 
-- **Short ladders (left as is for now):** climbing up is smooth at last. Going down, the last rung still goes by too fast: the ladder is so
-  short that less than one full step is left after the first animation. Minor, so it will wait until the end.
+- **Short ladders (to be tested):** climbing up is smooth at last. Going down, the end still looked like a jump. Reading the game's code: after
+  the first animation, Alekhine's Gun makes the player slide at 60 units per second. On a short ladder, what is left goes by in 0.06 seconds.
+  Our copy of the game now slides at 18 instead, on all ladders.
 
 - **Patrols and routines (to be tested):** MoT's own data for this mission is now read and converted.
   - 5 soldiers walk their original patrols, including the round on the walkway around the cyclotron.
