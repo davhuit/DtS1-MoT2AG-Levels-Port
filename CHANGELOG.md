@@ -7,15 +7,22 @@ Newest first. Still an experiment: nothing to download yet.
 All code and analysis are done by Claude (Anthropic's AI assistant). Hiei- had the idea and does all the testing
 in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
-![Two scientists having a conversation in Alekhine's Gun](docs/mot2ag/scientists-talking.jpg)
+![A conversation with a subtitle (placeholder text) in Alekhine's Gun](docs/mot2ag/subtitle-test.jpg)
 
 ## 2027-01-01: tour of the outfits, ladders and glass
 
-- **Subtitles for conversations, first try (to be tested):** each line spoken near the player should now show a placeholder such as "subtitle test 29", until the
+- **Subtitles shown in game, doors fixed (tested in game):** the first placeholder subtitle appeared on screen at the first attempt, while two scientists were talking.
+  With MoT's player width, Hiei- did not get stuck in a single door.
+  The new log also shows a problem we could not see before: a character says a line, but the other one never gives the matching answer. Still to be solved.
+  The other groups in the level have not been checked yet.
+
+  ![Placeholder subtitle during a conversation](docs/mot2ag/subtitle-test.jpg)
+
+- **Subtitles for conversations, first try (works, see above):** each line spoken near the player should now show a placeholder such as "subtitle test 29", until the
   real sentences are written down. The engine picks the lines by itself, so our copy of the game hands each one to the level script, which checks the
   distance and displays the text. Known limit: short answers ("yeah", laughs) are picked at random from a few recordings, so the game cannot tell which one it plays.
 
-- **Getting stuck in open doors (to be tested):** Hiei- kept getting stuck in doorways and said the character felt too big for them. He was right: the player
+- **Getting stuck in open doors (fixed, see above):** Hiei- kept getting stuck in doorways and said the character felt too big for them. He was right: the player
   is 10% wider in Alekhine's Gun than in Moment of Truth, and wider than the guards, who walk through without trouble. Our copy of the settings
   puts MoT's width back.
 - **Who says what (to be tested):** our copy of the game now writes every line of a MoT conversation in its log, with the name of the speaker.
