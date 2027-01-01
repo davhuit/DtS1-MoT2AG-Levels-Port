@@ -11,6 +11,8 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
 ## 2027-01-01: tour of the outfits, ladders and glass
 
+- **Crash fix considered good:** 26 test sessions since the fix, about 1 h 40 of play, and not a single crash. Only tested in Project Y so far, not in the normal missions.
+
 - **Real English subtitles on screen (tested in game):** with nobody bumping into them, the officer and the scientist talk again, now with Hiei-'s transcribed sentences.
 
   ![Officer and scientist with a real subtitle](docs/mot2ag/real-subtitle.jpg)
