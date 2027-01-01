@@ -1,5 +1,7 @@
 # Lance la COPIE d'Alekhine's Gun (jamais l'original) avec 4 Go autorises, note la memoire, et garde les journaux si le jeu se ferme.
 param([string]$Jeu, [string]$Sortie)
+# Frequence demandee en plein ecran (images par seconde). 0 = la plus haute de l'ecran, comme le jeu d'origine.
+$Frequence = 60
 $exe = Join-Path $Jeu 'AlekhinesGun.exe'
 $jour = Get-Date -Format 'yyyy-MM-dd_HH-mm-ss'
 $dos = Join-Path $Sortie $jour
@@ -47,6 +49,17 @@ try {
   foreach ($e in $ver) { if ($okv -and [BitConverter]::ToString($b, $e[0], $e[1].Length / 2).Replace('-', '').ToLower() -ne $e[1]) { $okv = $false } }
   if ($okv) { foreach ($e in $ver) { $h = Hexa $e[2]; [Array]::Copy($h, 0, $b, $e[0], $h.Length) } }
   Note ('Verrou memoire IA : ' + $okv)
+  # frequence d'affichage : le jeu prend la plus haute ; on remplace sa demande "0" par la notre (repli automatique si l'ecran ne l'a pas)
+  if ($Frequence -gt 0 -and $Frequence -le 1000) {
+    $f = '{0:x2}{1:x2}0000' -f ($Frequence -band 255), ($Frequence -shr 8)
+    $frq = @(
+    @(0x501f0d, '8b46148b4e0c', 'e98e6b1c0090'),
+    @(0x6c8aa0, '000000000000000000000000000000000000000000000000', ('837e14007507c74614' + $f + '8b46148b4e0ce95b94e3ff')))
+    $okf = $okv
+    foreach ($e in $frq) { if ($okf -and [BitConverter]::ToString($b, $e[0], $e[1].Length / 2).Replace('-', '').ToLower() -ne $e[1]) { $okf = $false } }
+    if ($okf) { foreach ($e in $frq) { $h = Hexa $e[2]; [Array]::Copy($h, 0, $b, $e[0], $h.Length) } }
+    Note ('Plein ecran a ' + $Frequence + ' Hz : ' + $okf)
+  }
   [IO.File]::WriteAllBytes($exe, $b)
   $relu = [IO.File]::ReadAllBytes($exe)
   Note ('4 Go autorises : ' + (($relu[$c] -band 0x20) -ne 0))

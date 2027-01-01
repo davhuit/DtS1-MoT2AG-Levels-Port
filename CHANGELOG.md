@@ -11,6 +11,8 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
 ## 2027-01-01: tour of the outfits, ladders and glass
 
+- **60 Hz in full screen (to be tested):** Alekhine's Gun always picks the highest refresh rate of the screen, so it ran at 120 frames per second here.
+  Our copy of the game now asks for 60. It is a single number at the top of the launcher script; 0 brings the original behaviour back.
 - **Wavy glass (tested in game):** the airlock windows now distort what is behind them, as in MoT, and they still shatter when shot.
 
   ![Airlock window: wavy glass, the shot, then a clear view once it is broken](docs/mot2ag/wavy-glass.jpg)
