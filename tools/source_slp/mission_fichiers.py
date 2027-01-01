@@ -49,7 +49,7 @@ for x in [x for x in sh1.lire(O+'map.shadvs')[0]['s'] if x['n']=='marks'][0]['s'
 E01=(148,-687,184,-639); E12=[(-157,-549,-122,-497),(-16,-479,36,-460)]; E23=[(-51,-242,-1,-206),(-96,-325,-45,-289),(-106,-81,-53,-46)]
 SAUTS={0:[(E01,1),((-158,-43,-131,-25),2)],1:[(E01,0)]+[(r,2) for r in E12],2:[(r,1) for r in E12]+[(r,3) for r in E23]+[((-441,-43,-40,257),0)],3:[(r,2) for r in E23]}
 ecrit('map.shadvs',b('root','',[s('placeName','$PLCN'),s('placeDate','$PLCD'),s('missionName','$MSPY')],[
- *[b('floor',str(z),[s('vmap','Levels\\ProjectY\\map_floor0%d.svm'%z),f('DefaultZoom',.65),f('MinZoom',.3),s('Desc','$MP0%d'%z)],[b('JumpZones','',[('zone',[(1,float(c)) for c in r]+[(3,v)]) for r,v in SAUTS[z]])]) for z in range(4)],
+ *[b('floor',str(z),[s('vmap','Levels\\ProjectY\\map_floor0%d.svm'%z),f('DefaultZoom',.97),f('MinZoom',(.79,.69,.78,.78)[z]),s('Desc','$MP0%d'%z)],[b('JumpZones','',[('zone',[(1,float(c)) for c in r]+[(3,v)]) for r,v in SAUTS[z]])]) for z in range(4)],
  b('Tasks','',(),[b('Task',k,[s('LongDesc','$TS%dL'%z),s('ShortDesc','$TS%dS'%z)]+([s('ShowOnBriefing','TSK%d'%z)] if z<4 else [])) for z,k in enumerate(('FOTO','SEF1','SEF2','LEAV'),1)]),
  b('Marks','',(),M)]))
 # --- carte vectorielle 0x100 -> 0x101

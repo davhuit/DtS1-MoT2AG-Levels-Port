@@ -11,7 +11,10 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
 ## 2027-01-01: tour of the outfits, ladders and glass
 
-- **Slow map cursor (to be tested):** with a controller, the cursor of the map crawls. This comes from the game: it moves the cursor by a fixed step per frame instead of per second, so it gets slower with our 60 FPS limit. Our copy of the game now moves it three times faster.
+- **The map opens on the whole floor (to be tested):** it used to open very close to the player, and even the widest zoom could not show a floor entirely. The widest zoom now fits each floor in the frame, and our copy of the game opens the map that way.
+
+- **Slow map cursor (tested, "much better"):** with a controller, the cursor of the map crawls. This comes from the game: it moves the cursor by a fixed step per frame instead of per second, so it gets slower with our 60 FPS limit. Our copy of the game now moves it three times faster.
+  It has since been rewritten to count in seconds (same speed at 60 FPS), and it is an option of [version 0.3 of the crash fix](https://github.com/davhuit/Alekhine-s-Gun-Random-Crashes-Fix).
 
 - **Two funny poses fixed (to be tested):** Hiei- caught a scientist peeing in a washbasin. The original game does it too: it reuses that animation in front of the basin of the showers. Alekhine's Gun has a real "wash hands" animation, so he now uses that one.
   In the control room, a scientist had his whole hand inside a cabinet. He and his colleague at the same kind of cabinet now stand 22 cm further back.
