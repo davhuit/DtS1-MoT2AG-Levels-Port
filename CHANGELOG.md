@@ -11,6 +11,10 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
 ## 2027-01-01: tour of the outfits, ladders and glass
 
+- **Subtitles for conversations, first try (to be tested):** each line spoken near the player should now show a placeholder such as "subtitle test 29", until the
+  real sentences are written down. The engine picks the lines by itself, so our copy of the game hands each one to the level script, which checks the
+  distance and displays the text. Known limit: short answers ("yeah", laughs) are picked at random from a few recordings, so the game cannot tell which one it plays.
+
 - **Getting stuck in open doors (to be tested):** Hiei- kept getting stuck in doorways and said the character felt too big for them. He was right: the player
   is 10% wider in Alekhine's Gun than in Moment of Truth, and wider than the guards, who walk through without trouble. Our copy of the settings
   puts MoT's width back.

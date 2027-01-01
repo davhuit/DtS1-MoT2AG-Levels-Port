@@ -470,3 +470,9 @@ Repli si ca plante : ProjectY_portes3.slp (version validee).
   Chaque nom = une seule phrase. Affichage possible ensuite par 0x786290 (Level.SetSubtitle), a filtrer selon la distance au joueur ; attention, les conversations tournent dans le fil de l'IA.
   VOIX A TRANSCRIRE : X:\AG_Tools\MoT_vers_AG\Voix_a_transcrire (74 phrases numerotees + autres_voix + transcription.txt), fait par voix.py. Hiei- ecrit l'anglais, le francais viendra plus tard. NE PAS ecraser transcription.txt.
   LIBRE dans l'exe a partir de 0xac8d20.
+- 01/01 06:20 : SOUS-TITRES, 1er ESSAI (A TESTER, sans exporter), textes bidon "subtitle test N" (N = numero du .wav dans Voix_a_transcrire).
+  Chaine : moteur -> crochet 0xac8cd0 (mouchard.py) -> file de 16 en 0xbdea60/64/80 -> AI.GetDebugPoint (liaison 0xbac8dc detournee vers 0xac8d2b, rend npc, nom) -> Level.LireRepliques dans ProjectY.lua (toutes les 0,1 s) -> Level.SetSubtitle si le joueur est a moins de 80 u (8 m).
+  dts3.log : "Project Y : voix [...]" pour toutes les repliques, "Project Y : sous-titre affiche : ..." pour celles montrees.
+  Bloc genere dans ProjectY.lua par source_slp\soustitres.py (lit transcription.txt, US ou FR) : a RELANCER quand Hiei- a rempli la feuille.
+  LIMITE : 12 sons de petites reponses (talk_other, kivok, laught, dont_know) tirent au hasard parmi 2 a 4 phrases, le nom ne dit pas laquelle ("subtitle test 24/66/70/73"). Les vrais dialogues, eux, ont une seule phrase.
+  Liz Shaw conseille UI/strings.shadvs pour ranger les textes par langue (pas regarde). Retour arriere : _vieux\avant_soustitres (Surveiller_AG.ps1, ProjectY.lua). LIBRE dans l'exe : code a partir de 0xac8d90, donnees a partir de 0xbdeb00.
