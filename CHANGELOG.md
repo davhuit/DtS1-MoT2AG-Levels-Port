@@ -13,6 +13,8 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
 **Where we are:** everything planned for Project Y is now in the level, from the briefing to the exit. This is a candidate version: most of this evening's work has been exported, but not played yet.
 
+- **Picking a lock in front of a guard (fix to be tested):** in our level the guard waited behind the player until the lock was open, then fired. Hiei- checked in an official mission, the hotel in Bern: there the guard walks up and cuts the lock-picking short. Our guards got stuck on a gesture the game could not find; they now interrupt first and make a gesture afterwards.
+
 - **More guards tested in game:** two more guards do their job. One sends scientists away from the showers, another protects the laboratory: he stops the player at the door, then he and a colleague open fire when the player stays inside. Picking a lock in front of a patrol ends badly too.
 
   ![The guard of the laboratory stops the player](docs/mot2ag/guard-lab.jpg)
