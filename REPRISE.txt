@@ -426,3 +426,7 @@ Repli si ca plante : ProjectY_portes3.slp (version validee).
     AI_AlertAnchor / AI_AlertGroup de MoT pas repris : chacun va au bouton le plus proche (300 u). Les reactions de MoT a l'alarme (OnAlert de son ProjectY.lua) iront avec le point 5.
   * MS03 suit MO02, MS05 suit MO03 : AI.FollowActor dans ProjectY.lua (Level.SuivreOfficiers).
   * Retour arriere : _vieux\avant_dialogues (Logic, AI, Tasks, ProjectY.lua, Surveiller_AG.ps1) + re-exporter ProjectY_routines6.slp.
+- 01/01 04:55 : video 2027-01-01_04-38-24 (dialogues1, 164 s, pas de plantage) : export OK, les 3 lots de repliques et la liste des voix se chargent, 10 boutons dans le SWD. CONVERSATIONS PAS ENCORE ENTENDUES (Hiei- est reste dans le couloir marron, sans parleur a cote).
+  ALARME : le garde voit le corps ("He's dead", 2:25), le regarde debout 20 s et repart a son poste : TASK_CLINIC_BODY n'a jamais lieu, donc pas de bouton. CORRIGE, A TESTER (SANS exporter) : ProjectY.lua, evenements EssSeeBody (6 s) et EssAttentionAlarm (12 s, quand il ne voit plus le joueur)
+  -> AI.RunTask( npc, "TASK_CALL_ALERT" ), un seul temoin a la fois (Level.Temoin), nouvel essai toutes les 30 s. Sous-titres provisoires "[test alarme] ..." : Level.TestAlarme = true en haut du bloc, a mettre a false ensuite. Ancien script : _vieux\avant_dialogues\ProjectY_0445.lua.
+  source_slp\ecoute.py <video.wav 16 kHz mono> <les .wav> : cherche quelles voix sortent dans une video (fiable au-dessus de 0,35 environ, a confirmer).

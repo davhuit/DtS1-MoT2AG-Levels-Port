@@ -11,6 +11,13 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
 ## 2027-01-01: tour of the outfits, ladders and glass
 
+- **Alarm buttons, first test: nobody presses them (fix to be tested):** a guard finds the body of his colleague, says "He's dead", stares at it for
+  20 seconds and walks back to his post. Our rule waited for him to kneel and examine the body, and he never did. The level script now uses the game's own "has seen a body" and
+  "is on alert" events to send one witness to the nearest button. No crash, and the new voices and lines load without error, but the test stayed in
+  a corridor where nobody talks.
+
+  ![The guard looks at the body, then simply goes back to his post](docs/mot2ag/body-no-alarm.jpg)
+
 - **Conversations (to be tested):** both games turn out to share the same conversation system, down to the names of the settings, so MoT's dialogue for
   this mission could be converted as a whole instead of being rebuilt by hand.
   - Three sets of lines: soldiers and officers, scientists, women. 131 dialogue steps in all, with MoT's order kept: a line, its answer, jokes and
