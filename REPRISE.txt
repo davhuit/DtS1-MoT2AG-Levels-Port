@@ -1,14 +1,15 @@
-*** ETAT AU 01/01/2027 20:35 : LIRE CECI D'ABORD. En cas de contradiction avec la suite du fichier, c'est ce bloc qui compte. ***
+*** ETAT AU 01/01/2027 22:45 : LIRE CECI D'ABORD. En cas de contradiction avec la suite du fichier, c'est ce bloc qui compte. ***
 Nouvelle discussion : lire ce bloc en entier, puis la fin du fichier (les dernieres entrees datees). Ne rien relancer avant d'avoir demande a Hiei- ou en est son test.
 
 --- OU ON EN EST (Project Y de MoT dans Alekhine's Gun) ---
-- VERSION CANDIDATE. Base : ProjectY_mission5.slp, EXPORTEE le 01/01 a 20:07. Script, textes, zones et carte installes dans Alekhine's Gun\Levels\ProjectY. Tout le contenu prevu est en place.
-- EN ATTENTE : le grand test de Hiei- (il dira "log"). Une partie invisible + silencieux pour la mission, puis une courte sans triches pour les gardes et l'alarme.
+- VERSION CANDIDATE. Base : ProjectY_mission6.slp, A EXPORTER (= mission5, exportee le 01/01 a 20:07, + animation du lavabo). Script, textes, zones et carte installes dans Alekhine's Gun\Levels\ProjectY. Tout le contenu prevu est en place.
+- PREMIER PETIT TEST SANS TRICHES FAIT (22-31-42, voir la fin). EN ATTENTE : la suite du grand test de Hiei- (il dira "log"). Une partie invisible + silencieux pour la mission, puis une courte sans triches pour les gardes et l'alarme.
 - VALIDE EN JEU : decor, lumieres, portes (plus de blocage depuis la largeur de joueur de MoT), vitres, sons, musique, echelles, 72 personnages, costumes, rondes, balai, conversations et leur logique,
   sous-titres, boutons d'alarme + sirene, serrures, objectifs, carte a 4 etages, curseur de carte, 60 images/s, aucun plantage depuis le verrou memoire. NE PLUS Y TOUCHER.
 - JAMAIS VU EN JEU (a tester, retouches attendues) :
-  1. carte ouverte sur l'etage entier ; 2. photos (mise au point LB/RB puis A) ; 3. fausse panne (fumee, son, reaction) et les 2 autres diversions ; 4. les 2 coffres et leurs cles ; 5. sortie, ecran de score, retour menu ;
-  6. sauvegarde / chargement en mission, et pendant l'alarme ; 7. alarme complete (gardes en alerte, compte a rebours 3 min, defaite) ; 8. les 8 gardes qui barrent un passage, le deguisement reconnu, le crochetage vu ;
+  (vus et bons le 01/01 a 22:31 : 1. carte ouverte sur l'etage entier ; garde AS02 qui barre le passage ; sous-titres francais sur deux lignes)
+  2. photos (mise au point LB/RB puis A) ; 3. fausse panne (fumee, son, reaction) et les 2 autres diversions ; 4. les 2 coffres et leurs cles ; 5. sortie, ecran de score, retour menu ;
+  6. sauvegarde / chargement en mission, et pendant l'alarme ; 7. alarme complete (gardes en alerte, compte a rebours 3 min, defaite) ; 8. les 7 autres gardes qui barrent un passage, le deguisement reconnu, le crochetage vu ;
   9. tournee de AmericanOfficer04, points de tir en combat ; 10. lavabo et armoire (poses) ; 11. les 7 langues (russe : polices ; allemand : longueur) et les sous-titres sur deux lignes.
 
 --- LA SUITE, DANS L'ORDRE ---
@@ -42,7 +43,7 @@ Nouvelle discussion : lire ce bloc en entier, puis la fin du fichier (les dernie
 --- REFAIRE LES FICHIERS (dans source_slp ; <AG> = dossier d'Alekhine's Gun, <MoT> = dossier Steam de Moment of Truth) ---
 - Script, textes, carte, briefing : python3 mission_fichiers.py <AG> <MoT> -> ..\mission\ProjectY, a copier dans <AG>\Levels\ProjectY. SANS export. Le script de la mission s'ecrit dans mission.lua (bloc <MISSION> de ProjectY.lua).
 - Textes : corriger Traductions\*_7langues.txt -> python3 traductions.py -> ProjectY_textes.txt -> mission_fichiers.py. (soustitres.py remet l'anglais dans le script : relancer mission_fichiers.py apres.)
-- Niveau : mission.py ProjectY_couple2.slp mission4.slp, puis reactions.py mission4.slp mission5.slp ..\mission\ProjectY (ecrit aussi zones.shadvs). EXPORT OBLIGATOIRE. Travailler sur une copie de source_slp dans /tmp/slp, avec wayp_mot.bin copie aussi sous le nom mot_PYAW.bin.
+- Niveau : mission.py ProjectY_couple2.slp mission4.slp, puis reactions.py mission4.slp mission6.slp ..\mission\ProjectY (ecrit aussi zones.shadvs). EXPORT OBLIGATOIRE. Travailler sur une copie de source_slp dans /tmp/slp, avec wayp_mot.bin copie aussi sous le nom mot_PYAW.bin.
 - Essai a blanc du script : ProjectY.lua -> c.lua (sed 's/!=/~=/g;s/for i in actors do/for i in pairs(actors) do/'), puis texlua chk.lua (syntaxe) et texlua essai_mission.lua (mission entiere, sauvegarde, alarme).
 - Morts et alarme : types_morts.py (Scientist = Civilian dans notre copie des scripts). Largeur du joueur : gabarit_joueur.py.
 
@@ -617,3 +618,7 @@ Repli si ca plante : ProjectY_portes3.slp (version validee).
   Etages russes : rez-de-chaussee = 1er etage, normal. A surveiller en jeu : noms d'actions et de cles trop longs (le plus long, en anglais, 39 lettres ; 29 au plus ailleurs).
 - 01/01 20:35 : replique "It doesn't look nice at all" corrigee dans les 6 langues (le temps, pas la mine ; demande de Hiei-). Installe, sans export.
 - 01/01 20:30 : BUG DE PORTE (porte ouverte, joueur bloque) : REGLE dans Project Y d'apres Hiei-, depuis la largeur du joueur ramenee a celle de MoT (01/01 06:05). Retire de la liste. Les niveaux officiels d'AG gardent ce defaut.
+- 01/01 22:45 : 1er PETIT TEST SANS TRICHES (partie 22-31-42, video 2027-01-01_22-31-35, 355 s, code 0, 395 Mo) avec mission5, jeu en francais. BON : garde AS02 (0:47 : main levee, message "Seuls les officiers...", le joueur recule) ; carte ouverte sur l'etage entier (5:21), les 4 etages par X ; sous-titres sur deux lignes ; sauvegarde prise en mission (2:00 ; CHARGEMENT pas essaye) ; deguisement jamais perdu, pas d'alarme. Pas essayes : photos, coffres, diversions, alarme, sortie.
+  ERREUR TROUVEE : "Can't identify animation <Custom_HandsWash>" pour Scientist17. Custom_HandsWash n'est que le nom d'un SON ; l'animation est Custom_Bathe_Hands (elle joue ce son). Corrige dans mission.py (lavabo), ancre AN48 deplacee de (-0,8 ; 0 ; +0,65) : robinet en face, a 8,6 u du bac comme dans 3 niveaux officiels. -> ProjectY_mission6.slp, A EXPORTER, NOUVELLE BASE. Compare a mission5 : seule cette ancre change ; zones.shadvs identique. Avant : _vieux\avant_lavabo.
+  LECON : verifier qu'une animation existe dans Players\Animation\gsoldier_animation.shadvs, pas seulement dans AnimationParams.
+  /tmp/slp de la discussion precedente est verrouille : travailler dans $HOME/slp (sed "s#/tmp/slp#$HOME/slp#g" sur les copies).

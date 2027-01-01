@@ -7,11 +7,22 @@ Newest first. Still an experiment: nothing to download yet.
 All code and analysis are done by Claude (Anthropic's AI assistant). Hiei- had the idea and does all the testing
 in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
-![Photographing a drawing of Project Y with the camera of Alekhine's Gun](docs/mot2ag/mission-photo.jpg)
+![A guard stops the player in front of a room for officers only](docs/mot2ag/guard-stop.jpg)
 
 ## 2027-01-01, evening: the whole mission
 
 **Where we are:** everything planned for Project Y is now in the level, from the briefing to the exit. This is a candidate version: most of this evening's work has been exported, but not played yet.
+
+- **First short test without cheats (6 minutes, no crash):** the first guard does his job. When the player opens a door reserved for officers, he raises his hand, the message appears, and the player has to step back.
+  The scientist outfit held for the whole walk, with no alarm. The French subtitles fit on two lines. Saving during the mission went through; loading that save has not been tried yet.
+  Still to be tested: the photos, the safes, the diversions, the full alarm and the exit.
+
+- **The map opens on the whole floor (tested):** the four floors now fit in the frame.
+
+  ![The whole basement as soon as the map opens](docs/mot2ag/map-whole-floor.jpg)
+
+- **The scientist who never washed his hands (to be tested):** our earlier fix did not work. The name we had picked is only the name of the sound, not of an animation, so he did nothing in front of the basin.
+  He now uses the real animation of Alekhine's Gun, and stands in front of a tap at the same distance as in the official levels.
 
 - **Doors confirmed:** Hiei- no longer gets stuck in the doors of Project Y since the player has the width of Moment of Truth.
 
@@ -45,6 +56,9 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 - **Conversations are done (tested in game):** people now answer each other properly all over the level, without having to look for them. The whole fishing conversation was heard from start to end.
 
 - **First test of the photos and of the fake failure:** the camera opens right in front of the drawing, but the photo was not accepted. Alekhine's Gun has a small focus game there, and nothing explains it on screen: the red circle has to fade first.
+
+  ![Photographing a drawing of Project Y with the camera of Alekhine's Gun](docs/mot2ag/mission-photo.jpg)
+
   The fake failure did nothing visible: no smoke, no sound, no reaction. Both actions were also too hard to reach, the zones of the original being very small.
   Changed since (to be tested): much larger zones, a hint for the focus, and smoke that is now part of the level.
 
