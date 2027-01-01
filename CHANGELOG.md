@@ -12,7 +12,7 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 ## 2027-01-01: tour of the outfits, ladders and glass
 
 - **Why nobody really talks (to be tested):** in game we only hear short bits like "alright", never a whole conversation. In Alekhine's Gun soldiers are only
-  allowed to talk with other soldiers; in MoT they also talk with the staff. Half of this level's pairs are an officer and a scientist, so they were
+  allowed to talk with other soldiers; in MoT they also talk with the staff. Two of this level's five talking groups are an officer and a scientist, so they were
   probably kept silent. Our copy of the AI settings now allows both, as in MoT.
 - **Locked door picked in game**, phones heard at their new level, and the background music lowered by another 25%.
 
