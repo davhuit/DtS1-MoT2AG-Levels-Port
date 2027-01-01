@@ -13,10 +13,11 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
 - **The missing broom (fixed, tested in game):** the woman who sweeps the classroom had nothing in her hand. Alekhine's Gun does have a small hand broom for
   this exact animation, as in MoT, but its developers had switched it off in their files. Switched back on in our separate copy of the scripts, it
-  did appear in game, but floating in front of her hand and the wrong way round: the original model is built along the wrong axis, which is
-  probably why it was switched off. We measured its position on ten frames of the test video, then made our own turned copy of the model. The
+  did appear in game, but floating in front of her hand and the wrong way round: the original model is built along the wrong axis. We measured its position on ten frames of the test video, then made our own turned copy of the model. The
   handle is now in her hand and the bristles brush the floor. The original game files are not changed.
   If she is killed while sweeping, the broom falls and lies flat on the floor next to her.
+  According to Liz Shaw, sweeping was made early in development for the missions Omerta and Check and Mate, like weight lifting, playing the
+  saxophone and the drums, and then dropped: this is cut content from Alekhine's Gun, now back in use.
 
   ![The classroom is swept for real now](docs/mot2ag/broom.jpg)
 

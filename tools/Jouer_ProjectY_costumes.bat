@@ -20,7 +20,8 @@ if errorlevel 1 goto echec
 >>"%JEU%\Scripts\startup.shad" echo $ System:LoadLevel( '%LEVEL%' , 0 );
 if "%NOGAME%"=="1" goto fin
 cd /d "%JEU%"
-start "" "%JEU%\AlekhinesGun.exe" -console
+rem Notre copie du jeu a droit a 4 Go de memoire ; journaux et plantages dans AG_Tools\Journaux
+if exist "%~dp0Surveiller_AG.ps1" (start "" /min powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0Surveiller_AG.ps1" -Jeu "%JEU%" -Sortie "%~dp0Journaux") else (start "" "%JEU%\AlekhinesGun.exe" -console)
 goto fin
 
 :absent
