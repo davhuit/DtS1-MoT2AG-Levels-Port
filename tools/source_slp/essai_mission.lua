@@ -14,8 +14,10 @@ Level.ApplyBriefingEquippedItems=function() return -1 end
 Level.PutDoorKey=function(a,k,d) print('  cle',a,k,d) end; Level.EnableMapMark=function(m,b) print('  marque',m,b) end
 Level.StartFotoCameraGame=function(...) return true end; Level.FailedMission=function(t) print('  PERDU',t) end
 Level.AddActionHandler=function(...) end; System.LoadLevel=function(s,n,i) print('  menu',n,i) end
-Actor.ACTOR_TYPE_SOLDIER=1; Actor.ACTOR_TYPE_CIVILIAN=2; Actor.ACTOR_TYPE_OFFICER=3
-AI.FindNPC=function(n) return n end; AI.IsDefault=function() return true end; AI.IsLocalAlert=function() return false end
+Actor.ACTOR_TYPE_SOLDIER=1; Actor.ACTOR_TYPE_CIVILIAN=0; Actor.ACTOR_TYPE_OFFICER=2
+AI.FindNPC=function(n) return n end; AI.IsDefault=function() return true end; AI.IsLocalAlert=function() return SIRENE or false end; AI.SetLocalAlert=function(g,b,t) SIRENE=b; print('  sirene',b,t) end
+AI.GetActors=function() return {g1=1,o1=2,s1=0,s2=0} end; AI.GetBaseActor=function(n) return n end; AI.GetAttention=function() return 0 end; AI.DirtyChangeAttention=function(n,a) print('  attention',n,a) end; AI.GetPosition=function(n) return {x=1,y=0,z=0} end
+Actor.GetActorType=function(a) return a end
 for _,n in pairs{'RunAnchorJob','RunAnchorJob2_Run','RunAnchorJob3_Run'} do Level[n]=function(...) print('  '..n,...) end end
 AI.Invoke=function(c,t) if not c:find('LireRepliques') and not c:find('SuivreOff') then print('  +'..t,c); local f=assert(load(c)); if t<5.5 then f() end end end
 local S={}; local w=function(v) S[#S+1]=v end; local r=function() return table.remove(S,1) end
@@ -30,6 +32,15 @@ for i=2,4 do Level['OnAction_FOT'..i](); Level.OnFotoCameraGame(false) end
 print'-- coffres'; Level.OnEnter_CheckKey1(); OUVERT=false; assert(not Level.OnTestActionTrigger('SEF1')); OUVERT=true; assert(Level.OnTestActionTrigger('SEF1')); Level.OnOpenDoor('SEF1'); Level.OnAction_SEF1(); Level.OnEnter_Exit(); Level.OnAction_SEF2(); Level.OnInventoryChanged()
 print'-- pannes'; Level.OnAction_SMKS(); Level.OnSetup_TalkScientist(); Level.OnExecute_ResetStation(); Level.OnAction_CRAL(); Level.OnSetup_TalkOfficer(); Level.OnExecute_ResetCrash(); Level.OnAction_CLLA(); Level.OnEnter_Room(); Level.OnEnter_Room()
 print'-- morts'; Level.OnActorNumKilled(0,7,0,0,7,1); Level.OnActorNumKilled(0,8,0,0,8,1); Level.OnKilledCris()
+print'-- alarme : 180 s, sauvegarde a 100 s, tic en double'
+SIRENE=false; Level.EtatMission(); local file={}; local inv=AI.Invoke; AI.Invoke=function(c) if c:find('Alarme') then file[#file+1]=c end end
+local perdu=0; Level.FailedMission=function(t) perdu=perdu+1; print('  PERDU',t) end; Level.Temoin=1
+Level.OnAlert(20); Level.OnAlert(20); assert(#file==1)
+local function tic() local f=file; file={}; for _,c in ipairs(f) do assert(load(c))() end end
+for i=1,80 do tic() end; assert(Level.AlarmeReste==100)
+Level.OnSave(); Level.EtatMission(); assert(Level.AlarmeReste==0); Level.OnLoad(); assert(Level.AlarmeReste==100 and Level.AlarmeLancee and #S==0)
+file[#file+1]=file[#file]; for i=1,102 do tic() end; assert(perdu==1 and #file==0,perdu..' '..#file)
+AI.Invoke=inv; Level.EtatMission()
 print'-- sortie'; Level.OnEnter_Exit(); Level.OnMenuClicked('ScoreMenu.Continue')
 -- fonctions appelees par les declencheurs
 for _,n in pairs{'OnEnter_Mark3','OnEnter_MarkTualet','OnEnter_CheckKey2'} do assert(rawget(Level,n),n); Level[n]() end

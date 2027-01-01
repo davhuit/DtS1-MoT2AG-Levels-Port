@@ -22,7 +22,8 @@ T={'PLCN':'LOS ALAMOS LABORATORY','PLCD':'12/6/1944','MSPY':'PROJECT Y','MP00':'
 'KLAB':'KEY TO THE SAFE IN THE LABORATORY','KKAB':"KEY TO THE SAFE IN THE COLONEL'S OFFICE",
 'FMAD':'The drawing has been photographed','PHLP':'LB / RB: adjust the focus until the circle is no longer red. Then A: take the photo.','NKEY':'You have no key to unlock the safe..',
 'FCOL':'Colonel Scott Baker has been killed','FPRO':'Professor Charles Brown has been killed',
-'KILS':'You have killed too many soldiers.','KILC':'You have killed too many scientists.','KILO':'You have killed too many officers.','KILN':'more left before the guards discover it and raise alarm.'}
+'KILS':'You have killed too many soldiers.','KILC':'You have killed too many scientists.','KILO':'You have killed too many officers.','KILN':'more left before the guards discover it and raise alarm.',
+'ALRM':'The alarm has been raised. Guards are on high alert.','ALTM':'left before all exits from the building are locked','ALTS':'seconds left','ALFA':'All exits from the building have been blocked','ALFI':'Guards are standing down.'}
 b=lambda n,t='',p=(),s=():{'n':n,'t':t,'p':list(p),'s':list(s)}
 s=lambda k,v:(k,[(0,v)]); f=lambda k,*v:(k,[(1,float(x)) for x in v]); i=lambda k,v:(k,[(3,v)]); o=lambda k,v=1:(k,[(4,v)])
 def ecrit(nom,r):
@@ -103,6 +104,8 @@ import sef_mot2ag; F=bytearray(sef_mot2ag.convertit(open(O+'smoke.sef','rb').rea
 # --- script
 L=open(N+'ProjectY.lua',newline='').read(); crlf='\r\n' in L; L=L.replace('\r\n','\n'); L=re.sub(r'-- <MISSION>.*?-- </MISSION>\n+','',L,flags=re.S)
 V=json.load(open('mission_photos.json')); m=open('mission.lua').read().replace('--PHOTOS--','\n'.join('\t{ '+', '.join('%.4f'%c for c in V[str(z)]['oeil']+V[str(z)]['dir'])+' },' for z in(1,2,3,4)))
+i=L.find("-- Bouton d'alarme enfonce")
+if i>=0: L=L[:i]+L[L.index('end\n\n',L.index('function Level.OnFinishAlert',i))+5:]   # maintenant dans mission.lua
 for nom in('OnAddMissionTask','OnCompleteMissionTask','OnTestActionTrigger','OnInventoryChanged'): L=re.sub(r'function Level\.%s\([^)]*\)\n(\treturn true;\n)?end\n+'%nom,'',L)
 def rem(a,b):
     global L
@@ -117,6 +120,7 @@ rem("\t\t\tActor.PutWeapon( player, Actor.WEAPON_SLOT_PISTOL, pistol );\n","""\t
 """)
 rem("\tStream.WriteInt(0);\n\tLevel.OnSave_Common();","\tStream.WriteInt(1);\n\tLevel.SauverMission();\n\tLevel.OnSave_Common();")
 rem("\tlocal version = Stream.ReadInt();\n\tLevel.OnLoad_Common();","\tlocal version = Stream.ReadInt();\n\tif ( version > 0 ) then\n\t\tLevel.ChargerMission();\n\telse\n\t\tLevel.EtatMission();\n\tend;\n\tLevel.OnLoad_Common();")
+L=L.replace("\tStream.WriteInt(1);\n\tLevel.SauverMission();","\tStream.WriteInt(2);\n\tLevel.SauverMission();").replace("Level.ChargerMission();\n","Level.ChargerMission( version );\n")
 rem("-- <SOUS-TITRES>",m.strip('\n')+'\n\n-- <SOUS-TITRES>') if '-- <MISSION>' not in L else None
 L=L.replace(" : niveau de test, sans mission."," : mission complete (source_slp/mission.lua).")
 open(S+'ProjectY.lua','w',newline='').write(L.replace('\n','\r\n') if crlf else L); print('lua',len(L),crlf)

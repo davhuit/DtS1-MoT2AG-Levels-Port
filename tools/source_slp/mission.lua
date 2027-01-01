@@ -3,8 +3,116 @@
 Level.PhotoVues = {
 --PHOTOS--
 };
--- true : 3 minutes apres l'alarme les sorties sont bloquees et la mission est perdue (comme dans MoT). Pas encore : avec le lot des reactions a l'alarme.
-Level.AlarmeFatale = false;
+-- ALARME (comme dans MoT) : sirene 3 minutes, gardes et officiers en alerte maximale, scientifiques autour du temoin affoles ;
+-- au bout de 3 minutes les sorties sont bloquees et la mission est perdue. false = la sirene et les gardes seulement.
+-- Le minuteur du moteur (Level.StartMessageTimer) est mort dans AG (jamais lu) : compte a rebours fait ici.
+Level.AlarmeFatale = true;
+Level.AlarmeTemps = {};
+Level.AlarmeTemps['180'] = "03:00";
+Level.AlarmeTemps['150'] = "02:30";
+Level.AlarmeTemps['120'] = "02:00";
+Level.AlarmeTemps['90']  = "01:30";
+Level.AlarmeTemps['60']  = "01:00";
+Level.AlarmeTemps['45']  = "00:45";
+Level.AlarmeTemps['30']  = "00:30";
+Level.AlarmeTemps['20']  = "00:20";
+
+-- Bouton enfonce, ou trop de morts
+function Level.OnAlert( alertGroupId )
+	if ( AI.IsLocalAlert( 20 ) != false ) then
+		return;
+	end;
+	local temoin = Level.Temoin;
+	Level.Temoin = nil;
+	Level.DireTest( "[test alarme] bouton enfonce" );
+	AI.SetLocalAlert( 20, true, 180 );
+	Level.EnableAlarmSound( true );
+	Level.DireMission( 'ALRM' );
+	Level.AlerterGardes();
+	Level.AffolerCivils( temoin );
+	if ( Level.AlarmeFatale == true and Level.AlarmeLancee == false ) then
+		Level.AlarmeLancee = true;
+		Level.AlarmeReste  = 180;
+		AI.Invoke( "Level.TicAlarme( '180' )", 4.0 ); -- apres le premier message
+	end;
+end
+
+-- tous les gardes et officiers encore debout : attention 2 = ALARME
+function Level.AlerterGardes()
+	local actors = AI.GetActors();
+	local n = 0;
+	for i in actors do
+		local npc   = actors[i];
+		local actor = AI.GetBaseActor( npc );
+		if ( actor != nil and Actor.IsNeutralized( actor ) != true ) then
+			local t = Actor.GetActorType( actor );
+			if ( ( t == Actor.ACTOR_TYPE_SOLDIER or t == Actor.ACTOR_TYPE_OFFICER ) and AI.GetAttention( npc ) != 2 ) then
+				AI.DirtyChangeAttention( npc, 2 );
+				n = n + 1;
+			end;
+		end;
+	end;
+	Level.DireTest( "[test alarme] gardes en alerte : " .. tostring( n ) );
+end
+
+-- MoT : les scientifiques du meme secteur que le bouton. Ici : a moins de 10 metres environ de celui qui a sonne.
+function Level.AffolerCivils( temoin )
+	if ( temoin == nil ) then
+		return;
+	end;
+	local p = AI.GetPosition( temoin );
+	local actors = AI.GetActors();
+	for i in actors do
+		local npc   = actors[i];
+		local actor = AI.GetBaseActor( npc );
+		if ( actor != nil and Actor.IsNeutralized( actor ) != true and Actor.GetActorType( actor ) == Actor.ACTOR_TYPE_CIVILIAN ) then
+			local q = AI.GetPosition( npc );
+			local x = q.x - p.x;
+			local y = q.y - p.y;
+			local z = q.z - p.z;
+			if ( x * x + z * z < 10000.0 and y * y < 225.0 ) then
+				AI.DirtyChangeAttention( npc, 2 );
+			end;
+		end;
+	end;
+end
+
+-- une fois par seconde. Le texte evite de compter deux fois si un appel a survecu a un chargement.
+function Level.TicAlarme( reste )
+	if ( Level.AlarmeLancee != true or tostring( Level.AlarmeReste ) != reste ) then
+		return;
+	end;
+	if ( Level.IsMissionTaskCompleted( 'LEAV' ) == true ) then
+		return;
+	end;
+	if ( Level.AlarmeReste <= 0 ) then
+		Level.EnableAlarmSound( false );
+		Level.FailedMission( Level.GetMissionText( 'ALFA' ) );
+		return;
+	end;
+	local texte = Level.AlarmeTemps[reste];
+	if ( texte != nil ) then
+		Level.SetPlayerMessage( Level.GetPlayer(), texte .. " " .. Level.GetMissionText( 'ALTM' ), 6.0 );
+		Level.DireTest( "[test alarme] reste " .. texte );
+	elseif ( Level.AlarmeReste <= 10 ) then
+		Level.SetPlayerMessage( Level.GetPlayer(), reste .. " " .. Level.GetMissionText( 'ALTS' ), 1.0 );
+	end;
+	if ( reste == '120' or reste == '60' ) then
+		Level.AlerterGardes(); -- ceux qui se sont calmes
+	end;
+	Level.AlarmeReste = Level.AlarmeReste - 1;
+	AI.Invoke( "Level.TicAlarme( '" .. tostring( Level.AlarmeReste ) .. "' )", 1.0 );
+end
+
+function Level.OnFinishAlert( alertGroupId )
+	if ( alertGroupId == 20 ) then
+		AI.SetLocalAlert( 20, false );
+		Level.EnableAlarmSound( false );
+		if ( Level.AlarmeLancee == false ) then
+			Level.DireMission( 'ALFI' );
+		end;
+	end;
+end
 
 function Level.EtatMission()
 	Level.FotoMade     = { false, false, false, false };
@@ -16,6 +124,8 @@ function Level.EtatMission()
 	Level.CrashSound2  = false;
 	Level.EnterRoom    = false;
 	Level.TropDeMorts  = false;
+	Level.AlarmeLancee = false;
+	Level.AlarmeReste  = 0;
 end
 
 function Level.DebutMission()
@@ -81,9 +191,11 @@ function Level.SauverMission()
 	Stream.WriteBool( Level.CrashSound );
 	Stream.WriteBool( Level.CrashSound2 );
 	Stream.WriteBool( Level.TropDeMorts );
+	Stream.WriteBool( Level.AlarmeLancee );
+	Stream.WriteInt( Level.AlarmeReste );
 end
 
-function Level.ChargerMission()
+function Level.ChargerMission( version )
 	Level.EtatMission();
 	for i = 1, 4 do
 		Level.FotoMade[i] = Stream.ReadBool();
@@ -94,6 +206,22 @@ function Level.ChargerMission()
 	Level.CrashSound   = Stream.ReadBool();
 	Level.CrashSound2  = Stream.ReadBool();
 	Level.TropDeMorts  = Stream.ReadBool();
+	if ( version > 1 ) then
+		Level.AlarmeLancee = Stream.ReadBool();
+		Level.AlarmeReste  = Stream.ReadInt();
+		if ( Level.AlarmeLancee == true ) then
+			AI.Invoke( "Level.ReprendreAlarme()", 1.0 );
+		end;
+	end;
+end
+
+function Level.ReprendreAlarme()
+	if ( AI.IsLocalAlert( 20 ) == false ) then
+		AI.SetLocalAlert( 20, true, Level.AlarmeReste + 1 );
+	end;
+	Level.EnableAlarmSound( true );
+	Level.AlerterGardes();
+	AI.Invoke( "Level.TicAlarme( '" .. tostring( Level.AlarmeReste ) .. "' )", 1.0 );
 end
 
 function Level.DireMission( cle )
@@ -142,6 +270,9 @@ end
 
 -- trop de morts : un avertissement, puis l'alarme (limites de MoT : 8 soldats, 6 scientifiques, 2 officiers)
 function Level.CompterMorts( limite, morts, cle )
+	if ( Level.AlarmeLancee == true ) then
+		return;
+	end;
 	local reste = limite - morts;
 	if ( reste <= 0 ) then
 		if ( Level.TropDeMorts == false ) then

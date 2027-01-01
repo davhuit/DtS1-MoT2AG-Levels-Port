@@ -11,6 +11,12 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
 ## 2027-01-01: tour of the outfits, ladders and glass
 
+- **The full alarm (to be tested):** until now, pressing an alarm button only started the siren. As in Moment of Truth, all the guards and officers now go on high alert, the scientists near the button panic, and a countdown starts: after 3 minutes the exits are locked and the mission is lost.
+  Alekhine's Gun still has the countdown function of the old game, but nothing in the engine reads it any more, so the level counts by itself. It survives saving and loading.
+  Not carried over: the guards searching sector by sector, because that function no longer exists.
+
+- **Scientists were counted as soldiers:** in Alekhine's Gun, the scientist class belongs to the soldiers. Killing one counted towards the limit of 8 soldiers, instead of the limit of 6 scientists. Fixed in our copy of the scripts.
+
 - **The map opens on the whole floor (to be tested):** it used to open very close to the player, and even the widest zoom could not show a floor entirely. The widest zoom now fits each floor in the frame, and our copy of the game opens the map that way.
 
 - **Slow map cursor (tested, "much better"):** with a controller, the cursor of the map crawls. This comes from the game: it moves the cursor by a fixed step per frame instead of per second, so it gets slower with our 60 FPS limit. Our copy of the game now moves it three times faster.
