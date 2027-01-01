@@ -7,9 +7,18 @@ Newest first. Still an experiment: nothing to download yet.
 All code and analysis are done by Claude (Anthropic's AI assistant). Hiei- had the idea and does all the testing
 in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
-![A guard sounds the alarm in Alekhine's Gun](docs/mot2ag/alarm-button.jpg)
+![Two scientists having a conversation in Alekhine's Gun](docs/mot2ag/scientists-talking.jpg)
 
 ## 2027-01-01: tour of the outfits, ladders and glass
+
+- **Getting stuck in open doors (to be tested):** Hiei- kept getting stuck in doorways and said the character felt too big for them. He was right: the player
+  is 10% wider in Alekhine's Gun than in Moment of Truth, and wider than the guards, who walk through without trouble. Our copy of the settings
+  puts MoT's width back.
+- **Who says what (to be tested):** our copy of the game now writes every line of a MoT conversation in its log, with the name of the speaker.
+  It will show whether everybody talks, and it is the first step towards subtitles. MoT has none for these lines: 74 sentences to write down by ear.
+- **First real conversation heard in game:** two scientists facing each other near the cyclotron, with complete sentences this time.
+
+  ![Two scientists talking near the cyclotron](docs/mot2ag/scientists-talking.jpg)
 
 - **Why nobody really talks (to be tested):** in game we only hear short bits like "alright", never a whole conversation. In Alekhine's Gun soldiers are only
   allowed to talk with other soldiers; in MoT they also talk with the staff. Two of this level's five talking groups are an officer and a scientist, so they were

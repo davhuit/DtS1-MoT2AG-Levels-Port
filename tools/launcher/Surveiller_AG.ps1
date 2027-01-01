@@ -86,6 +86,15 @@ try {
   if ($b.Length -ne 8531968 -or [BitConverter]::ToString($b, 0x71d4d8, 27).Replace('-', '').ToLower() -ne $avant) { $voix = $false }
   if ($voix) { $h = Hexa $apres; [Array]::Copy($h, 0, $b, 0x71d4d8, $h.Length) }
   Note ('Voix de Moment of Truth : ' + $voix)
+  # mouchard : ecrit dans dts3.log chaque replique de conversation de Moment of Truth et qui la dit (voir source_slp\mouchard.py)
+  $mch = @(
+    @(0x6c8cd0, '000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000', '608b7c24248b0725ffffff003d70795f0075198d4e0c8b118b4204ffd0505768028dac00e827c1daff83c40c61e9be5aabff50726f6a6563742059203a20766f6978205b25735d20257300'),
+    @(0x398f5, 'e8c64e1400', 'e8d6f36800'),
+    @(0x5412d, 'e88ea61200', 'e89e4b6700'))
+  $okm = $okv
+  foreach ($e in $mch) { if ($okm -and [BitConverter]::ToString($b, $e[0], $e[1].Length / 2).Replace('-', '').ToLower() -ne $e[1]) { $okm = $false } }
+  if ($okm) { foreach ($e in $mch) { $h = Hexa $e[2]; [Array]::Copy($h, 0, $b, $e[0], $h.Length) } }
+  Note ('Mouchard des conversations : ' + $okm)
   [IO.File]::WriteAllBytes($exe, $b)
   $relu = [IO.File]::ReadAllBytes($exe)
   Note ('4 Go autorises : ' + (($relu[$c] -band 0x20) -ne 0))
