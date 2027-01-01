@@ -11,11 +11,13 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
 ## 2027-01-01: tour of the outfits, ladders and glass
 
-- **The missing broom (second fix, to be tested):** the woman who sweeps the classroom had nothing in her hand. Alekhine's Gun does have a small hand broom for
+- **The missing broom (fixed, tested in game):** the woman who sweeps the classroom had nothing in her hand. Alekhine's Gun does have a small hand broom for
   this exact animation, as in MoT, but its developers had switched it off in their files. Switched back on in our separate copy of the scripts, it
   did appear in game, but floating in front of her hand and the wrong way round: the original model is built along the wrong axis, which is
-  probably why it was switched off. We measured its position on ten frames of the test video, then made our own turned copy of the model. By
-  calculation, the handle is now in her fist and the bristles brush the floor. The original game files are not changed.
+  probably why it was switched off. We measured its position on ten frames of the test video, then made our own turned copy of the model. The
+  handle is now in her hand and the bristles brush the floor. The original game files are not changed.
+
+  ![The classroom is swept for real now](docs/mot2ag/broom.jpg)
 
   ![First try: the broom floats in front of the hand, bristles towards her feet](docs/mot2ag/broom-first-try.jpg)
 
