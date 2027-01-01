@@ -9,7 +9,12 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
 ![Photographing a drawing of Project Y with the camera of Alekhine's Gun](docs/mot2ag/mission-photo.jpg)
 
-## 2027-01-01: tour of the outfits, ladders and glass
+## 2027-01-01, evening: the whole mission
+
+**Where we are:** everything planned for Project Y is now in the level, from the briefing to the exit. This is a candidate version: most of this evening's work has been exported, but not played yet.
+
+- **Doors confirmed:** Hiei- no longer gets stuck in the doors of Project Y since the player has the width of Moment of Truth.
+
 
 - **The whole mission in the seven languages of the game (to be tested):** briefing, objectives, map, messages and conversations now exist in English, French, German, Italian, Spanish, Portuguese and Russian. The German, Italian, Spanish, Portuguese and Russian texts are first versions: they still have to be checked by people who speak the languages.
 
@@ -71,6 +76,8 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
   - The original map of the level is converted: both games use almost the same map format.
   - Left for later, with the reactions of the guards: guards who stop you depending on your outfit, and the exits closing three minutes after the alarm.
   - Only checked so far by running the script on its own, outside the game.
+
+## 2027-01-01: tour of the outfits, ladders and glass
 
 - **People answered each other with nonsense (fixed, to be tested):** Hiei- noticed that the conversations made no sense, like "Family's got a new hitman in town" followed by "I think they said it was gonna rain Saturday".
   The game finds the answer by its position in a second list, without looking at its name, and our two lists were not in the same order. They are now.

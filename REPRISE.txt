@@ -1,59 +1,69 @@
-*** ETAT AU 01/01/2027 04:45 : LIRE CECI D'ABORD. En cas de contradiction avec la suite du fichier, c'est ce bloc qui compte. ***
+*** ETAT AU 01/01/2027 20:35 : LIRE CECI D'ABORD. En cas de contradiction avec la suite du fichier, c'est ce bloc qui compte. ***
+Nouvelle discussion : lire ce bloc en entier, puis la fin du fichier (les dernieres entrees datees). Ne rien relancer avant d'avoir demande a Hiei- ou en est son test.
 
 --- OU ON EN EST (Project Y de MoT dans Alekhine's Gun) ---
-- BASE ACTUELLE : ProjectY_routines6.slp (exportee, validee en jeu). Faite par : python3 source_slp/routines.py ProjectY_routines3.slp sortie.slp
-- VALIDE EN JEU par Hiei- : decor complet, lumieres, zones, portes, vitres et sas, 6 miroirs, vapeur, sons, echelles (petites et grandes), personnages
-  et costumes, rondes et postes (debout au sol, assis sur les chaises), balai (en main, tombe a plat si on la tue), 60 images/s. NE PLUS Y TOUCHER.
-- PLANTAGES : aucun depuis le verrou memoire de l'IA (parties de 31 s a 541 s ; 5 plantages notes avant). Le bug vient du jeu d'origine.
-  Critere : aucun plantage d'ici la fin du niveau. Pas besoin de le provoquer.
+- VERSION CANDIDATE. Base : ProjectY_mission5.slp, EXPORTEE le 01/01 a 20:07. Script, textes, zones et carte installes dans Alekhine's Gun\Levels\ProjectY. Tout le contenu prevu est en place.
+- EN ATTENTE : le grand test de Hiei- (il dira "log"). Une partie invisible + silencieux pour la mission, puis une courte sans triches pour les gardes et l'alarme.
+- VALIDE EN JEU : decor, lumieres, portes (plus de blocage depuis la largeur de joueur de MoT), vitres, sons, musique, echelles, 72 personnages, costumes, rondes, balai, conversations et leur logique,
+  sous-titres, boutons d'alarme + sirene, serrures, objectifs, carte a 4 etages, curseur de carte, 60 images/s, aucun plantage depuis le verrou memoire. NE PLUS Y TOUCHER.
+- JAMAIS VU EN JEU (a tester, retouches attendues) :
+  1. carte ouverte sur l'etage entier ; 2. photos (mise au point LB/RB puis A) ; 3. fausse panne (fumee, son, reaction) et les 2 autres diversions ; 4. les 2 coffres et leurs cles ; 5. sortie, ecran de score, retour menu ;
+  6. sauvegarde / chargement en mission, et pendant l'alarme ; 7. alarme complete (gardes en alerte, compte a rebours 3 min, defaite) ; 8. les 8 gardes qui barrent un passage, le deguisement reconnu, le crochetage vu ;
+  9. tournee de AmericanOfficer04, points de tir en combat ; 10. lavabo et armoire (poses) ; 11. les 7 langues (russe : polices ; allemand : longueur) et les sous-titres sur deux lignes.
 
 --- LA SUITE, DANS L'ORDRE ---
-1. EN PLACE : ProjectY_serrures1.slp (EXPORTEE le 01/01 a 05:04 ; = dialogues1 + bruit de 5 portes). Alarme et musique VALIDEES, conversations entendues par bribes. Details tout en bas (04:45 a 05:30).
-   Restent de ce lot : 4 ancres SCRT (liees a la mission), CheckGuardian (SCTI x3), direction des 164 points de tir, peut-etre "chair = CHxx".
-2. Serrures : FAIT depuis les portes (voir 05:30). Une seule porte verrouillee dans MoT : objet 1245. Restent les 2 coffres (serrure 3 deja la), avec la mission.
-3. Mission : 1re VERSION FAITE, a exporter et tester (voir 18:20 tout en bas). Briefing, objectifs, equipement, script lua de MoT.
-4. Mixage sons / musique ; bug de porte du jeu de base.
-5. TOUT A LA FIN : reaction des gardes selon la tenue (zones, deguisement ; "Can't find form ..." dans le journal). Ca lui evite les triches pour tester.
-6. Si toujours aucun plantage : proposer le correctif de plantage A PART pour AG : petit programme separe, SANS exe du jeu dedans, avec sauvegarde de
-   l'original, signalement PCGamingWiki / Steam, logger EN OPTION (un seul fichier local, envoi choisi par le joueur, sans nom d'utilisateur Windows).
-7. Option de vitesse de camera a la manette pour AG.
-- Info de Liz Shaw (Discord, 01/01 04:12) : Omerta et Check and Mate ont ete faites en premier ; balayer, soulever des poids, jouer du saxo et de la batterie
-  ont ete crees puis abandonnes. Aucune trace de saxo / batterie / poids dans AI.shadvs (cherche par mots) ; pas cherche dans les fichiers d'animation.
+1. Corriger ce que le test montre. Gardes trop severes : zones.shadvs seul (source_slp\reactions.py, fonction fichier), sans export. Alarme trop dure : Level.AlarmeFatale = false (source_slp\mission.lua).
+2. Relecture des traductions DE, IT, ES, PT, RU par des joueurs (Hiei- s'en charge) : lui donner X:\AG_Tools\Traductions\*_7langues.txt.
+3. Option de vitesse de camera a la manette. Detail du mode facile de MoT : AS15 part fumer (pas repris). Photo : l'image reste nette pendant la mise au point (cause pas cherchee).
+4. Pour les autres joueurs : menu qui propose nos niveaux + briefing avec choix des armes (Level.SetHudOverlay( 'briefing', niveau ) depuis GameMenu), installation simple (aujourd'hui : notre lanceur, son PC seulement).
+5. BUT FINAL (Hiei-) : TOUS les niveaux de MoT dans AG, avec le briefing du jeu.
+6. AG_CrashFix : v0.3 publiee. GUIDE STEAM PAS FINI : Steam refuse les modifs (Failure code 15, blocage temporaire) ; reste a mettre depuis X:\AG_Tools\AG_CrashFix\steam_guide.txt : section What's new en premier, section Options, image guide_window.png. Ajouter ensuite le lien du guide au README. Attendre les retours (issues).
 
 --- REGLES A RESPECTER ---
+- NE JAMAIS REGARDER ses journaux ni ses videos tant qu'il ne dit pas "log" (ou "video") : il joue aussi a AG pour autre chose.
 - LECTURE SEULE : dossiers GOG (MoT, DtS1), X:\AG_LevelsPack02, X:\OBS Recordings, Documents\My Games\AlekhinesGun.
 - Alekhine's Gun : seulement AJOUTER des fichiers (on peut remplacer ceux que NOUS avons ajoutes). Ne pas modifier AlekhinesGun.exe ni les shaders
-  sur le disque : les correctifs sont poses au lancement sur NOTRE COPIE (%LOCALAPPDATA%\AG_ProjectY). Nos scripts modifies : X:\AG_Tools\Scripts_ProjectY.
+  sur le disque : les correctifs sont poses au lancement sur NOTRE COPIE (%LOCALAPPDATA%\AG_ProjectY). Nos scripts modifies : X:\AG_Tools\Scripts_ProjectY. L'exe Steam ne change que si LUI clique dans AG_CrashFix.
 - Truth.exe : jamais modifie sur le disque, jamais dans un depot. Ne pas lancer "Verifier l'integrite des fichiers" dans Steam.
-- Pas de release GitHub avant qu'il le dise. Fichiers de MoT (modeles, textures, sons) : depot PRIVE seulement.
-- Dire "exporte" (pas Ctrl+G). Lots plutot gros, pas un test toutes les 5 minutes. Toujours dire s'il faut exporter ou non.
-- Il fait une video a chaque test (X:\OBS Recordings) et donne le nom ou les temps : la decouper, regarder image par image, y prendre les captures.
-- CHANGELOG.md en anglais, le plus recent en haut, avec captures, pousse a chaque modif, essais rates compris.
-- Ne rien supprimer sans demander : ranger dans _vieux.
+- Ne pas changer les fichiers du jeu pendant qu'il joue (heure de Journaux\<dernier>\memoire.csv : regarder SEULEMENT l'heure du fichier).
+- GitHub : pousser a chaque modif, CHANGELOG.md en anglais (plus recent en haut, essais rates compris, captures prises dans ses videos quand il dit "log"). RELEASES : seulement quand il le dit, et c'est LUI qui publie (Claude n'a pas le droit) :
+  preparer zip + texte + lien prerempli ; titre = nom du jeu + ce que ca fait ; page : "What's new" en premier (GitHub, README, guide Steam).
+- Fichiers de MoT (modeles, textures, sons, repliques) : depot PRIVE seulement. Scripts officiels d'AG non modifies : dans aucun depot.
+- Dire "exporte" (pas Ctrl+G). Toujours dire s'il faut exporter ou non. Lots plutot gros. Pas de supplement non demande dans une petite demande. Ne jamais supposer qu'il va dormir.
+- Ne rien supprimer sans demander : ranger dans _vieux (dossiers vus par d'autres : "old"). NE JAMAIS ecraser transcription.txt ni transcription_2.txt. LE FRANCAIS DES REPLIQUES EST LE SIEN : ne pas le refaire.
+- [test alarme] reste dans la console (voulu). Ne pas toucher aux avertissements "Can't identify animation <@idle_anim>".
+- Toujours passer verif_tagp.py avant de donner un .slp. L'editeur doit etre RELANCE avant d'ouvrir un nouveau .slp.
 
 --- POUR JOUER ET TESTER ---
-- X:\AG_Tools\Jouer_ProjectY_costumes.bat -> Surveiller_AG.ps1 (en haut : $Frequence = 60, $EchelleCourte = 1). Journaux : X:\AG_Tools\Journaux\<date>.
-  resume.txt doit dire : Echelles adoucies, Verrou memoire IA, Limite a 60 images/s, Petites echelles raccourcies, 4 Go autorises : True. Code 0 = fermeture normale.
-- L'editeur doit etre RELANCE avant d'ouvrir un nouveau .slp (un plantage venait d'une session restee ouverte).
+- X:\AG_Tools\Jouer_ProjectY_costumes.bat -> Surveiller_AG.ps1 (en haut : $Frequence = 60, $EchelleCourte = 1). Journaux : X:\AG_Tools\Journaux\<date>. Partie NEUVE apres un changement de script.
+  resume.txt doit dire True partout : Echelles adoucies, Verrou memoire IA, Limite a 60 images/s, Petites echelles raccourcies, Voix de MoT, Mouchard, Conversations mixtes, Carte, Sous-titres sur deux lignes, 4 Go autorises. Code 0 = fermeture normale.
+- Langue du jeu : menu principal, Options, Video, derniere ligne (absente en pause).
 
---- DEPOTS (tout est pousse le 01/01 a 04:30) ---
-- PUBLIC  davhuit/DtS1-MoT2AG-Levels-Port : CHANGELOG.md, docs/mot2ag (captures), tools/source_slp, tools/launcher, tools/analysis.
-- PRIVE   davhuit/DtS1-MoT2AG-Levels-Port-Assets : levels/ProjectY (fichiers ajoutes au jeu), levels/ProjectY_scripts, editor_source (routines6), map_data.
-- Manette davhuit/DtS-MoT-Controller : SECONDAIRE depuis le 01/01 (Hiei- la finira quand meme, mais le portage vers AG est le projet principal) ; projet a part, REPRISE dans le dossier de MoT (Reprise\REPRISE.txt). 0.0.19 prete, PAS installee : jeu ferme et
-  sur son "GO", puis tester Silent, puis fusionner wip dans main.
+--- REFAIRE LES FICHIERS (dans source_slp ; <AG> = dossier d'Alekhine's Gun, <MoT> = dossier Steam de Moment of Truth) ---
+- Script, textes, carte, briefing : python3 mission_fichiers.py <AG> <MoT> -> ..\mission\ProjectY, a copier dans <AG>\Levels\ProjectY. SANS export. Le script de la mission s'ecrit dans mission.lua (bloc <MISSION> de ProjectY.lua).
+- Textes : corriger Traductions\*_7langues.txt -> python3 traductions.py -> ProjectY_textes.txt -> mission_fichiers.py. (soustitres.py remet l'anglais dans le script : relancer mission_fichiers.py apres.)
+- Niveau : mission.py ProjectY_couple2.slp mission4.slp, puis reactions.py mission4.slp mission5.slp ..\mission\ProjectY (ecrit aussi zones.shadvs). EXPORT OBLIGATOIRE. Travailler sur une copie de source_slp dans /tmp/slp, avec wayp_mot.bin copie aussi sous le nom mot_PYAW.bin.
+- Essai a blanc du script : ProjectY.lua -> c.lua (sed 's/!=/~=/g;s/for i in actors do/for i in pairs(actors) do/'), puis texlua chk.lua (syntaxe) et texlua essai_mission.lua (mission entiere, sauvegarde, alarme).
+- Morts et alarme : types_morts.py (Scientist = Civilian dans notre copie des scripts). Largeur du joueur : gabarit_joueur.py.
+
+--- DEPOTS (tout est pousse) ---
+- PUBLIC  davhuit/DtS1-MoT2AG-Levels-Port : CHANGELOG.md, REPRISE.txt, docs/mot2ag (captures), tools/source_slp, tools/launcher, tools/analysis.
+- PRIVE   davhuit/DtS1-MoT2AG-Levels-Port-Assets : levels/ProjectY (fichiers ajoutes au jeu, export compris), levels/ProjectY_scripts (scripts modifies seulement), editor_source (.slp et textes), map_data, transcription.
+- PUBLIC  davhuit/Alekhine-s-Gun-Random-Crashes-Fix : AG_CrashFix (correctif de plantage + options 60 FPS et curseur de carte). Dossier : X:\AG_Tools\AG_CrashFix.
+- Manette davhuit/DtS-MoT-Controller : SECONDAIRE (Hiei- la finira quand meme) ; REPRISE a part, dossier Steam de MoT, Reprise\REPRISE.txt. 0.0.19 prete, PAS installee : jeu ferme et sur son "GO", puis tester Silent, puis fusionner wip dans main.
 
 --- OUTILS (pour une nouvelle discussion, l'espace de travail de Claude repart a zero) ---
-- source_slp\ : les scripts. outils_session.tgz = scripts d'analyse (ed, ech, slp, balai ; a remettre dans /tmp : chemins en dur) ;
-  outils_vm.tgz = scripts de mesure sur les videos / animations.
-- Exe d'AG : base 0x400000, decalage fichier = adresse - 0x400000. ed/dd3.py debut fin = desassembler ; ed/heap.py = qui appelle quoi.
-  Attention : ces scripts lisent une copie d'AlekhinesGun.exe rapatriee (/mnt/user-data/uploads/Alekhine's Gun/).
-- Code ajoute dans notre copie : verrou 0xac8910-0xac8a90, frequence 0xac8aa0, echelles 0xac8ac0-0xac8c30, limite d'images 0xac8c30-0xac8cbd.
-  LIBRE a partir de 0xac8cd0. Liste de sons : texte 0xb1d4d8 change en Scripts\pysoundsfx.shadvs (voix de MoT). Donnees : 0xbdea00 (verrou), 0xbdea20/24 (echelles), 0xbdea40 (limite).
+- source_slp\ : les scripts. outils_exe.tgz = ff.py (f2(a,b) desassemble, deb(a) debut de fonction, appels(c) appelants), au.py, sh1.py (.shadvs de MoT), shv2.py (.shadvs d'AG), chk.lua.
+  outils_session.tgz = scripts d'analyse (a remettre dans /tmp : chemins en dur) ; outils_vm.tgz = mesures sur les videos / animations.
+- Fichiers du PC vers Claude : copier dans MoT_vers_AG\_vieux\envoi_git puis les demander de la.
+- Exe d'AG : base 0x400000, decalage fichier = adresse - 0x400000.
+- Code ajoute dans notre copie : verrou 0xac8910-0xac8a90, frequence 0xac8aa0, echelles 0xac8ac0-0xac8c30, limite d'images 0xac8c30-0xac8cbd, mouchard 0xac8cd0-0xac8daf, curseur de carte 0xac8dc0-0xac8de8 (aussi dans AG_CrashFix),
+  sous-titres 0xac8df0-0xac8e1c. LIBRE de 0xac8e20 a 0xac9000. Donnees : 0xbdea00 (verrou), 0xbdea20/24 (echelles), 0xbdea40 (limite).
+- Lua d'AG : 5.0 modifie, != au lieu de ~=, comparer un entier et un nombre a virgule plante, "for i in actors do". Level.StartMessageTimer existe mais ne marche pas. Level.OnFinishLoad n'est jamais appele par le moteur.
 - Ancres : 3,93 u AU-DESSUS du sol, et l'ancre regarde a l'OPPOSE du personnage. Chaque ancre finit par un texte (u32 longueur + texte).
-  Toujours passer verif_tagp.py avant de donner un .slp.
 
 =====================================================================================================
-(Dessous : historique. L'ancien en-tete du 31/12 a ete retire, copie dans _vieux\REPRISE_avant_0101_0430.txt.)
+(Dessous : historique. Anciens en-tetes : _vieux\REPRISE_avant_0101_0430.txt et _vieux\REPRISE_avant_0101_2035.txt.)
 
 REPRISE - Porter Moment of Truth (MoT) vers Alekhine's Gun (AG)
 Mis a jour : 30/12/2026, 05:55. A lire en entier au debut d'une nouvelle discussion.
@@ -606,3 +616,4 @@ Repli si ca plante : ProjectY_portes3.slp (version validee).
   Dernieres secondes de l'alarme affichees "00:09 avant..." au lieu de "9 secondes" : plus de pluriel a accorder (ALTS ne sert plus). CRAL en francais : SIGNAL DE PANNE. Messages coupes en deux lignes equilibrees comme les sous-titres.
   Etages russes : rez-de-chaussee = 1er etage, normal. A surveiller en jeu : noms d'actions et de cles trop longs (le plus long, en anglais, 39 lettres ; 29 au plus ailleurs).
 - 01/01 20:35 : replique "It doesn't look nice at all" corrigee dans les 6 langues (le temps, pas la mine ; demande de Hiei-). Installe, sans export.
+- 01/01 20:30 : BUG DE PORTE (porte ouverte, joueur bloque) : REGLE dans Project Y d'apres Hiei-, depuis la largeur du joueur ramenee a celle de MoT (01/01 06:05). Retire de la liste. Les niveaux officiels d'AG gardent ce defaut.
