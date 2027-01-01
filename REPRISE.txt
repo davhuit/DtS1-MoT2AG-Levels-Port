@@ -489,3 +489,7 @@ Repli si ca plante : ProjectY_portes3.slp (version validee).
   Numeros 75 a 91 dans Voix_a_transcrire + transcription_2.txt (soustitres.py lit les deux feuilles).
   MOUCHARD DEPLACE : un seul crochet en 0x57f8d5 (SoundSystem::HandleVoice, "voice: <%s>. sample: <%s>"), toutes les voix "py_" y passent ; nom recopie (0xbdeb00, 16 x 48). Les crochets 0x4398f5 et 0x45412d n'existent plus. Variante tiree = octet +0x28 de la structure rendue par 0x579850 (0xff = au hasard plus loin) : piste pour savoir quel .wav exact joue.
   Avant : _vieux\avant_marmonnements. LIBRE dans l'exe : code a partir de 0xac8db0, donnees a partir de 0xbdee00 (jusqu'a 0xbdf000).
+- 01/01 07:00 : video 2027-01-01_06-14-01 (285 s, code 0) : AUCUNE voix de MoT, et 7 erreurs "Assertion failed (num < 31) AI_Probability.h 74" : MA FAUTE, la liste v_idle des hommes etait montee a 35 entrees (limite du moteur : 30).
+  Alekhine avait deja ses propres phrases (male_usa_casual_casual_02 a 14, d'ou les "alright") : celles de MoT les REMPLACENT maintenant (25 entrees, femmes 12). marmonnements.py corrige et verifie la limite. A TESTER, sans exporter.
+  Partie lancee a 06:14:12, 2 s apres l'installation du nouveau mouchard : le mouchard en 0x57f8d5 n'est donc pas encore prouve en jeu.
+  Hiei- pense que les gens se taisent parce qu'ils le REGARDENT : possible (les phrases demandent AttentionRelax = 1, c'est-a-dire un garde detendu), a comparer avec le joueur invisible.

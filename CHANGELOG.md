@@ -11,7 +11,10 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
 ## 2027-01-01: tour of the outfits, ladders and glass
 
-- **People talking to themselves (to be tested):** in MoT, staff who are alone also say a few words now and then ("perfect weather"). Alekhine's Gun has the same feature,
+- **Nobody talked at all in the next test, our mistake (fixed, to be tested):** the engine accepts 30 phrases at most in one list, and adding MoT's made it 35. We had also missed that
+  Alekhine's Gun already has a few phrases of its own in there, mixed with the coughs. MoT's phrases now replace them instead of being added on top.
+
+- **People talking to themselves (first version, see above):** in MoT, staff who are alone also say a few words now and then ("perfect weather"). Alekhine's Gun has the same feature,
   and it was already on for most of our characters, but its list only holds coughs, sighs and whistles. MoT's 18 American phrases were added to our copy, and they get placeholder subtitles too.
   Every voice we add is now caught at one single place in the game, whether it is part of a conversation or not.
 

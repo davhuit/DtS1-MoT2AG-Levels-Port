@@ -19,11 +19,12 @@ utiles=set(); n=0
 for c,x in tous(a):
     t=c.split('/')[-1]
     if x['n']=='Voice' and x['t']=='v_idle' and c.startswith('/sounds/') and t in('default','male_usa_civ','female_usa'):
-        o=src[{'default':'male_usa'}.get(t,t)]; x['s']=[y for y in x['s'] if not str(y['t']).startswith('py_')]
+        o=src[{'default':'male_usa'}.get(t,t)]; x['s']=[y for y in x['s'] if not re.match(r'py_|(fe)?male_usa_casual_casual',str(y['t']))]   # les phrases d'Alekhine laissent la place a celles de MoT : 30 entrees au plus ("num < 31", AI_Probability.h)
         for y in o['s']:
             if not re.match(r'(fe)?male_usa_casual_casual',y['t']): continue
             p=[(k,[(ty(k),float(v[0][1]) if ty(k)==1 else int(v[0][1]))]) for k,v in y['p']]
             x['s'].append({'n':'Sample','t':'py_'+y['t'],'s':[],'p':p}); utiles.add(y['t']); n+=1
+        assert len(x['s'])<=30,(t,len(x['s']))
         for i,(k,v) in enumerate(x['p']):
             if k=='LocalInterval': x['p'][i]=(k,[(1,1.0)])
 b=shv2.octets(a); assert shv2.octets(shv2.lire(N+'/AI.shadvs'))  and n>20; open(N+'/AI.shadvs','wb').write(b); print(n,'phrases ajoutees aux listes')
@@ -39,7 +40,9 @@ for e in sorted(utiles):
     if e not in deja: g['s'].append({'n':'effect','t':e,'s':[],'p':[q for q in mod['p'] if q[0] in('minDistance','maxDistance','cacheLifetime')]+[('audio',[(0,z)]) for z in L]+[q for q in mod['p'] if q[0] not in('minDistance','maxDistance','cacheLifetime','audio')]})
 open(N+'/pysoundsfx.shadvs','wb').write(shv2.octets(s)); shv2.lire(N+'/pysoundsfx.shadvs'); print(nw,'wav ajoutes,',len(g['s']),'sons dans le groupe')
 # feuille 2
-f2=V+'/transcription_2.txt'; assert not os.path.exists(f2); i=max(int(x[:2]) for x in os.listdir(V) if re.match(r'\d\d_',x)); T=['GENS QUI PARLENT TOUT SEULS (meme principe que transcription.txt)','']
+f2=V+'/transcription_2.txt'
+if os.path.exists(f2): print('feuille 2 deja la'); sys.exit()
+i=max(int(x[:2]) for x in os.listdir(V) if re.match(r'\d\d_',x)); T=['GENS QUI PARLENT TOUT SEULS (meme principe que transcription.txt)','']
 dur=lambda z:(lambda w:w.getnframes()/w.getframerate())(wave.open(A+'/'+W(z)))
 for e,L in sorted(groupes,key=lambda q:(q[0].startswith('female'),q[0])):
     k='H' if e.startswith('male') else 'F'; c='casual_%02d'%int((re.search(r'casual_(\d\d)$',e) or [0,1])[1])
