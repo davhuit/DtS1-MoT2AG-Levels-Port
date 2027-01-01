@@ -597,3 +597,8 @@ Repli si ca plante : ProjectY_portes3.slp (version validee).
   TOURNEE : AmericanOfficer04 va voir MS18, MS09, MS08 (ancres AN50 a AN52) et leur dit un mot s'ils sont debout.
   Trop severe ? zones.shadvs seul suffit (reactions.py, fonction fichier), sans export. Avant : _vieux\avant_reactions ; revenir en arriere = reexporter mission4 et remettre ces fichiers, sans zones.shadvs.
   Reste ensuite : 5 langues, bug de porte du jeu de base, vitesse de camera, menu et installation, autres missions.
+- 01/01 20:07 : mission5 EXPORTEE.
+- 01/01 20:15 : REPLIQUES EN 7 LANGUES (fichiers de Hiei-, traduction automatique qu'il fera verifier ; ranges dans X:\AG_Tools\Traductions\transcription_7langues.txt et transcription_2_7langues.txt, ses originaux pas touches). source_slp\traductions.py les met dans Traductions\ProjectY_textes.txt, puis mission_fichiers.py ecrit les 7 missiontext. Installe, sans export, A TESTER dans chaque langue.
+  LE FRANCAIS DES REPLIQUES EST CELUI DE HIEI- (deja donne avec la transcription) : Claude l'avait refait par erreur, c'est repare. Ne pas le retraduire.
+  Textes de mission (objectifs, carte, messages) : FR et US seulement ; anglais dans les 5 autres langues.
+  A faire verifier : "You feeling alright? It doesn't look nice at all" repond a "Nice day today" : sans doute le temps qui n'est pas beau, pas la mine de la personne.

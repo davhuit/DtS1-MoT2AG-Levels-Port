@@ -38,22 +38,26 @@ def coupe(t):   # deux lignes equilibrees, de preference apres une ponctuation ;
         return c-(14 if g[-1] in '.!?' else 9 if g[-1] in ',;:' else 0)
     C=[z for z,x in enumerate(t) if x==' ' and t[z+1] not in '?!;:' and min(z,len(t)-z-1)>=12]
     return t[:min(C,key=cout)]+'\n'+t[min(C,key=cout)+1:]
-US,FR,cur={},{},None
+# langue du fichier -> prefixe du jeu, page de codes
+LG={'FR':('FR_','cp1252'),'DE':('GE_','cp1252'),'IT':('IT_','cp1252'),'ES':('SP_','cp1252'),'PO':('PT_','cp1252'),'RU':('RU_','cp1251')}
+TR={k:{} for k in('US',)+tuple(LG)}; cur=None
 for l in open('../../Traductions/ProjectY_textes.txt',encoding='utf-8-sig').read().splitlines():
     m=re.match(r'\[(\w{4})\]$',l.strip())
     if m: cur=m.group(1)
-    elif l[:3]=='US:': US[cur]=l[3:].strip()
-    elif l[:3]=='FR:': FR[cur]=l[3:].strip()
-CODE={v.replace('\\n',' '):k for k,v in US.items()}
+    elif l[:2] in TR and l[2:3]==':': TR[l[:2]][cur]=l[3:].strip()
+US=TR['US']; CODE={v.replace('\\n',' '):k for k,v in US.items()}
 E1=dict(T); E1.update((k,coupe(v)) for k,v in US.items())
-F1=dict(E1)
-for k,v in FR.items():
-    if k in US: F1[k]=coupe(v)
-    elif k in('TS1S','TS2S','TS3S','TS4S'): F1[k]=plie(v); F1.setdefault(k[:3]+'L',''); F1[k[:3]+'L']=F1[k[:3]+'L'] if k=='TS1S' else nl(v)
-    elif k=='TS1L': F1[k]=nl(v)
-    else: assert k in T,k; F1[k]=v
-assert set(F1)==set(E1); F1={k:v.encode('cp1252').decode('cp1251') for k,v in F1.items()}
-for l in ('','FR_','GE_','IT_','SP_','PT_','RU_'): ecrit(l+'missiontext.shadvs',b('root','',[s(k,v) for k,v in (F1 if l=='FR_' else E1).items()]))
+ecrit('missiontext.shadvs',b('root','',[s(k,v) for k,v in E1.items()]))
+for g,(pre,cp) in LG.items():   # texte absent = anglais
+    F1=dict(E1)
+    for k,v in TR[g].items():
+        if k in US: F1[k]=coupe(v)
+        elif k in('TS1S','TS2S','TS3S','TS4S'):
+            F1[k]=plie(v)
+            if k!='TS1S': F1[k[:3]+'L']=nl(v)
+        elif k=='TS1L': F1[k]=nl(v)
+        else: assert k in T,k; F1[k]=v
+    assert set(F1)==set(E1); print(g,'textes traduits',len(TR[g]),'sur',len(E1)); ecrit(pre+'missiontext.shadvs',b('root','',[s(k,v.encode(cp).decode('cp1251')) for k,v in F1.items()]))
 # photographie : pas d'appareil a choisir dans AG, il fait partie de l'action
 ecrit('briefing.shadvs',b('root','',[i('EquipmentProductionDate',1945)]+[s('EquipItem',x) for x in('KnifeNR43','HiStandart','Chloroform')]))
 def hall(x,z): return -442<x<-39 and -44<z<258   # salle du cyclotron : une seule page (sous-sol), passerelles comprises
