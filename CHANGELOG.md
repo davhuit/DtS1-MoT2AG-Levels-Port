@@ -11,6 +11,14 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
 ## 2027-01-01: tour of the outfits, ladders and glass
 
+- **Airlock doors, guards' faces and wavy glass, after a look at MoT (to be tested):**
+  - The four glass doors of the decontamination airlocks stood open and could not be used. In MoT they are closed and can be opened; now ours are too.
+  - MoT gives each character an appearance number that we did not copy. Eight soldiers get their second face back, and one scientist his own look.
+  - The fixed windows around the airlocks and in the laboratories are wavy in MoT but were perfectly clear here. Both games use the same
+    formula, but read its strength from a different setting. MoT's values are now copied for 13 windows.
+
+  ![In Moment of Truth: closed airlock door with wavy windows, from both sides, and a guard with the second face](docs/mot2ag/mot-airlock-doors.jpg)
+
 - **Arms dropping on the short ladders (to be tested):** with the new heights, the tall ladder is fine both ways and the short ones are fine going
   down. Going up, both arms still dropped for 4 frames near the top. The animations themselves are clean: it happens while the game fades
   from one to the other. Since the two poses already match, our copy of the game now skips this 0.1 second fade.
