@@ -7,9 +7,18 @@ Newest first. Still an experiment: nothing to download yet.
 All code and analysis are done by Claude (Anthropic's AI assistant). Hiei- had the idea and does all the testing
 in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
-![A conversation with a subtitle (placeholder text) in Alekhine's Gun](docs/mot2ag/subtitle-test.jpg)
+![A conversation with voices, gestures and a placeholder subtitle in Alekhine's Gun](docs/mot2ag/talk-gesture-subtitle.jpg)
 
 ## 2027-01-01: tour of the outfits, ladders and glass
+
+- **Officers, scientists and women should now talk together (to be tested):** found why the officer and the scientist stay silent. Alekhine's Gun only lets two people talk
+  if they use the same list of lines. Officers, scientists and women each have their own list, in MoT as in our port, but MoT has no such rule.
+  Our copy of the game no longer applies it. The engine also passes a line to the other person by its number in the list, so the three lists now share the same numbering.
+  Voices should also carry 20 m instead of 10.
+
+- **Voices, gestures and subtitles together (tested in game):** the two scientists on the walkway talk, move their hands and get their placeholder subtitles.
+
+  ![Two scientists talking, with the log of each line](docs/mot2ag/talk-gesture-subtitle.jpg)
 
 - **Characters answer each other (seen in the game's console):** the two scientists near the cyclotron now follow each other: a line, its answer, then both of them laugh.
   The officer and the scientist at the foot of the stairs, who do talk in MoT, still stay silent here. Voices also carry only 10 m, against more than 30 m in MoT: that explains part of the silence.

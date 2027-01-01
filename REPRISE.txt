@@ -501,3 +501,12 @@ Repli si ca plante : ProjectY_portes3.slp (version validee).
   3. Aucun marmonnement (casual) vu dans la console pour l'instant.
   4. Comparer invisible / visible (les gens qui regardent le joueur se taisent-ils ?).
   5. Avertissement "Can't identify animation <@idle_anim>" : meme animation que les niveaux officiels, sans gravite connue.
+- 01/01 06:50 : fin de la partie 06-22-38 : Hiei- a ENTENDU les voix et VU les sous-titres avec les gestes sur la passerelle (Scientist_20 et 21, 3 captures : textes 1, 70, 31, 16). Chaine voix + gestes + sous-titres VALIDEE.
+- 01/01 06:50 : COUPLES MUETS, CAUSE TROUVEE (A TESTER, SANS EXPORTER) : la piste "Default point as speak point" etait FAUSSE. Le chercheur de groupes d'Alekhine (0x5141a0) exige que les deux aient le meme fichier de repliques (0x5149e1 compare +0xea4). Nos trois couples muets ont des fichiers differents : officier = py_male_usa_guards, scientifique = py_male_usa, femme = py_female_usa. MoT leur donne aussi des fichiers differents et ils parlent.
+  1) Regle levee dans notre copie de l'exe (0x1149e7, Surveiller_AG.ps1) : resume.txt "Conversations mixtes : True".
+  2) La replique entendue passe par NUMERO DE LIGNE, et celui qui repond le cherche dans SON fichier (0x60eeb0) : les trois fichiers ont maintenant les memes 74 lignes dans le meme ordre (source_slp\repliques_mixtes.py). "AUTRE_..." = ligne de l'autre sexe, muette, sert a savoir quoi repondre. Toute modif d'un de ces trois fichiers doit garder l'ordre identique.
+  Homme/femme : 03, 04, 05, 06 supposees etre le meme texte des deux cotes (memes suites, durees proches ; a confirmer a la transcription) ; echange mixte de MoT repris (H33, F17, H35, F19, rire) ; le reste recoit une petite reponse. "OnlyMale" ne sert a rien dans Alekhine (toujours vrai).
+  PORTEE des voix : maxDistance 100 -> 200 (20 m), volume 3 -> 10 (source_slp\portee_voix.py) ; sous-titres 8 -> 12 m. Trop fort / trop faible : a regler avec Hiei-.
+  CONSOLE : chaque replique ecrit aussi "Project Y : subtitle test N a X m" (distance au joueur). Ne PAS utiliser math.* en lua : pas sur que la bibliotheque existe dans ce moteur.
+  Avant : _vieux\avant_mixtes. Test : invisible, SANS "Cheat silence", pied de l'escalier du cyclotron (American_Officer01 + Scientist_24), puis Scientist06 + MadamProjectY03 (etage du milieu), AmericanOfficer03 + Scientist13 (sous-sol).
+  Reste ensuite : points 2, 3, 4 de la liste de 07:15.

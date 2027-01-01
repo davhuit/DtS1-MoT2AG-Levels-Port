@@ -95,6 +95,10 @@ try {
   foreach ($e in $mch) { if ($okm -and [BitConverter]::ToString($b, $e[0], $e[1].Length / 2).Replace('-', '').ToLower() -ne $e[1]) { $okm = $false } }
   if ($okm) { foreach ($e in $mch) { $h = Hexa $e[2]; [Array]::Copy($h, 0, $b, $e[0], $h.Length) } }
   Note ('Mouchard des conversations : ' + $okm)
+  # conversations mixtes : AG refuse de faire parler ensemble deux personnages dont le fichier de repliques differe (officier + scientifique, homme + femme) ; pas MoT. Voir source_slp\repliques_mixtes.py
+  $mix = $okm -and ([BitConverter]::ToString($b, 0x1149e7, 6).Replace('-', '').ToLower() -eq '0f8534010000')
+  if ($mix) { $h = Hexa '909090909090'; [Array]::Copy($h, 0, $b, 0x1149e7, $h.Length) }
+  Note ('Conversations mixtes : ' + $mix)
   [IO.File]::WriteAllBytes($exe, $b)
   $relu = [IO.File]::ReadAllBytes($exe)
   Note ('4 Go autorises : ' + (($relu[$c] -band 0x20) -ne 0))

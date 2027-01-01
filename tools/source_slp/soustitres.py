@@ -29,7 +29,7 @@ c(shv2.lire(N+'/pysoundsfx.shadvs')); L.sort(key=lambda l:l[0]); assert len(L)>6
 bloc=DEB+"""
 -- Notre copie du jeu donne chaque replique de conversation et qui la dit (AI.GetDebugPoint detournee, voir source_slp/mouchard.py).
 -- On l'affiche si le joueur est assez pres pour l'entendre.
-Level.SousTitresDistance = 80.0;
+Level.SousTitresDistance = 120.0;
 Level.SousTitres = {};
 Level.SousTitresDuree = {};
 function Level.ST( nom, duree, texte )
@@ -51,9 +51,14 @@ function Level.AfficherReplique( npc, nom )
 	local dx = p.x - x;
 	local dy = p.y - y;
 	local dz = p.z - z;
-	if ( dx * dx + dy * dy + dz * dz < Level.SousTitresDistance * Level.SousTitresDistance ) then
+	local d = dx * dx + dy * dy + dz * dz;
+	local m = 0;
+	while ( m < 60 and m * m * 100 < d ) do
+		m = m + 1;
+	end;
+	print( "Project Y : " .. texte .. " a " .. m .. " m" );
+	if ( d < Level.SousTitresDistance * Level.SousTitresDistance ) then
 		Level.SetSubtitle( texte, Level.SousTitresDuree[nom] );
-		print( "Project Y : sous-titre affiche : " .. texte );
 	end;
 end
 
