@@ -20,6 +20,7 @@ AI.GetActors=function() return {g1=1,o1=2,s1=0,s2=0} end; AI.GetBaseActor=functi
 Actor.GetActorType=function(a) return a end
 for _,n in pairs{'RunAnchorJob','RunAnchorJob2_Run','RunAnchorJob3_Run'} do Level[n]=function(...) print('  '..n,...) end end
 AI.Invoke=function(c,t) if not c:find('LireRepliques') and not c:find('SuivreOff') then print('  +'..t,c); local f=assert(load(c)); if t<5.5 then f() end end end
+AI.PlayerEnterZone=function(j,z,u) print("  entre",z,u) end; AI.PlayerLeaveZone=function(j,z,u) print("  sort",z,u) end; AI.SetPlayerForm=function(j,f) print("  tenue",f) end
 local S={}; local w=function(v) S[#S+1]=v end; local r=function() return table.remove(S,1) end
 Stream.WriteBool=function(v) assert(type(v)=='boolean',tostring(v)) w(v) end; Stream.WriteInt=w; Stream.ReadBool=r; Stream.ReadInt=r
 for _,n in pairs{'FotoTrigger_1','FotoTrigger_02','FotoTrigger_03','FotoTrigger_04','GetDocsTrigger01','GetDocsTrigger02'} do _G[n]={OnEnterArea=function(s,j) assert(s==_G[n]) print('  repropose',n) end} end

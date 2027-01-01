@@ -27,6 +27,7 @@ function Level.OnAlert( alertGroupId )
 	Level.DireTest( "[test alarme] bouton enfonce" );
 	AI.SetLocalAlert( 20, true, 180 );
 	Level.EnableAlarmSound( true );
+	AI.PlayerEnterZone( AI.FindPlayer(), "alarm", 'ALRM' ); -- plus de monde reconnait le joueur (zones.shadvs)
 	Level.DireMission( 'ALRM' );
 	Level.AlerterGardes();
 	Level.AffolerCivils( temoin );
@@ -108,6 +109,7 @@ function Level.OnFinishAlert( alertGroupId )
 	if ( alertGroupId == 20 ) then
 		AI.SetLocalAlert( 20, false );
 		Level.EnableAlarmSound( false );
+		AI.PlayerLeaveZone( AI.FindPlayer(), "alarm", 'ALRM' );
 		if ( Level.AlarmeLancee == false ) then
 			Level.DireMission( 'ALFI' );
 		end;
@@ -130,6 +132,7 @@ end
 
 function Level.DebutMission()
 	Level.EtatMission();
+	Level.DebutReactions();
 
 	Level.AddActionHandler( Level.AH_ACTOR_KILLED, 'CRIS', "OnKilledCris" );
 	Level.AddActionHandler( Level.AH_ACTOR_KILLED, 'MGAS', "OnKilledProfessor" );
@@ -215,11 +218,72 @@ function Level.ChargerMission( version )
 	end;
 end
 
+-------------------------------- reactions des gardes --------------------------------
+-- zones.shadvs et les 8 zones "stop_XXXX" viennent de source_slp/reactions.py : forme du garde x tenue du joueur x zone.
+function Level.DebutReactions()
+	local joueur = AI.FindPlayer();
+	AI.SetPlayerForm( joueur, "Scientist" ); -- tenue de depart
+	AI.PlayerEnterZone( joueur, "global:know", 'GLKP' );
+	AI.PlayerEnterZone( joueur, "global", 'GLBL' );
+end
+
+-- les 5 phrases de MoT, selon le garde qui barre le passage
+Level.PhraseStop = {};
+Level.PhraseStop['stop_AS06'] = 'STP1';
+Level.PhraseStop['stop_AS13'] = 'STP1';
+Level.PhraseStop['stop_AS02'] = 'STP2';
+Level.PhraseStop['stop_AS08'] = 'STP2';
+Level.PhraseStop['stop_AS14'] = 'STP2';
+Level.PhraseStop['stop_MS08'] = 'STP3';
+Level.PhraseStop['stop_MS09'] = 'STP4';
+Level.PhraseStop['stop_MS18'] = 'STP5';
+
+function Level.OnStopMove( npcId, npc, player, zoneName )
+	print( "Project Y : " .. tostring( npcId ) .. " arrete le joueur, zone " .. tostring( zoneName ) );
+	local cle = Level.PhraseStop[zoneName];
+	if ( cle != nil ) then
+		Level.DireMission( cle );
+	end;
+	AI.HandleVoice( npc, 2 );
+end
+
+-- L'officier AmericanOfficer04 passe voir ses trois gardes ; il leur dit un mot s'ils sont encore debout
+function Level.VoirGarde( garde )
+	local npc = AI.FindNPC( garde );
+	if ( npc == nil ) then
+		return;
+	end;
+	local actor = AI.GetBaseActor( npc );
+	if ( actor == nil or Actor.IsNeutralized( actor ) == true ) then
+		return;
+	end;
+	local p = AI.GetPosition( npc );
+	local actors = AI.GetActors();
+	for i in actors do
+		local a = AI.GetBaseActor( actors[i] );
+		if ( a != nil and Actor.IsNeutralized( a ) != true and Actor.GetActorType( a ) == Actor.ACTOR_TYPE_OFFICER ) then
+			local q = AI.GetPosition( actors[i] );
+			local x = q.x - p.x;
+			local y = q.y - p.y;
+			local z = q.z - p.z;
+			if ( x * x + z * z < 900.0 and y * y < 100.0 ) then
+				AI.HandleVoice( actors[i], 'py_male_usa_v_talk_kivok' );
+				return;
+			end;
+		end;
+	end;
+end
+
+function Level.OnSetup_VoirMS18() Level.VoirGarde( 'MS18' ); end
+function Level.OnSetup_VoirMS09() Level.VoirGarde( 'MS09' ); end
+function Level.OnSetup_VoirMS08() Level.VoirGarde( 'MS08' ); end
+
 function Level.ReprendreAlarme()
 	if ( AI.IsLocalAlert( 20 ) == false ) then
 		AI.SetLocalAlert( 20, true, Level.AlarmeReste + 1 );
 	end;
 	Level.EnableAlarmSound( true );
+	AI.PlayerEnterZone( AI.FindPlayer(), "alarm", 'ALRM' );
 	Level.AlerterGardes();
 	AI.Invoke( "Level.TicAlarme( '" .. tostring( Level.AlarmeReste ) .. "' )", 1.0 );
 end

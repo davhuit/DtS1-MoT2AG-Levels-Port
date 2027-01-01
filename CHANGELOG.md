@@ -11,6 +11,11 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
 ## 2027-01-01: tour of the outfits, ladders and glass
 
+- **Guards react to your outfit (to be tested):** as in Moment of Truth, eight guards now block a passage and tell you who is allowed: officers only, no scientists, or no soldiers. Some people can also see through your disguise: a few of them all the time, many more once the alarm is raised.
+  Moment of Truth has four levels of suspicion, Alekhine's Gun only one, so they all recognise you at the same speed. Picking a lock in front of somebody is now noticed too.
+
+- **Last behaviours of the characters (to be tested):** the officer upstairs does his round again and has a word with each of his three guards. In a fight, the guards can use the 164 firing positions of the original level (behind corners and boxes).
+
 - **French texts and subtitles (to be tested):** objectives, map, messages and the 77 different lines of conversation now exist in French. The level follows the language of the game: French if the game is in French, English for everything else until the other languages are translated.
   Alekhine's Gun already has a language setting, but it is well hidden: last line of the video options, and only from the main menu.
 

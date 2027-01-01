@@ -23,7 +23,8 @@ T={'PLCN':'LOS ALAMOS LABORATORY','PLCD':'12/6/1944','MSPY':'PROJECT Y','MP00':'
 'FMAD':'The drawing has been photographed','PHLP':'LB / RB: adjust the focus until the circle is no longer red. Then A: take the photo.','NKEY':'You have no key to unlock the safe..',
 'FCOL':'Colonel Scott Baker has been killed','FPRO':'Professor Charles Brown has been killed',
 'KILS':'You have killed too many soldiers.','KILC':'You have killed too many scientists.','KILO':'You have killed too many officers.','KILN':'more left before the guards discover it and raise alarm.',
-'ALRM':'The alarm has been raised. Guards are on high alert.','ALTM':'left before all exits from the building are locked','ALTS':'seconds left','ALFA':'All exits from the building have been blocked','ALFI':'Guards are standing down.'}
+'ALRM':'The alarm has been raised. Guards are on high alert.','ALTM':'left before all exits from the building are locked','ALTS':'seconds left','ALFA':'All exits from the building have been blocked','ALFI':'Guards are standing down.',
+'STP1':"Scientists don't have access to this part of the building.",'STP2':'Only officers are allowed to enter this part of the building.','STP3':'Only scientists and officers are allowed to enter the laboratory.','STP4':'Only officers are allowed to inspect the cyclotron.','STP5':'You are not allowed to pass here.'}
 b=lambda n,t='',p=(),s=():{'n':n,'t':t,'p':list(p),'s':list(s)}
 s=lambda k,v:(k,[(0,v)]); f=lambda k,*v:(k,[(1,float(x)) for x in v]); i=lambda k,v:(k,[(3,v)]); o=lambda k,v=1:(k,[(4,v)])
 def ecrit(nom,r):
@@ -130,7 +131,7 @@ L=open(N+'ProjectY.lua',newline='').read(); crlf='\r\n' in L; L=L.replace('\r\n'
 V=json.load(open('mission_photos.json')); m=open('mission.lua').read().replace('--PHOTOS--','\n'.join('\t{ '+', '.join('%.4f'%c for c in V[str(z)]['oeil']+V[str(z)]['dir'])+' },' for z in(1,2,3,4)))
 i=L.find("-- Bouton d'alarme enfonce")
 if i>=0: L=L[:i]+L[L.index('end\n\n',L.index('function Level.OnFinishAlert',i))+5:]   # maintenant dans mission.lua
-for nom in('OnAddMissionTask','OnCompleteMissionTask','OnTestActionTrigger','OnInventoryChanged'): L=re.sub(r'function Level\.%s\([^)]*\)\n(\treturn true;\n)?end\n+'%nom,'',L)
+for nom in('OnStopMove','OnAddMissionTask','OnCompleteMissionTask','OnTestActionTrigger','OnInventoryChanged'): L=re.sub(r'function Level\.%s\([^)]*\)\n(\treturn true;\n)?end\n+'%nom,'',L)
 def rem(a,b):
     global L
     if b in L: return
