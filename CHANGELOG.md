@@ -11,12 +11,15 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
 ## 2027-01-01: tour of the outfits, ladders and glass
 
+- **The missing broom (to be tested):** the woman who sweeps the classroom had nothing in her hand. Alekhine's Gun does have a small hand broom for this exact
+  animation, as in MoT, but its developers had switched it off in their files. It is switched back on in our separate copy of the scripts; the
+  original game files are not changed. By calculation, the handle sits in her hand and the bristles sweep just above the floor.
+
 - **Routines working (tested in game):** the characters stand on the floor, sit on their chairs, and go from console to console, blackboard, cupboard or even the toilets.
   No crash in this 9-minute game.
 
   ![In game: working at the machines and consoles, sitting in the classroom, writing on the blackboard](docs/mot2ag/routines-ingame.jpg)
 
-  - Still visible: the woman who sweeps the classroom has no broom.
 
 - **Half-buried characters (fixed, tested in game):** the first routines work: the characters now go from one work spot to the next. But many
   of them walk around with their legs under the floor, and some sit next to their chair. Two mistakes in our conversion:
