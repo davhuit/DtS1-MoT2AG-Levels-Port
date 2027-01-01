@@ -11,6 +11,9 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
 ## 2027-01-01: tour of the outfits, ladders and glass
 
+- **Longer test, 12 minutes, no crash:** the officer and the scientist, back at their original place, talk again (14 lines), and three soldiers were heard talking for the first time.
+- **The crash fix has its own project:** [Alekhine's Gun - Random Crashes Fix](https://github.com/davhuit/Alekhine-s-Gun-Random-Crashes-Fix). Not released yet.
+
 - **Crash fix considered good:** 26 test sessions since the fix, about 1 h 40 of play, and not a single crash. Only tested in Project Y so far, not in the normal missions.
 
 - **Real English subtitles on screen (tested in game):** with nobody bumping into them, the officer and the scientist talk again, now with Hiei-'s transcribed sentences.
