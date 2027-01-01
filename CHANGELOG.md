@@ -7,13 +7,25 @@ Newest first. Still an experiment: nothing to download yet.
 All code and analysis are done by Claude (Anthropic's AI assistant). Hiei- had the idea and does all the testing
 in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
-![Converted map of the level, with the objectives of the mission](docs/mot2ag/mission-map.png)
-
-*The original map of the level, converted for Alekhine's Gun (drawn here by our own tool, not a game screenshot).*
+![The objectives of Project Y in the menu of Alekhine's Gun](docs/mot2ag/mission-objectives.jpg)
 
 ## 2027-01-01: tour of the outfits, ladders and glass
 
-- **The mission itself is in (first version, not tested in game yet):** until now Project Y was only a place to walk around in. It now has the objectives of the original:
+- **Objectives and map show up in game (tested):** the three objectives, the original radio message and the marks on the map are there on the first try.
+  The photos, the safes, the diversions and the end of the mission are still to be tested.
+
+- **Map and titles fixed, same weapons as the original (to be tested):** some rooms were empty or had a zigzag outline, because Alekhine's Gun only draws shapes turned one way. Long titles also ran into each other.
+  The player now starts with the equipment recommended by the original: silenced pistol, knife and chloroform.
+
+  ![The map in game, first version](docs/mot2ag/mission-map-first.jpg)
+
+  *First version, in game.*
+
+  ![The map after the fix](docs/mot2ag/mission-map-fixed.png)
+
+  *After the fix, drawn by our own tool.*
+
+- **The mission itself is in (first version):** until now Project Y was only a place to walk around in. It now has the objectives of the original:
   photograph four drawings, open two safes (in the laboratory and in the colonel's office), then leave the building.
   - The professor and the colonel carry the keys of the safes. Killing either of them fails the mission.
   - The three diversions are back: fake a failure in the laboratory, set off the alarm signal in the basement, call the officer away from his post.

@@ -13,10 +13,10 @@ def plie(t,n=58):   # ShortDesc : lignes courtes coupees a la main, comme les of
         l+=(' ' if l else '')+m
     return '\\n'.join(o+[l])+'\\n'
 nl=lambda t:'   '+t.strip().replace('\n','\\n')
-T={'PLCN':'LOS ALAMOS NATIONAL LABORATORY','PLCD':'12/6/1944','MSPY':'PROJECT Y','MP00':'LABORATORY',
-'TSK1':'COPY THE DRAWINGS','TS1S':plie(txt('foto_task.txt')),'TS1L':nl(txt('brief_vch.txt')),
-'TSK2':'OBTAIN THE DOCUMENTS FROM THE LABORATORY','TS2S':plie(txt('docs1_task.txt')),'TS2L':nl(txt('docs1_task.txt')),
-'TSK3':"OBTAIN THE DOCUMENTS FROM THE COLONEL'S OFFICE",'TS3S':plie(txt('docs2_task.txt')),'TS3L':nl(txt('docs2_task.txt')),
+T={'PLCN':'LOS ALAMOS LABORATORY','PLCD':'12/6/1944','MSPY':'PROJECT Y','MP00':'LABORATORY',
+'TSK1':'COPY THE DRAWINGS','TS1S':plie(txt('foto_task.txt')),'TS1L':nl(txt('brief_vch.txt').replace('Berkeley Lab. The Chief','Berkeley Lab.\n   The Chief')),
+'TSK2':'GET THE LABORATORY DOCUMENTS','TS2S':plie(txt('docs1_task.txt')),'TS2L':nl(txt('docs1_task.txt')),
+'TSK3':"GET THE COLONEL'S DOCUMENTS",'TS3S':plie(txt('docs2_task.txt')),'TS3L':nl(txt('docs2_task.txt')),
 'TSK4':'LEAVE THE BUILDING','TS4S':plie(txt('leave_task.txt')),'TS4L':nl(txt('leave_task.txt')),
 'PHOT':'TAKE A PHOTO','DOCS':'GET DOCUMENTS','SMKS':'FAKE A FAILURE','CRAL':'ALARM SIGNAL','CLLA':'CALL OFFICER',
 'KLAB':'KEY TO THE SAFE IN THE LABORATORY','KKAB':"KEY TO THE SAFE IN THE COLONEL'S OFFICE",
@@ -29,7 +29,7 @@ def ecrit(nom,r):
     d=shv2.octets(r); open(S+nom,'wb').write(d); assert shv2.octets(shv2.lire(S+nom))==d; print(nom,len(d))
 for l in ('','FR_','GE_','IT_','SP_','PT_','RU_'): ecrit(l+'missiontext.shadvs',b('root','',[s(k,v) for k,v in T.items()]))
 # photographie : pas d'appareil a choisir dans AG, il fait partie de l'action
-ecrit('briefing.shadvs',b('root','',[i('EquipmentProductionDate',1945)]+[s('EquipItem',x) for x in('KnifeNR43','HiStandart')]))
+ecrit('briefing.shadvs',b('root','',[i('EquipmentProductionDate',1945)]+[s('EquipItem',x) for x in('KnifeNR43','HiStandart','Chloroform')]))
 def marque(nom,pos,lien=None,**k):
     p=[f('Position',*pos),i('Floors',0),]
     if nom in('SEF1','SEF2','LEAV'): p.append(o('LinkTask'))
@@ -58,8 +58,26 @@ def style(fl,mm):
     if min(w,h)<5 and max(w,h)<14: return 0x000e0600   # porte
     if fl&0x40 or fl&3: return 0x020e0400               # escalier
     return 0x030e0600                                   # piece
-out=b'PAMS'+P('<2I',0x101,n)+d[12:q2]+P('<I',g)
-for fl,a,nv,ii,nt,mm in G: c=style(fl,mm); st[c]=st.get(c,0)+1; out+=P('<4I2H',c,nv,a,ii,nv,nt)+mm
+VT=[struct.unpack_from('<3f',d,12+12*z) for z in range(n)]; IX=struct.unpack_from('<%dH'%k,d,q+4); V2=[]; I2=[]; G2=b''
+def sens(a,b,c): return (b[0]-a[0])*(c[2]-a[2])-(b[2]-a[2])*(c[0]-a[0])
+def contour(T):   # bord de la forme : aretes vues une seule fois, mises bout a bout
+    E=[(t[j],t[(j+1)%3]) for t in T for j in range(3)]; B={}
+    for x,y in E:
+        if (y,x) not in E:
+            if x in B: return None
+            B[x]=y
+    r=[next(iter(B))]
+    while B.get(r[-1]) not in (None,r[0]) and len(r)<=len(B): r.append(B[r[-1]])
+    return r if len(r)==len(B) else None
+for fl,a,nv,ii,nt,mm in G:
+    c=style(fl,mm); st[c]=st.get(c,0)+1; v=VT[a:a+nv]; T=[IX[ii+3*z:ii+3*z+3] for z in range(nt)]
+    # Alekhine ne dessine que les triangles tournes dans le sens negatif (tous les .svm officiels)
+    T=[(x,y,w) if sens(v[x],v[y],v[w])<=0 else (x,w,y) for x,y,w in T]; r=contour(T)
+    if r is None: print('  forme repliee, ordre d origine',a,nv); r=list(range(nv))
+    r=r[::-1]; ordre=r+[z for z in range(nv) if z not in r]; w={o:z for z,o in enumerate(ordre)}   # bord d'abord, puis le point central s'il y en a un
+    if r and len(r)<nv: c|=1
+    G2+=P('<4I2H',c,len(r),len(V2),len(I2),nv,nt)+mm; V2+=[v[z] for z in ordre]; I2+=[w[z] for x in T for z in x]
+out=b'PAMS'+P('<2I',0x101,n)+b''.join(P('<3f',*x) for x in V2)+P('<I',k)+P('<%dH'%k,*I2)+P('<I',g)+G2
 open(S+'map_floor00.svm','wb').write(out); print('carte',n,'sommets',g,'formes',{hex(a):b for a,b in st.items()})
 import sef_mot2ag; open(S+'smoke.sef','wb').write(sef_mot2ag.convertit(open(O+'smoke.sef','rb').read()))
 # --- script
@@ -72,6 +90,11 @@ def rem(a,b):
     assert L.count(a)==1,(L.count(a),a); L=L.replace(a,b)
 rem("\tLevel.OnFinishLoad();\nend\n\nfunction Level.OnFinishLoad()","\tLevel.DebutMission();\n\tLevel.OnFinishLoad();\nend\n\nfunction Level.OnFinishLoad()")
 rem("\tLevel.OnFinishLoad_Common();\n\tLevel.LireRepliques( true );","\tLevel.OnFinishLoad_Common();\n\tLevel.CoffresMission();\n\tLevel.LireRepliques( true );")
+rem("\t\t\tActor.PutWeapon( player, Actor.WEAPON_SLOT_PISTOL, pistol );\n","""\t\t\tActor.PutWeapon( player, Actor.WEAPON_SLOT_PISTOL, pistol );
+\t\t\t-- equipement conseille par MoT : couteau et chloroforme
+\t\t\tActor.PutWeapon( player, Actor.WEAPON_SLOT_KNIFE, Level.CreateItem( "KnifeNR43", "Weapon" ) );
+\t\t\tActor.PutWeapon( player, Actor.WEAPON_SLOT_CHLOROFORM, Level.CreateItem( "Chloroform", "Weapon" ) );
+""")
 rem("\tStream.WriteInt(0);\n\tLevel.OnSave_Common();","\tStream.WriteInt(1);\n\tLevel.SauverMission();\n\tLevel.OnSave_Common();")
 rem("\tlocal version = Stream.ReadInt();\n\tLevel.OnLoad_Common();","\tlocal version = Stream.ReadInt();\n\tif ( version > 0 ) then\n\t\tLevel.ChargerMission();\n\telse\n\t\tLevel.EtatMission();\n\tend;\n\tLevel.OnLoad_Common();")
 rem("-- <SOUS-TITRES>",m.strip('\n')+'\n\n-- <SOUS-TITRES>') if '-- <MISSION>' not in L else None
