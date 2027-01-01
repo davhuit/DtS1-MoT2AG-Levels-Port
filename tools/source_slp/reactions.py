@@ -1,5 +1,6 @@
 """Reactions des gardes (MoT -> AG) : tenues, zones barrees, points de tir, tournee de l'officier.   python3 reactions.py entree.slp sortie.slp <dossier mission\\ProjectY>
-MoT : 8 gardes barrent un passage (AI_GuardRoom + AI_GuardRadius + Level.CheckNeedStop) ; chaque personnage a un niveau de flair (AI_DecamouflageLevel) et un autre pendant l'alarme (AI_AlertDecamouflageLevel).
+MoT : 8 gardes barrent un passage (AI_GuardRoom + AI_GuardRadius + Level.CheckNeedStop) ; AI_DecamouflageLevel = JUSQU'A QUELLE TENUE il reconnait le joueur (ce n'est pas une vitesse) :
+0 personne, 1 civil, 2 civil et soldat, 3 tous. Pendant l'alarme, AI_AlertDecamouflageLevel prend sa place : 0 comme d'habitude, 1 personne, 2 civil, 3 civil et soldat, 4 tous. (Listes de l'editeur de MoT + Truth.exe 0x753dc0.)
 AG : une forme par role + zones.shadvs (forme du garde x tenue du joueur x zone -> reaction)."""
 import sys,struct,math,collections
 from y2 import blocs
@@ -11,6 +12,8 @@ BARRE={'AS02':((-63,-36,-488,-472),26,(SCI,SOL)),'AS06':((53,92,-363,-344),-9,(S
  'AS14':((97,112,-868,-825),-44,(SCI,SOL)),'MS08':((-38,-23,-75,-23),61,(SOL,)),'MS09':((-174,-138,-44,-33),26,(SCI,SOL)),'MS18':((-166,-126,-197,-187),26,(SOL,))}
 NOMS={'AS06':'AmericanSoldier06'}   # MoT donne AS06 a trois soldats ; seul celui qui a une AI_GuardRoom barre le passage
 BASE={'Actor\\Ranger':SOL,'Actor\\MajorUS':OFF,'Actor\\Scientist':SCI,'Actor\\LieutenantFemale':'Woman'}
+def vues(d,a):   # tenues reconnues (tout le temps, pendant l'alarme)
+    return TENUES[:d],TENUES[:d if a==0 else a-1]
 def roles():
     R={}
     for r in pnj_mot.mot(open('enty_mot.bin','rb').read()):
@@ -23,7 +26,7 @@ def personnages(b,F):
         r,p=L.ent(b,p); assert pnj.fiche(r)==r['raw']
         uid,piece,d,a=RO[r['nom']]; base=BASE[r['cls']]
         if piece: assert uid in BARRE; f='Guard'+uid; vus.add(uid)
-        else: f=base+('D' if d else '')+('A' if a else '')
+        else: f=base+(str(d)+str(a) if d or a else '')
         F[f]=(base,d,a,uid if piece else None)
         r['props']=[(t,g,fl,k,f if k=='AI_Form' else (base if base!='Woman' else '') if k=='AI_BodyForm' else v) for t,g,fl,k,v in r['props']]; o+=pnj.fiche(r)
     assert p==len(b) and vus==set(BARRE),vus; return o
@@ -75,10 +78,11 @@ def fichier(F,S):
         for t in TENUES:
             if g and t in BARRE[g][2]: r(f,t,'stop_'+g,'StopMove')
             r(f,t,'#lockpick','Interrupt' if arme else 'Decamouflage')
-            if d: r(f,t,'global','Decamouflage')
-            if a: r(f,t,'alarm','Decamouflage')
+            n,x=vues(d,a); assert set(n)<=set(x)   # aucun cas ou l'alarme rend moins mefiant dans Project Y
+            if t in n: r(f,t,'global','Decamouflage')
+            if a and t in x: r(f,t,'alarm','Decamouflage')
     d=shv2.octets(b('root','',(),[b('Zones','',(),Z),b('Forms','',(),fo),b('Reactions','',(),re)])); open(S+'/zones.shadvs','wb').write(d); assert shv2.octets(shv2.lire(S+'/zones.shadvs'))==d
-    print('formes',len(fo),'reactions',len(re),collections.Counter(x['p'][3][1][0][1] for x in re))
+    assert len(fo)<=32; print('formes',len(fo),'reactions',len(re),collections.Counter(x['p'][3][1][0][1] for x in re))
 def main(e,s,S):
     d=open(e,'rb').read(); res=d[:8]; F={}
     for t,p,m in blocs(d):
