@@ -11,6 +11,13 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
 ## 2027-01-01: tour of the outfits, ladders and glass
 
+- **Wavy glass (tested in game):** the airlock windows now distort what is behind them, as in MoT, and they still shatter when shot.
+
+  ![Airlock window: wavy glass, the shot, then a clear view once it is broken](docs/mot2ag/wavy-glass.jpg)
+
+- **Short ladders (left as is for now):** climbing up is smooth at last. Going down, the last rung still goes by too fast: the ladder is so
+  short that less than one full step is left after the first animation. Minor, so it will wait until the end.
+
 - **Patrols and routines (to be tested):** MoT's own data for this mission is now read and converted.
   - 5 soldiers walk their original patrols, including the round on the walkway around the cyclotron.
   - 33 characters go from one work spot to the next: machines, radios, desks, railings, sweeping, smoking... with MoT's order and durations
@@ -35,7 +42,7 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
   The fix is only applied to our separate copy of the game when it starts. We cannot prove yet that it covers every random crash.
 - **Tested in game:** the airlock doors work, and the first two guards with the second face stand where they do in MoT.
 
-- **Airlock doors and guards' faces (tested in game), wavy glass (to be tested), after a look at MoT:**
+- **Airlock doors and guards' faces and wavy glass (tested in game), after a look at MoT:**
   - The four glass doors of the decontamination airlocks stood open and could not be used. In MoT they are closed and can be opened; now ours are too.
   - MoT gives each character an appearance number that we did not copy. Eight soldiers get their second face back, and one scientist his own look.
   - The fixed windows around the airlocks and in the laboratories are wavy in MoT but were perfectly clear here. Both games use the same
@@ -43,7 +50,7 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
   ![In Moment of Truth: closed airlock door with wavy windows, from both sides, and a guard with the second face](docs/mot2ag/mot-airlock-doors.jpg)
 
-- **Arms dropping on the short ladders (to be tested):** with the new heights, the tall ladder is fine both ways and the short ones are fine going
+- **Arms dropping on the short ladders (fixed when climbing up, see above):** with the new heights, the tall ladder is fine both ways and the short ones are fine going
   down. Going up, both arms still dropped for 4 frames near the top. The animations themselves are clean: it happens while the game fades
   from one to the other. Since the two poses already match, our copy of the game now skips this 0.1 second fade.
 - **Ladder animation cut short (tested in game, fixed except for the arms, see above):** going up, the player's arm fell back in the middle of a step. The game starts its last
