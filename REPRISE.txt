@@ -11,7 +11,7 @@
 1. EN PLACE : ProjectY_serrures1.slp (EXPORTEE le 01/01 a 05:04 ; = dialogues1 + bruit de 5 portes). Alarme et musique VALIDEES, conversations entendues par bribes. Details tout en bas (04:45 a 05:30).
    Restent de ce lot : 4 ancres SCRT (liees a la mission), CheckGuardian (SCTI x3), direction des 164 points de tir, peut-etre "chair = CHxx".
 2. Serrures : FAIT depuis les portes (voir 05:30). Une seule porte verrouillee dans MoT : objet 1245. Restent les 2 coffres (serrure 3 deja la), avec la mission.
-3. Mission : briefing, objectifs, equipement, script lua de MoT.
+3. Mission : 1re VERSION FAITE, a exporter et tester (voir 18:20 tout en bas). Briefing, objectifs, equipement, script lua de MoT.
 4. Mixage sons / musique ; bug de porte du jeu de base.
 5. TOUT A LA FIN : reaction des gardes selon la tenue (zones, deguisement ; "Can't find form ..." dans le journal). Ca lui evite les triches pour tester.
 6. Si toujours aucun plantage : proposer le correctif de plantage A PART pour AG : petit programme separe, SANS exe du jeu dedans, avec sauvegarde de
@@ -551,3 +551,11 @@ Repli si ca plante : ProjectY_portes3.slp (version validee).
   Les fichiers officiels d'AG (default, male_black, male_mafia) ne sont pas ranges non plus : meme defaut sans doute dans le jeu d'origine (pas verifie en jeu). A dire a Liz Shaw.
   Attendu dans la console : 33 -> 34 -> 35 -> 36 -> rire ; 07 -> 08 -> 07_p1 -> 08_p1 -> 07_p2 -> 08_p2 -> 07_p3 ; 12 -> 13 ; 17 -> 18 ; 09 -> 10.
 - 01/01 18:00 : Liz Shaw (Discord) : dans AG, des PNJ de ConfLogic differents finiraient par se parler, mais apres tres longtemps (niveau A Mole Among Us). Possible qu'il existe un autre chemin que 0x5149e1, pas vu.
+- 01/01 18:20 : MISSION PORTEE, 1re VERSION (A EXPORTER, A TESTER) : ProjectY_mission1.slp (= couple2 + bloc TRGR de 15 declencheurs, 4 ancres ANFN AN69/70/73/76, noms SEF1/SEF2 dans la queue des objets 1258/1259). Base suivante si c'est bon.
+  Refaire : cd source_slp ; python3 mission.py ..\ProjectY_couple2.slp sortie.slp (wayp_mot.bin copie sous le nom mot_PYAW.bin) ; puis mission_fichiers.py <AG> <MoT> -> ..\mission\ProjectY, a copier dans Levels\ProjectY. essai_mission.lua = script joue a blanc.
+  Script : bloc MISSION de ProjectY.lua, genere depuis source_slp\mission.lua. Avant : _vieux\avant_mission\ProjectY.lua.
+  Contenu : photos des 4 planches (lab_kulman 191, 1045, 1044, 595 ; StartFotoCameraGame, oeil a 17 unites), 2 coffres avec cle (KLAB sur MGAS, KKAB sur CRIS, crochetage coupe), sortie, echecs (colonel ou professeur tue), trop de morts -> alarme, diversions (fumee, signal de panne, appel de l'officier), marques, carte (floor01.map 0x100 -> .svm 0x101).
+  Textes : missiontext.shadvs (7 langues, tout en anglais pour l'instant ; a traduire a la fin avec les 91 repliques).
+  VOLONTAIREMENT COUPE : Level.AlarmeFatale (sorties bloquees 3 min apres l'alarme, pas encore ecrit), gardes qui barrent le passage selon la tenue (OnStopMove, zones.shadvs) : avec le lot "reactions", a la fin. AS15 qui fume en facile : pas fait. Briefing : fichiers prets, mais le menu du jeu ne propose pas notre niveau.
+  A VERIFIER EN JEU (jamais vu tourner) : cadrage des photos, cle + coffre, couleurs de la carte, fin de mission (ecran de score puis menu).
+  Bloc TRGR d'un .slp : lecteur/ecrivain trg_ag.py (Level07 et Level11 de Liz redonnes a l'octet pres ; les 4 autres ont une variante non lue).

@@ -13,7 +13,7 @@ def systeme(b):
     while b[k-1]>31: k-=1
     k-=1; assert b[k]==q+5-k-1,(b[k],q-k); o+=b[p:k]; p=k
     o+=texte(); o+=texte()              # texture, dossier
-    o+=b[p:p+4]; assert b[p+4] in (0,1); o+=struct.pack('<I',b[p+4]); p+=5
+    o+=b[p:p+4]; assert b[p+4] in (0,1,0x10); o+=struct.pack('<I',b[p+4]); p+=5
     return bytes(o+b[p:])
 def convertit(d):
     assert d[:8]==b'SEFFV001'

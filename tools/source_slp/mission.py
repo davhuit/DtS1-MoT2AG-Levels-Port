@@ -1,0 +1,71 @@
+"""Mission de Project Y -> .slp : bloc TRGR (declencheurs), 4 ancres a fonction (SCRT de MoT), noms des deux coffres.
+python3 mission.py entree.slp sortie.slp   (trg_mot.json vient de trg_mot.py)"""
+import sys,struct,math,json
+sys.path.insert(0,'.')
+import routines as RO,pnj,ancre_mot,trg_ag
+from br import objs
+from y2 import blocs
+P=struct.pack; S=pnj.S; u=lambda b,p:struct.unpack_from('<I',b,p)[0]
+# --- planches a dessin : numero d'objet, photo la plus proche
+PLANCHE={1:191,2:1045,3:1044,4:595}; DIST=17.
+DESSIN=(-.85,2.65,-1.3); NORM=(0.,.17,-.985)
+def tourne(v,q):   # rotation par quaternion (x,y,z,w)
+    x,y,z,w=q; t=(2*(y*v[2]-z*v[1]),2*(z*v[0]-x*v[2]),2*(x*v[1]-y*v[0]))
+    return (v[0]+w*t[0]+y*t[2]-z*t[1],v[1]+w*t[1]+z*t[0]-x*t[2],v[2]+w*t[2]+x*t[1]-y*t[0])
+def objet(h,R,i): a,n=R[i]; q=a+len(n)+1; return n,struct.unpack_from('<3f',h,q),struct.unpack_from('<4f',h,q+24)
+ACTION='scripts:Triggers\\ActionTrigger.lua'; ZONE='scripts:Triggers\\FunctionTrigger.lua'
+def act(f,txt,uid,test='true'): return ACTION,[f,'','',txt,'0','false',uid,'','false',test,'','false']
+def zone(f): return ZONE,[f]+['']*3+['false']+['']*7
+QUOI={'FotoTrigger_1':act('OnAction_FOT1','PHOT','FOT1'),'FotoTrigger_02':act('OnAction_FOT2','PHOT','FOT2'),'FotoTrigger_03':act('OnAction_FOT3','PHOT','FOT3'),'FotoTrigger_04':act('OnAction_FOT4','PHOT','FOT4'),
+ 'GetDocsTrigger01':act('OnAction_SEF1','DOCS','SEF1','false'),'GetDocsTrigger02':act('OnAction_SEF2','DOCS','SEF2','false'),
+ 'SmokeStationTrigger_1':act('OnAction_SMKS','SMKS','SMKS'),'CrashAlertTrigger_01':act('OnAction_CRAL','CRAL','CRAL'),'LocalAlarmTrigger_01':act('OnAction_CLLA','CLLA','CLLA'),
+ 'ExitTrigger':zone('OnEnter_Exit'),'MarkTrigger_3':zone('OnEnter_Mark3'),'MarkTualet':zone('OnEnter_MarkTualet'),'CheckKey_1':zone('OnEnter_CheckKey1'),'CheckKey_2':zone('OnEnter_CheckKey2'),'RoomTrigger_01':zone('OnEnter_Room')}
+def declencheurs(vue):
+    L=[]; i=0
+    for t in json.load(open('trg_mot.json')):
+        if t['nom'] not in QUOI: continue
+        lua,par=QUOI[t['nom']]; pos=list(t['pos']); n=t['nor']; w,h,d=[a-b for a,b in zip(t['mx'],t['mn'])]; mi,ma=t['mn'],t['mx']
+        if t['nom'].startswith('Foto'):   # on regarde la planche
+            c=vue[int(t['uid'][0])]['centre']; n=(c[0]-pos[0],0,c[2]-pos[2])
+        l=math.hypot(n[0],n[2]); n=(n[0]/l,0,n[2]/l); s=math.atan2(n[0],n[2])
+        bas=RO.sol((pos[0],mi[1]-4,pos[2])); bas=bas if mi[1]-9<bas<mi[1]+2 else mi[1]
+        y0=min(mi[1],bas+.3); pos=[(mi[0]+ma[0])/2,(y0+ma[1])/2,(mi[2]+ma[2])/2]; h=ma[1]-y0
+        if abs(n[0])>.85: w,d=d,w       # boite de MoT alignee sur les axes -> boite tournee d'Alekhine
+        ax=abs(math.cos(s))*w/2+abs(math.sin(s))*d/2; az=abs(math.sin(s))*w/2+abs(math.cos(s))*d/2
+        C,Z=math.cos(s),math.sin(s)
+        L.append(dict(tete='0000000003010000000000000408000000',nom=t['nom'],id=P('<II',0x5B700000+i*0x200,31500+i).hex(),pos=pos,ech=(1,1,1),quat=(0,math.sin(s/2),0,math.cos(s/2)),
+          mat=(C,0,-Z,0, 0,1,0,0, Z,0,C,0, *pos,1),mn=(pos[0]-ax,y0,pos[2]-az),mx=(pos[0]+ax,ma[1],pos[2]+az),col='32ffffff',taille=(w,h,d),lua=lua,cmd='',uid='00000000',par=par)); i+=1
+        print('%-22s'%t['nom'],[round(x,1) for x in pos],'boite',[round(x,1) for x in(w,h,d)],'sol',round(bas,1),'regard',[round(x,2) for x in n],par[0])
+    return L
+FONC={b'AN69':('OnSetup_TalkScientist','',"Relaxed_Talk_1"),b'AN70':('','OnExecute_ResetStation','Relaxed_Act1'),b'AN73':('OnSetup_TalkOfficer','',"Relaxed_Talk_Don'tKnow"),b'AN76':('','OnExecute_ResetCrash','Act_Rasplata_Radio')}
+def ancres():
+    out=[]; i=100
+    for a in ancre_mot.ancres(open('ancres_mot.bin','rb').read())[0]:
+        if a['tag'] not in FONC: continue
+        fs,fe,anim=FONC[a['tag']]; b=dict(a); b['type']='CAIR'; b['groupes']=[0]; b['par']=[anim,a['par'][1]]; k,info=RO.ancre(i,b)
+        j=k.index(b'CAIR'[::-1]); w=a['par'][1]
+        pr=[(1,0xffffffff,0,'Execute time',a['duree']),(1,0xffffffff,0,'Use time',a['saut'][0]),(9,0xffffffff,0,'Script','Scripts:Anchor\\AnimAnchorFunction.lua'),(17,0xffffffff,0,'Animation Name',info[3]),(2,0xffffffff,0,'Use Group',0),
+            (4,0xffffffff,0,'Setup Function Name',fs),(4,0xffffffff,0,'Execute Function Name',fe),(4,0xffffffff,0,'Notify Function Name',''),(1,0xffffffff,0,'Setup Wait Time',0.),(1,0xffffffff,0,'Execute Wait Time',0.),(1,0xffffffff,0,'Notify Wait Time',0.),(1,0xffffffff,0,'Notify time',100000.)]
+        out.append(k[:j]+b'ANFN'[::-1]+pnj.ecr(0x14c060e5,pr)+P('<I',len(w)+1)+w.encode()+b'\0'); print('ancre',a['tag'],info[3],fs or fe,a['duree'],a['saut'][0],[round(x,1) for x in info[4]]); i+=1
+    return out
+def coffres(h):
+    c=bytearray(h); R=objs(h)
+    for i,nom in((1258,b'SEF1'),(1259,b'SEF2')):
+        n,p,_=objet(h,R,i); assert b'seif_mod_door' in n.lower(); z=R[i+1][0]; q=h.rfind(bytes(5)+b'\x20'+bytes(8)+b'\x80\x3f\x04\0\0\0\0',0,z); assert R[i][0]<q and z-q<48,(z-q)
+        c[q:q+4]=nom[::-1]; print('coffre',i,nom,[round(x,1) for x in p])
+    return bytes(c)
+def main(e,s):
+    d=open(e,'rb').read(); res=d[:8]; T=[t for t,_,_ in blocs(d)]; assert b'RGRT' not in T
+    h=[d[p+8:p+8+m] for t,p,m in blocs(d) if t==b'HSRB'][0]; R=objs(h); vue={}
+    for k,i in PLANCHE.items():
+        n,p,q=objet(h,R,i); assert b'kulman' in n.lower(); c=[a+b for a,b in zip(p,tourne(DESSIN,q))]; v=tourne(NORM,q); o=[a+DIST*b for a,b in zip(c,v)]; vue[k]=dict(centre=c,oeil=o,dir=[-x for x in v]); print('photo',k,'oeil',[round(x,1) for x in o],'direction',[round(-x,2) for x in v])
+    json.dump(vue,open('mission_photos.json','w'))
+    TR=declencheurs(vue)
+    for t,p,m in blocs(d):
+        c=d[p+8:p+8+m]
+        if t==b'HSRB': c=coffres(c)
+        if t==b'PGAT': A=ancres(); c=P('<I',u(c,0)+len(A))+c[4:]+b''.join(A)
+        if t==b'SDNS': k=trg_ag.ecrire(TR); res+=b'RGRT'+P('<I',len(k))+k
+        res+=t+P('<I',len(c))+c
+    res+=d[p+8+m:]; open(s,'wb').write(res); print(len(d),'->',len(res))
+if __name__=='__main__': main(*sys.argv[1:3])

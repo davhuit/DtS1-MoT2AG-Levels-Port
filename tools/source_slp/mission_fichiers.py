@@ -1,0 +1,79 @@
+"""Fabrique dans ..\\mission\\ProjectY : ProjectY.lua (bloc MISSION), missiontext, map, briefing .shadvs, map_floor00.svm, smoke.sef
+python3 mission_fichiers.py <Alekhine's Gun> <Moment of Truth>"""
+import sys,os,json,struct,re
+import shv2
+AG,MT=sys.argv[1:3]; N=AG+'/Levels/ProjectY/'; O=MT+'/Levels/ProjectY/'; S='../mission/ProjectY/'
+P=struct.pack
+def txt(f):
+    t=open(O+f,encoding='cp1251').read(); t=re.sub(r'\s*\n\s*',' ',t); t=t.replace('<tab>','   ').replace('<br>','\n'); t=re.sub(r'<[^>]*>','',t); return '\n'.join(l.rstrip() for l in t.strip('\n ').split('\n')).replace('\n ','\n')
+def plie(t,n=58):   # ShortDesc : lignes courtes coupees a la main, comme les officiels
+    o=[]; l='  '
+    for m in t.split():
+        if len(l)+len(m)+1>n: o.append(l); l=''
+        l+=(' ' if l else '')+m
+    return '\\n'.join(o+[l])+'\\n'
+nl=lambda t:'   '+t.strip().replace('\n','\\n')
+T={'PLCN':'LOS ALAMOS NATIONAL LABORATORY','PLCD':'12/6/1944','MSPY':'PROJECT Y','MP00':'LABORATORY',
+'TSK1':'COPY THE DRAWINGS','TS1S':plie(txt('foto_task.txt')),'TS1L':nl(txt('brief_vch.txt')),
+'TSK2':'OBTAIN THE DOCUMENTS FROM THE LABORATORY','TS2S':plie(txt('docs1_task.txt')),'TS2L':nl(txt('docs1_task.txt')),
+'TSK3':"OBTAIN THE DOCUMENTS FROM THE COLONEL'S OFFICE",'TS3S':plie(txt('docs2_task.txt')),'TS3L':nl(txt('docs2_task.txt')),
+'TSK4':'LEAVE THE BUILDING','TS4S':plie(txt('leave_task.txt')),'TS4L':nl(txt('leave_task.txt')),
+'PHOT':'TAKE A PHOTO','DOCS':'GET DOCUMENTS','SMKS':'FAKE A FAILURE','CRAL':'ALARM SIGNAL','CLLA':'CALL OFFICER',
+'KLAB':'KEY TO THE SAFE IN THE LABORATORY','KKAB':"KEY TO THE SAFE IN THE COLONEL'S OFFICE",
+'FMAD':'The drawing has been photographed','NKEY':'You have no key to unlock the safe..',
+'FCOL':'Colonel Scott Baker has been killed','FPRO':'Professor Charles Brown has been killed',
+'KILS':'You have killed too many soldiers.','KILC':'You have killed too many scientists.','KILO':'You have killed too many officers.','KILN':'more left before the guards discover it and raise alarm.'}
+b=lambda n,t='',p=(),s=():{'n':n,'t':t,'p':list(p),'s':list(s)}
+s=lambda k,v:(k,[(0,v)]); f=lambda k,*v:(k,[(1,float(x)) for x in v]); i=lambda k,v:(k,[(3,v)]); o=lambda k,v=1:(k,[(4,v)])
+def ecrit(nom,r):
+    d=shv2.octets(r); open(S+nom,'wb').write(d); assert shv2.octets(shv2.lire(S+nom))==d; print(nom,len(d))
+for l in ('','FR_','GE_','IT_','SP_','PT_','RU_'): ecrit(l+'missiontext.shadvs',b('root','',[s(k,v) for k,v in T.items()]))
+# photographie : pas d'appareil a choisir dans AG, il fait partie de l'action
+ecrit('briefing.shadvs',b('root','',[i('EquipmentProductionDate',1945)]+[s('EquipItem',x) for x in('KnifeNR43','HiStandart')]))
+def marque(nom,pos,lien=None,**k):
+    p=[f('Position',*pos),i('Floors',0),]
+    if nom in('SEF1','SEF2','LEAV'): p.append(o('LinkTask'))
+    elif lien: p+=[o('LinkTask'),s('LinkId',lien)]
+    return b('mark',nom,p+[o('ShowOnCompass'),i('CompassFloor',0)])
+import sh1
+M=[]
+for x in [x for x in sh1.lire(O+'map.shadvs')[0]['s'] if x['n']=='marks'][0]['s']:
+    d=dict(x['p']); n=x['t']
+    if n=='LEVV': continue   # dans AG la marque LEAV suffit
+    M.append(marque(n,[v for _,v in d['pos']],d['LinkTask'][0][1] if 'LinkTask' in d else None))
+ecrit('map.shadvs',b('root','',[s('placeName','$PLCN'),s('placeDate','$PLCD'),s('missionName','$MSPY')],[
+ b('floor','0',[s('vmap','Levels\\ProjectY\\map_floor00.svm'),f('DefaultZoom',.65),f('MinZoom',.3),s('Desc','$MP00')]),
+ b('Tasks','',(),[b('Task',k,[s('LongDesc','$TS%dL'%z),s('ShortDesc','$TS%dS'%z)]+([s('ShowOnBriefing','TSK%d'%z)] if z<4 else [])) for z,k in enumerate(('FOTO','SEF1','SEF2','LEAV'),1)]),
+ b('Marks','',(),M)]))
+# --- carte vectorielle 0x100 -> 0x101
+d=open(O+'floor01.map','rb').read(); n=struct.unpack_from('<I',d,8)[0]; q=12+12*n; k=struct.unpack_from('<I',d,q)[0]; q2=q+4+2*k; g=struct.unpack_from('<I',d,q2)[0]; p=q2+4; G=[]; fv=fi=0
+for _ in range(g):
+    fl,a,nv,ii,nt=struct.unpack_from('<5I',d,p)
+    if not(a==fv and ii==fi): p+=12; a,nv,ii,nt=struct.unpack_from('<4I',d,p+4); assert a==fv and ii==fi   # escaliers : fleche de 12 octets apres les drapeaux
+    G.append((fl,a,nv,ii,nt,d[p+20:p+44])); p+=44; fv+=nv; fi+=3*nt
+assert p==len(d) and fv==n and fi==k
+st={}
+def style(fl,mm):
+    x0,_,z0,x1,_,z1=struct.unpack('<6f',mm); w,h=x1-x0,z1-z0
+    if min(w,h)<5 and max(w,h)<14: return 0x000e0600   # porte
+    if fl&0x40 or fl&3: return 0x020e0400               # escalier
+    return 0x030e0600                                   # piece
+out=b'PAMS'+P('<2I',0x101,n)+d[12:q2]+P('<I',g)
+for fl,a,nv,ii,nt,mm in G: c=style(fl,mm); st[c]=st.get(c,0)+1; out+=P('<4I2H',c,nv,a,ii,nv,nt)+mm
+open(S+'map_floor00.svm','wb').write(out); print('carte',n,'sommets',g,'formes',{hex(a):b for a,b in st.items()})
+import sef_mot2ag; open(S+'smoke.sef','wb').write(sef_mot2ag.convertit(open(O+'smoke.sef','rb').read()))
+# --- script
+L=open(N+'ProjectY.lua',newline='').read(); crlf='\r\n' in L; L=L.replace('\r\n','\n'); L=re.sub(r'-- <MISSION>.*?-- </MISSION>\n+','',L,flags=re.S)
+V=json.load(open('mission_photos.json')); m=open('mission.lua').read().replace('--PHOTOS--','\n'.join('\t{ '+', '.join('%.4f'%c for c in V[str(z)]['oeil']+V[str(z)]['dir'])+' },' for z in(1,2,3,4)))
+for nom in('OnAddMissionTask','OnCompleteMissionTask','OnTestActionTrigger','OnInventoryChanged'): L=re.sub(r'function Level\.%s\([^)]*\)\n(\treturn true;\n)?end\n+'%nom,'',L)
+def rem(a,b):
+    global L
+    if b in L: return
+    assert L.count(a)==1,(L.count(a),a); L=L.replace(a,b)
+rem("\tLevel.OnFinishLoad();\nend\n\nfunction Level.OnFinishLoad()","\tLevel.DebutMission();\n\tLevel.OnFinishLoad();\nend\n\nfunction Level.OnFinishLoad()")
+rem("\tLevel.OnFinishLoad_Common();\n\tLevel.LireRepliques( true );","\tLevel.OnFinishLoad_Common();\n\tLevel.CoffresMission();\n\tLevel.LireRepliques( true );")
+rem("\tStream.WriteInt(0);\n\tLevel.OnSave_Common();","\tStream.WriteInt(1);\n\tLevel.SauverMission();\n\tLevel.OnSave_Common();")
+rem("\tlocal version = Stream.ReadInt();\n\tLevel.OnLoad_Common();","\tlocal version = Stream.ReadInt();\n\tif ( version > 0 ) then\n\t\tLevel.ChargerMission();\n\telse\n\t\tLevel.EtatMission();\n\tend;\n\tLevel.OnLoad_Common();")
+rem("-- <SOUS-TITRES>",m.strip('\n')+'\n\n-- <SOUS-TITRES>') if '-- <MISSION>' not in L else None
+L=L.replace(" : niveau de test, sans mission."," : mission complete (source_slp/mission.lua).")
+open(S+'ProjectY.lua','w',newline='').write(L.replace('\n','\r\n') if crlf else L); print('lua',len(L),crlf)

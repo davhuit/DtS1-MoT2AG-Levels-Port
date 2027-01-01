@@ -7,9 +7,21 @@ Newest first. Still an experiment: nothing to download yet.
 All code and analysis are done by Claude (Anthropic's AI assistant). Hiei- had the idea and does all the testing
 in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
-![The officer and the scientist talking, with the real English subtitles](docs/mot2ag/real-subtitle.jpg)
+![Converted map of the level, with the objectives of the mission](docs/mot2ag/mission-map.png)
+
+*The original map of the level, converted for Alekhine's Gun (drawn here by our own tool, not a game screenshot).*
 
 ## 2027-01-01: tour of the outfits, ladders and glass
+
+- **The mission itself is in (first version, not tested in game yet):** until now Project Y was only a place to walk around in. It now has the objectives of the original:
+  photograph four drawings, open two safes (in the laboratory and in the colonel's office), then leave the building.
+  - The professor and the colonel carry the keys of the safes. Killing either of them fails the mission.
+  - The three diversions are back: fake a failure in the laboratory, set off the alarm signal in the basement, call the officer away from his post.
+  - Photos use the camera of Alekhine's Gun, in front of the four drawing boards.
+  - Killing too many people raises the alarm, with a warning before.
+  - The original map of the level is converted: both games use almost the same map format.
+  - Left for later, with the reactions of the guards: guards who stop you depending on your outfit, and the exits closing three minutes after the alarm.
+  - Only checked so far by running the script on its own, outside the game.
 
 - **People answered each other with nonsense (fixed, to be tested):** Hiei- noticed that the conversations made no sense, like "Family's got a new hitman in town" followed by "I think they said it was gonna rain Saturday".
   The game finds the answer by its position in a second list, without looking at its name, and our two lists were not in the same order. They are now.

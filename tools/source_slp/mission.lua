@@ -1,0 +1,414 @@
+-- <MISSION> (source_slp/mission.lua) : mission de Moment of Truth. Declencheurs et ancres : source_slp/mission.py ; textes : missiontext.shadvs
+-- Chaque photo : position de l'oeil puis direction, devant une des 4 planches a dessin (mission_photos.json)
+Level.PhotoVues = {
+--PHOTOS--
+};
+-- true : 3 minutes apres l'alarme les sorties sont bloquees et la mission est perdue (comme dans MoT). Pas encore : avec le lot des reactions a l'alarme.
+Level.AlarmeFatale = false;
+
+function Level.EtatMission()
+	Level.FotoMade     = { false, false, false, false };
+	Level.PhotoEnCours = 0;
+	Level.StationSmoke = false;
+	Level.CrashAlert   = false;
+	Level.LocalAlarm   = false;
+	Level.CrashSound   = false;
+	Level.CrashSound2  = false;
+	Level.EnterRoom    = false;
+	Level.TropDeMorts  = false;
+end
+
+function Level.DebutMission()
+	Level.EtatMission();
+
+	Level.AddActionHandler( Level.AH_ACTOR_KILLED, 'CRIS', "OnKilledCris" );
+	Level.AddActionHandler( Level.AH_ACTOR_KILLED, 'MGAS', "OnKilledProfessor" );
+	Level.AddActionHandler( Level.AH_ACTOR_NUMKILLED, 'Soldier', 5 );
+	Level.AddActionHandler( Level.AH_ACTOR_NUMKILLED, 'Civilian', 3 );
+	Level.AddActionHandler( Level.AH_ACTOR_NUMKILLED, 'Officer', 0 );
+
+	-- cles des deux coffres : le professeur et le colonel
+	local professeur = Level.FindActor( 'MGAS' );
+	local colonel    = Level.FindActor( 'CRIS' );
+	if ( professeur != nil ) then
+		Level.PutDoorKey( professeur, 'KLAB', 'KLAB' );
+	else
+		print( "Project Y : MGAS introuvable" );
+	end;
+	if ( colonel != nil ) then
+		Level.PutDoorKey( colonel, 'KKAB', 'KKAB' );
+	else
+		print( "Project Y : CRIS introuvable" );
+	end;
+
+	Level.OnAddMissionTask( 'FOTO' );
+	Level.OnAddMissionTask( 'SEF1' );
+	Level.OnAddMissionTask( 'SEF2' );
+end
+
+-- appele au debut et apres un chargement
+function Level.CoffresMission()
+	local c = { 'SEF1', 'SEF2' };
+	local k = { 'KLAB', 'KKAB' };
+	for i = 1, 2 do
+		local d = Level.FindDoor( c[i] );
+		if ( d != nil ) then
+			Level.SetDoorUnlockKey( d, k[i] );
+			Level.SetDoorLockPick( d, 0 );
+			Level.SetDoorNotifyScript( d, true, true );
+		else
+			print( "Project Y : coffre introuvable " .. c[i] );
+		end;
+	end;
+	if ( Level.CrashSound == true ) then
+		Level.SonPanne( 'broke01', true );
+	end;
+	if ( Level.CrashSound2 == true ) then
+		Level.SonPanne( 'broke02', true );
+	end;
+end
+
+function Level.SauverMission()
+	for i = 1, 4 do
+		Stream.WriteBool( Level.FotoMade[i] );
+	end;
+	Stream.WriteBool( Level.StationSmoke );
+	Stream.WriteBool( Level.CrashAlert );
+	Stream.WriteBool( Level.LocalAlarm );
+	Stream.WriteBool( Level.CrashSound );
+	Stream.WriteBool( Level.CrashSound2 );
+	Stream.WriteBool( Level.TropDeMorts );
+end
+
+function Level.ChargerMission()
+	Level.EtatMission();
+	for i = 1, 4 do
+		Level.FotoMade[i] = Stream.ReadBool();
+	end;
+	Level.StationSmoke = Stream.ReadBool();
+	Level.CrashAlert   = Stream.ReadBool();
+	Level.LocalAlarm   = Stream.ReadBool();
+	Level.CrashSound   = Stream.ReadBool();
+	Level.CrashSound2  = Stream.ReadBool();
+	Level.TropDeMorts  = Stream.ReadBool();
+end
+
+function Level.DireMission( cle )
+	Level.SetPlayerMessage( Level.GetPlayer(), Level.GetMissionText( cle ), 5.0 );
+end
+
+-------------------------------- objectifs --------------------------------
+function Level.OnAddMissionTask( taskId )
+	if ( Level.HasMissionTask( taskId ) == true ) then
+		return;
+	end;
+	if ( taskId == 'FOTO' ) then
+		Level.AddMissionTask( 'TSK1', taskId, true, false );
+	elseif ( taskId == 'SEF1' ) then
+		Level.AddMissionTask( 'TSK2', taskId, true, false );
+		Actor.MarkAsTarget( Level.FindActor( 'MGAS' ), true );
+	elseif ( taskId == 'SEF2' ) then
+		Level.AddMissionTask( 'TSK3', taskId, true, false );
+		Actor.MarkAsTarget( Level.FindActor( 'CRIS' ), true );
+	elseif ( taskId == 'LEAV' ) then
+		Level.AddMissionTask( 'TSK4', taskId, true, true );
+	end;
+end
+
+function Level.OnCompleteMissionTask( taskId )
+	if ( Level.IsMissionTaskCompleted( taskId ) == true ) then
+		return;
+	end;
+	print( "Project Y : objectif rempli " .. taskId );
+	Level.CompleteMissionTask( taskId, taskId == 'LEAV' );
+	if ( taskId != 'LEAV' and
+	     Level.IsMissionTaskCompleted( 'FOTO' ) == true and
+	     Level.IsMissionTaskCompleted( 'SEF1' ) == true and
+	     Level.IsMissionTaskCompleted( 'SEF2' ) == true ) then
+		Level.OnAddMissionTask( 'LEAV' );
+	end;
+end
+
+function Level.OnKilledCris()
+	Level.FailedMission( Level.GetMissionText( 'FCOL' ) );
+end
+
+function Level.OnKilledProfessor()
+	Level.FailedMission( Level.GetMissionText( 'FPRO' ) );
+end
+
+-- trop de morts : un avertissement, puis l'alarme (limites de MoT : 8 soldats, 6 scientifiques, 2 officiers)
+function Level.CompterMorts( limite, morts, cle )
+	local reste = limite - morts;
+	if ( reste <= 0 ) then
+		if ( Level.TropDeMorts == false ) then
+			Level.TropDeMorts = true;
+			Level.OnAlert( 20 );
+		end;
+		return;
+	end;
+	Level.SetPlayerMessage( Level.GetPlayer(), Level.GetMissionText( cle ) .. " " .. tostring( reste ) .. " " .. Level.GetMissionText( 'KILN' ), 8.0 );
+end
+
+function Level.OnActorNumKilled( numCivilian, numSoldiers, numOfficers, numMajors, numOverall, actorTypeId )
+	if ( actorTypeId == Actor.ACTOR_TYPE_SOLDIER ) then
+		Level.CompterMorts( 8, numSoldiers, 'KILS' );
+	elseif ( actorTypeId == Actor.ACTOR_TYPE_CIVILIAN ) then
+		Level.CompterMorts( 6, numCivilian, 'KILC' );
+	elseif ( actorTypeId == Actor.ACTOR_TYPE_OFFICER ) then
+		Level.CompterMorts( 2, numOfficers, 'KILO' );
+	end;
+end
+
+function Level.OnTestActionTrigger( actionId, actor )
+	if ( actionId == 'FOT1' ) then
+		return Level.FotoMade[1] == false;
+	elseif ( actionId == 'FOT2' ) then
+		return Level.FotoMade[2] == false;
+	elseif ( actionId == 'FOT3' ) then
+		return Level.FotoMade[3] == false;
+	elseif ( actionId == 'FOT4' ) then
+		return Level.FotoMade[4] == false;
+	elseif ( actionId == 'SEF1' or actionId == 'SEF2' ) then
+		local d = Level.FindDoor( actionId );
+		return d != nil and Level.IsDoorOpened( d ) == true and Level.IsMissionTaskCompleted( actionId ) == false;
+	elseif ( actionId == 'SMKS' ) then
+		return Level.StationSmoke == false;
+	elseif ( actionId == 'CRAL' ) then
+		return Level.CrashAlert == false;
+	elseif ( actionId == 'CLLA' ) then
+		return Level.LocalAlarm == false;
+	end;
+	return true;
+end
+
+-------------------------------- photos --------------------------------
+function Level.PrendrePhoto( n )
+	if ( Level.FotoMade[n] == true ) then
+		return;
+	end;
+	local v = Level.PhotoVues[n];
+	if ( Level.StartFotoCameraGame( v[1], v[2], v[3], v[4], v[5], v[6], 1 ) == true ) then
+		Level.PhotoEnCours = n;
+		Level.StartPlayerCustomAnim( "Custom_Binocular", true, 'FOTO', false );
+		AI.Invoke( "Level.StopPlayerCustomAnim(false)", 0.2 );
+	end;
+end
+
+function Level.OnAction_FOT1() Level.PrendrePhoto( 1 ); end
+function Level.OnAction_FOT2() Level.PrendrePhoto( 2 ); end
+function Level.OnAction_FOT3() Level.PrendrePhoto( 3 ); end
+function Level.OnAction_FOT4() Level.PrendrePhoto( 4 ); end
+
+function Level.OnFotoCameraGame( finished )
+	local n = Level.PhotoEnCours;
+	if ( n == 0 ) then
+		return;
+	end;
+	if ( finished == false ) then
+		Level.PhotoEnCours = 0;
+		Level.FotoMade[n] = true;
+		Level.StartFotoCameraGame( false );
+		Level.EnableMapMark( 'FOT' .. tostring( n ), false );
+		AI.StartDecamouflage( 50.0, 150.0, 3.0, true );
+		AI.Invoke( "AI.StopDecamouflage()", 1.0 );
+		if ( Level.FotoMade[1] == true and Level.FotoMade[2] == true and Level.FotoMade[3] == true and Level.FotoMade[4] == true ) then
+			AI.Invoke( "Level.OnCompleteMissionTask('FOTO')", 0.5 );
+		else
+			AI.Invoke( "Level.DireMission('FMAD')", 0.5 );
+		end;
+	else
+		-- appareil range sans photo : on repropose l'action
+		Level.PhotoEnCours = 0;
+		local joueur = Entity.GetNode( Level.GetPlayer() );
+		if ( n == 1 ) then
+			FotoTrigger_1.OnEnterArea( FotoTrigger_1, joueur );
+		elseif ( n == 2 ) then
+			FotoTrigger_02.OnEnterArea( FotoTrigger_02, joueur );
+		elseif ( n == 3 ) then
+			FotoTrigger_03.OnEnterArea( FotoTrigger_03, joueur );
+		else
+			FotoTrigger_04.OnEnterArea( FotoTrigger_04, joueur );
+		end;
+	end;
+end
+
+-------------------------------- coffres --------------------------------
+function Level.OnAction_SEF1()
+	Level.OnCompleteMissionTask( 'SEF1' );
+	Level.EnableMapMark( 'MAK2', false );
+end
+
+function Level.OnAction_SEF2()
+	Level.OnCompleteMissionTask( 'SEF2' );
+	Level.EnableMapMark( 'MAK1', false );
+end
+
+function Level.OnOpenDoor( doorId )
+	if ( doorId == 'SEF1' ) then
+		AI.StartDecamouflage( 50.0, 70.0, 2.0, true );
+		GetDocsTrigger01.OnEnterArea( GetDocsTrigger01, Entity.GetNode( Level.GetPlayer() ) );
+	elseif ( doorId == 'SEF2' ) then
+		AI.StartDecamouflage( 50.0, 70.0, 2.0, true );
+		GetDocsTrigger02.OnEnterArea( GetDocsTrigger02, Entity.GetNode( Level.GetPlayer() ) );
+	end;
+end
+
+function Level.OnCloseDoor( doorId )
+end
+
+function Level.OnEnter_CheckKey1()
+	if ( Actor.HasItem( Level.GetPlayer(), 'KLAB' ) != true and Level.IsMissionTaskCompleted( 'SEF1' ) == false ) then
+		Level.DireMission( 'NKEY' );
+	end;
+end
+
+function Level.OnEnter_CheckKey2()
+	if ( Actor.HasItem( Level.GetPlayer(), 'KKAB' ) != true and Level.IsMissionTaskCompleted( 'SEF2' ) == false ) then
+		Level.DireMission( 'NKEY' );
+	end;
+end
+
+function Level.OnInventoryChanged()
+	local player = Level.GetPlayer();
+	if ( player == nil ) then
+		return;
+	end;
+	if ( Actor.HasItem( player, 'KLAB' ) == true ) then
+		Level.EnableMapMark( 'MAK2', false );
+		Level.EnableMapMark( 'MAK4', false );
+		Level.EnableMapMark( 'MAK6', false );
+	end;
+	if ( Actor.HasItem( player, 'KKAB' ) == true ) then
+		Level.EnableMapMark( 'MAK1', false );
+	end;
+end
+
+-------------------------------- diversions --------------------------------
+function Level.SonPanne( nom, marche )
+	local s = Level.FindSound( nom );
+	if ( s == -1 or s == nil ) then
+		return;
+	end;
+	if ( marche == true ) then
+		Level.PlaySound( s );
+	else
+		Level.StopSound( s );
+	end;
+end
+
+-- fausse panne du laboratoire : fumee, bruit ; l'assistante va parler au scientifique AS11, qui vient reparer
+function Level.OnAction_SMKS()
+	Level.StationSmoke = true;
+	Level.CrashSound2  = true;
+	Level.EnableMapMark( 'MAK5', false );
+	Level.PlayEffect( "levels\\projecty\\smoke.sef", 153.0, -3.0, -356.0 );
+	Level.SonPanne( 'broke02', true );
+	AI.StartDecamouflage( 50.0, 80.0, 0.5, true );
+	local npc = AI.FindNPC( 'MP07' );
+	if ( npc != nil and AI.IsDefault( npc ) == true ) then
+		Level.RunAnchorJob3_Run( npc, 'AN66', 'AN69', 'AN67', true );
+	end;
+end
+
+function Level.OnSetup_TalkScientist()
+	local npc = AI.FindNPC( 'AS11' );
+	if ( npc != nil and AI.IsDefault( npc ) == true ) then
+		Level.RunAnchorJob2_Run( npc, 'AN71', 'AN70', false, false );
+	end;
+end
+
+function Level.OnExecute_ResetStation()
+	Level.CrashSound2 = false;
+	Level.SonPanne( 'broke02', false );
+end
+
+-- signal de panne du sous-sol : le soldat MS06 court prevenir l'officier MO01, qui envoie un scientifique
+function Level.OnAction_CRAL()
+	Level.CrashAlert = true;
+	Level.CrashSound = true;
+	Level.EnableMapMark( 'MAK6', false );
+	Level.SonPanne( 'broke01', true );
+	AI.StartDecamouflage( 150.0, 250.0, 5.0, true );
+	local npc = AI.FindNPC( 'MS06' );
+	if ( npc != nil and AI.IsDefault( npc ) == true ) then
+		Level.RunAnchorJob2_Run( npc, 'AN72', 'AN73', false, true );
+	end;
+end
+
+function Level.OnSetup_TalkOfficer()
+	local liste = { 'DS24', 'DS25', 'DS23' };
+	for i = 1, 3 do
+		local npc = AI.FindNPC( liste[i] );
+		if ( npc != nil and AI.IsDefault( npc ) == true ) then
+			Level.RunAnchorJob2_Run( npc, 'AN75', 'AN76', false, true );
+			break;
+		end;
+	end;
+	local officier = AI.FindNPC( 'MO01' );
+	if ( officier != nil and AI.IsDefault( officier ) == true ) then
+		Level.RunAnchorJob( officier, 'AN77', false );
+	end;
+end
+
+function Level.OnExecute_ResetCrash()
+	Level.CrashSound = false;
+	Level.SonPanne( 'broke01', false );
+end
+
+-- poste de controle : on appelle l'officier MO03 ailleurs
+function Level.OnAction_CLLA()
+	Level.LocalAlarm = true;
+	Level.EnableMapMark( 'MAK4', false );
+	Level.StartPlayerCustomAnim( "Custom_TurnRadioNew", true, 'CLLA', true );
+	AI.StartDecamouflage( 50.0, 80.0, 5.0, true );
+	AI.Invoke( "Level.StopPlayerCustomAnim(false)", 4.0 );
+	AI.Invoke( "Level.AppelOfficier()", 5.0 );
+end
+
+function Level.AppelOfficier()
+	local npc = AI.FindNPC( 'MO03' );
+	if ( npc != nil and AI.IsDefault( npc ) == true ) then
+		Level.RunAnchorJob( npc, 'AN78', true );
+	end;
+end
+
+-- quelqu'un approche du bureau du colonel : le garde AS02 vient voir, une fois par minute au plus
+function Level.OnEnter_Room()
+	if ( Level.EnterRoom == true ) then
+		return;
+	end;
+	Level.EnterRoom = true;
+	AI.Invoke( "Level.OnRoomTriggerTime()", 60.0 );
+	local npc = AI.FindNPC( 'AS02' );
+	if ( npc != nil and AI.IsDefault( npc ) == true ) then
+		Level.RunAnchorJob( npc, 'AN79', true );
+	end;
+end
+
+function Level.OnRoomTriggerTime()
+	Level.EnterRoom = false;
+end
+
+-------------------------------- marques et sortie --------------------------------
+function Level.OnEnter_Mark3()
+	Level.EnableMapMark( 'MAK3', false );
+end
+
+function Level.OnEnter_MarkTualet()
+	Level.EnableMapMark( 'TUAL', false );
+end
+
+function Level.OnEnter_Exit()
+	if ( Level.HasMissionTask( 'LEAV' ) == true and Level.IsMissionTaskCompleted( 'LEAV' ) == false ) then
+		Level.OnCompleteMissionTask( 'LEAV' );
+	end;
+end
+
+function Level.OnMenuClicked( clickId, param1 )
+	if ( clickId == "ScoreMenu.Continue" ) then
+		System:LoadLevel( 'gamemenu', 0 );
+	end;
+end
+-- </MISSION>
+
