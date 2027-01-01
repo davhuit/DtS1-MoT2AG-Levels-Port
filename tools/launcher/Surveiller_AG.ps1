@@ -116,6 +116,14 @@ try {
   foreach ($e in $car) { $v = [BitConverter]::ToString($b, $e[0], $e[1].Length / 2).Replace('-', '').ToLower(); if ($okc -and $v -ne $e[1] -and $v -ne $e[2]) { $okc = $false } }
   if ($okc) { foreach ($e in $car) { $h = Hexa $e[2]; [Array]::Copy($h, 0, $b, $e[0], $h.Length) } }
   Note ('Carte (curseur, etage entier) : ' + $okc)
+  # sous-titres : un retour a la ligne dans le texte coupe les deux lignes a cet endroit (le jeu remplissait la 1re, et laissait un mot seul sur la 2e)
+  $sst = @(
+    @(0x6c8df0, '0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000', '5689ce8a0684c074073c0a740946ebf35ee93a18caffc60600468b44240c8908897004b8020000005ec20c00'),
+    @(0x3863ae, 'e88d42feff', 'e83d2a3400'))
+  $oks = $ok -and $okv
+  foreach ($e in $sst) { if ($oks -and [BitConverter]::ToString($b, $e[0], $e[1].Length / 2).Replace('-', '').ToLower() -ne $e[1]) { $oks = $false } }
+  if ($oks) { foreach ($e in $sst) { $h = Hexa $e[2]; [Array]::Copy($h, 0, $b, $e[0], $h.Length) } }
+  Note ('Sous-titres sur deux lignes : ' + $oks)
   [IO.File]::WriteAllBytes($exe, $b)
   $relu = [IO.File]::ReadAllBytes($exe)
   Note ('4 Go autorises : ' + (($relu[$c] -band 0x20) -ne 0))

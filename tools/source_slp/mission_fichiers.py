@@ -28,7 +28,31 @@ b=lambda n,t='',p=(),s=():{'n':n,'t':t,'p':list(p),'s':list(s)}
 s=lambda k,v:(k,[(0,v)]); f=lambda k,*v:(k,[(1,float(x)) for x in v]); i=lambda k,v:(k,[(3,v)]); o=lambda k,v=1:(k,[(4,v)])
 def ecrit(nom,r):
     d=shv2.octets(r); open(S+nom,'wb').write(d); assert shv2.octets(shv2.lire(S+nom))==d; print(nom,len(d))
-for l in ('','FR_','GE_','IT_','SP_','PT_','RU_'): ecrit(l+'missiontext.shadvs',b('root','',[s(k,v) for k,v in T.items()]))
+# --- traductions : ..\\..\\Traductions\\ProjectY_textes.txt (repliques S001... : US et FR ; mission : FR). Les autres langues restent en anglais.
+def coupe(t):   # deux lignes equilibrees, de preference apres une ponctuation ; une seule si c'est court
+    if '\\n' in t: return t.replace('\\n','\n')
+    if len(t)<=46: return t
+    def cout(z):
+        g,d=t[:z],t[z+1:]; c=max(len(g),len(d))-len(t)/2
+        return c-(14 if g[-1] in '.!?' else 9 if g[-1] in ',;:' else 0)
+    C=[z for z,x in enumerate(t) if x==' ' and t[z+1] not in '?!;:' and min(z,len(t)-z-1)>=12]
+    return t[:min(C,key=cout)]+'\n'+t[min(C,key=cout)+1:]
+US,FR,cur={},{},None
+for l in open('../../Traductions/ProjectY_textes.txt',encoding='utf-8-sig').read().splitlines():
+    m=re.match(r'\[(\w{4})\]$',l.strip())
+    if m: cur=m.group(1)
+    elif l[:3]=='US:': US[cur]=l[3:].strip()
+    elif l[:3]=='FR:': FR[cur]=l[3:].strip()
+CODE={v.replace('\\n',' '):k for k,v in US.items()}
+E1=dict(T); E1.update((k,coupe(v)) for k,v in US.items())
+F1=dict(E1)
+for k,v in FR.items():
+    if k in US: F1[k]=coupe(v)
+    elif k in('TS1S','TS2S','TS3S','TS4S'): F1[k]=plie(v); F1.setdefault(k[:3]+'L',''); F1[k[:3]+'L']=F1[k[:3]+'L'] if k=='TS1S' else nl(v)
+    elif k=='TS1L': F1[k]=nl(v)
+    else: assert k in T,k; F1[k]=v
+assert set(F1)==set(E1); F1={k:v.encode('cp1252').decode('cp1251') for k,v in F1.items()}
+for l in ('','FR_','GE_','IT_','SP_','PT_','RU_'): ecrit(l+'missiontext.shadvs',b('root','',[s(k,v) for k,v in (F1 if l=='FR_' else E1).items()]))
 # photographie : pas d'appareil a choisir dans AG, il fait partie de l'action
 ecrit('briefing.shadvs',b('root','',[i('EquipmentProductionDate',1945)]+[s('EquipItem',x) for x in('KnifeNR43','HiStandart','Chloroform')]))
 def hall(x,z): return -442<x<-39 and -44<z<258   # salle du cyclotron : une seule page (sous-sol), passerelles comprises
@@ -118,9 +142,13 @@ rem("\t\t\tActor.PutWeapon( player, Actor.WEAPON_SLOT_PISTOL, pistol );\n","""\t
 \t\t\tActor.PutWeapon( player, Actor.WEAPON_SLOT_KNIFE, Level.CreateItem( "KnifeNR43", "Weapon" ) );
 \t\t\tActor.PutWeapon( player, Actor.WEAPON_SLOT_CHLOROFORM, Level.CreateItem( "Chloroform", "Weapon" ) );
 """)
+L=L.replace("\tStream.WriteInt(2);\n\tLevel.SauverMission();","\tStream.WriteInt(1);\n\tLevel.SauverMission();").replace("\t\tLevel.ChargerMission( version );\n","\t\tLevel.ChargerMission();\n")
 rem("\tStream.WriteInt(0);\n\tLevel.OnSave_Common();","\tStream.WriteInt(1);\n\tLevel.SauverMission();\n\tLevel.OnSave_Common();")
 rem("\tlocal version = Stream.ReadInt();\n\tLevel.OnLoad_Common();","\tlocal version = Stream.ReadInt();\n\tif ( version > 0 ) then\n\t\tLevel.ChargerMission();\n\telse\n\t\tLevel.EtatMission();\n\tend;\n\tLevel.OnLoad_Common();")
 L=L.replace("\tStream.WriteInt(1);\n\tLevel.SauverMission();","\tStream.WriteInt(2);\n\tLevel.SauverMission();").replace("Level.ChargerMission();\n","Level.ChargerMission( version );\n")
 rem("-- <SOUS-TITRES>",m.strip('\n')+'\n\n-- <SOUS-TITRES>') if '-- <MISSION>' not in L else None
+# repliques : le script ne garde que le code, le moteur donne le texte de la langue du jeu
+L=re.sub(r'(Level\.ST\( "[^"]+", [\d.]+, ")([^"]*)(" \);)',lambda m:m[1]+(m[2] if m[2] in US else CODE[m[2]])+m[3],L)
+rem("\tif ( texte == nil ) then\n\t\treturn;\n\tend;\n\tlocal p = AI.GetPosition( npc );","\tif ( texte == nil ) then\n\t\treturn;\n\tend;\n\ttexte = Level.GetMissionText( texte );\n\tlocal p = AI.GetPosition( npc );")
 L=L.replace(" : niveau de test, sans mission."," : mission complete (source_slp/mission.lua).")
 open(S+'ProjectY.lua','w',newline='').write(L.replace('\n','\r\n') if crlf else L); print('lua',len(L),crlf)

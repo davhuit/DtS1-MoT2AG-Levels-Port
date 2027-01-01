@@ -11,6 +11,11 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
 ## 2027-01-01: tour of the outfits, ladders and glass
 
+- **French texts and subtitles (to be tested):** objectives, map, messages and the 77 different lines of conversation now exist in French. The level follows the language of the game: French if the game is in French, English for everything else until the other languages are translated.
+  Alekhine's Gun already has a language setting, but it is well hidden: last line of the video options, and only from the main menu.
+
+- **Subtitles on two balanced lines (to be tested):** the game fills the first line and often leaves one or two words alone below. The long lines are now cut near the middle, after a full stop or a comma when possible. This needed a small change in our copy of the game, which ignored our line breaks.
+
 - **The full alarm (to be tested):** until now, pressing an alarm button only started the siren. As in Moment of Truth, all the guards and officers now go on high alert, the scientists near the button panic, and a countdown starts: after 3 minutes the exits are locked and the mission is lost.
   Alekhine's Gun still has the countdown function of the old game, but nothing in the engine reads it any more, so the level counts by itself. It survives saving and loading.
   Not carried over: the guards searching sector by sector, because that function no longer exists.
