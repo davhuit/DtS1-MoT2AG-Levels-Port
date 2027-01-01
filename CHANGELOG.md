@@ -11,7 +11,21 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
 ## 2027-01-01: tour of the outfits, ladders and glass
 
-- **Airlock doors, guards' faces and wavy glass, after a look at MoT (to be tested):**
+- **Random crashes: a cause found in the original game, and a fix (to be tested in game):** the launcher caught a new crash, 79 seconds into a game.
+  The guards' AI runs on two threads at once: the main one, and a background one that computes what each guard can see and where he can go.
+  Two things were missing in the original code:
+  - Both threads use the same "AI pool" of memory **without any lock**. The game's general memory does have one; it was forgotten here.
+  - The counters that say "this object is still in use" could be changed by both threads at the same instant. One change was lost, and the
+    object was deleted while the other thread still needed it.
+
+  The memory is then silently damaged and the game crashes a little later, anywhere, which fits crashes that are never in the same place.
+  The more characters, the more likely it gets: this level has 72.
+  We ran the game's own code in a simulation of two interleaved threads, far harsher than a real game: 198 runs out of 200 ended in damaged memory. With the
+  fix: none out of 200. The counters alone went wrong in 238 runs out of 2000; with the fix, none.
+  The fix is only applied to our separate copy of the game when it starts. We cannot prove yet that it covers every random crash.
+- **Tested in game:** the airlock doors work, and the first two guards with the second face stand where they do in MoT.
+
+- **Airlock doors and guards' faces (tested in game), wavy glass (to be tested), after a look at MoT:**
   - The four glass doors of the decontamination airlocks stood open and could not be used. In MoT they are closed and can be opened; now ours are too.
   - MoT gives each character an appearance number that we did not copy. Eight soldiers get their second face back, and one scientist his own look.
   - The fixed windows around the airlocks and in the laboratories are wavy in MoT but were perfectly clear here. Both games use the same
