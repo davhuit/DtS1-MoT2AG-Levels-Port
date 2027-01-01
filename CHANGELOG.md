@@ -11,6 +11,10 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
 ## 2027-01-01: tour of the outfits, ladders and glass
 
+- **People answered each other with nonsense (fixed, to be tested):** Hiei- noticed that the conversations made no sense, like "Family's got a new hitman in town" followed by "I think they said it was gonna rain Saturday".
+  The game finds the answer by its position in a second list, without looking at its name, and our two lists were not in the same order. They are now.
+  In our simulation, the fishing conversation now goes through all of its seven lines. The original lists of Alekhine's Gun do not follow that order either, so the same thing may happen in the normal game.
+
 - **Longer test, 12 minutes, no crash:** the officer and the scientist, back at their original place, talk again (14 lines), and three soldiers were heard talking for the first time.
 - **The crash fix has its own project:** [Alekhine's Gun - Random Crashes Fix](https://github.com/davhuit/Alekhine-s-Gun-Random-Crashes-Fix). First public version released (v0.2).
 
