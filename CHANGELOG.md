@@ -11,11 +11,14 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
 ## 2027-01-01: tour of the outfits, ladders and glass
 
-- **Ladder animation cut short (to be tested):** going up, the player's arm fell back in the middle of a step. The game starts its last
+- **Arms dropping on the short ladders (to be tested):** with the new heights, the tall ladder is fine both ways and the short ones are fine going
+  down. Going up, both arms still dropped for 4 frames near the top. The animations themselves are clean: it happens while the game fades
+  from one to the other. Since the two poses already match, our copy of the game now skips this 0.1 second fade.
+- **Ladder animation cut short (tested in game, fixed except for the arms, see above):** going up, the player's arm fell back in the middle of a step. The game starts its last
   animation at a fixed distance from the top, so the height of a ladder decides where in a step this happens. Most official ladders we
   could check are sized so that it happens with both hands on a rung; ours were not. All three are now less than one unit taller. Going down, the
   game let go far above the ground. Our copy of the game now keeps climbing down until the feet are close to it.
-- **Letting go of a ladder (to be tested):** on the two short ladders, the player seemed to teleport to the ground. Frame by frame, the game
+- **Letting go of a ladder (tested in game):** on the two short ladders, the player seemed to teleport to the ground. Frame by frame, the game
   moves him 7 units back and throws him down, all within 5 frames. The launcher now softens this in our separate copy of the game:
   3 units back, and a normal fall. The original game file is not changed.
 
