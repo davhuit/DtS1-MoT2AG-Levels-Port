@@ -7,9 +7,18 @@ Newest first. Still an experiment: nothing to download yet.
 All code and analysis are done by Claude (Anthropic's AI assistant). Hiei- had the idea and does all the testing
 in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
-![The officer and the scientist now talk to each other](docs/mot2ag/officer-talks.jpg)
+![A scientist and a woman talking in the classroom, with voices and placeholder subtitles](docs/mot2ag/classroom-talk.jpg)
 
 ## 2027-01-01: tour of the outfits, ladders and glass
+
+- **Real English subtitles (to be tested):** Hiei- wrote down all 91 sentences, in English and in French. The English ones now replace the placeholders.
+  Short answers are no longer a problem either: each sentence has its own sound name, so the text always matches the voice.
+  The text also showed which lines mean the same thing for men and women, so they can now answer each other properly in every mixed conversation.
+
+- **Conversations work (tested in game):** officer and scientist, and a scientist with a woman in the classroom, now talk with voices and subtitles.
+  Making voices travel in a straight line did bring the sound back.
+
+  ![Scientist and woman in the classroom](docs/mot2ag/classroom-talk.jpg)
 
 - **The officer and the scientist talk to each other (seen in the game's console), but without sound or subtitles:** each one starts a subject and gets an answer from the other.
   The missing subtitles were our mistake: a small distance counter added for testing stopped the script at the first line. Fixed, to be tested.

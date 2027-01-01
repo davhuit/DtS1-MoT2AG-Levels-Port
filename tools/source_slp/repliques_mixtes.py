@@ -13,9 +13,8 @@ dial=lambda t:t.startswith('TALK_DIALOG') or t=='TALK_DA_LADNO'
 com=[t for t in ids(H) if not dial(t)]; assert set(com)=={t for t in ids(F) if not dial(t)}=={t for t in ids(G) if not dial(t)}
 com.sort(key=lambda t:t!='TALK_WAIT'); dh=[t for t in ids(H) if dial(t)]; df=[t for t in ids(F) if dial(t)]
 ordre=[('C',t) for t in com]+[('H',t) for t in dh]+[('F',t) for t in df]
-MEME=['TALK_DIALOG_03','TALK_DIALOG_03_P1','TALK_DIALOG_04','TALK_DIALOG_04_P1','TALK_DIALOG_05','TALK_DIALOG_06']  # meme texte chez les hommes et les femmes
-# echange mixte de MoT (male_female_usa_conf) : H33 -> F17 -> H35 -> F19 -> rire de l'homme
-MIXTE={('F','TALK_DIALOG_33'):'TALK_DIALOG_17',('H','TALK_DIALOG_17'):'TALK_DIALOG_35',('F','TALK_DIALOG_35'):'TALK_DIALOG_19'}
+# meme phrase chez les hommes et chez les femmes, d'apres la transcription (femme : homme)
+EQ={'TALK_DIALOG'+a:'TALK_DIALOG'+b for a,b in {'':'','_02':'_02','_03':'_03','_03_P1':'_03_P1','_04':'_04','_04_P1':'_04_P1','_05':'_05','_06':'_06','_07':'_11','_08':'_24','_09':'_14','_12':'_17','_13':'_18','_14':'_22','_15':'_23','_16':'_33','_17':'_34','_18':'_35','_19':'_36'}.items()}
 def prop(b,k,v):
     for i,(q,V) in enumerate(b['p']):
         if q==k: b['p'][i]=(k,[(V[0][0],v)]); return
@@ -36,13 +35,12 @@ def ecrit(nom,sexe,src):
             continue
         m=copy.deepcopy(muet); m['t']='AUTRE_'+t[5:]; prop(m,'Priority',0); A.append(m)
         T=[]
-        if (sexe,t) in MIXTE:
-            y=copy.deepcopy(ss['TALK_DIALOG_03']['s'][0]); y['t']=MIXTE[sexe,t]; T=[y]
-        elif t in MEME: T=copy.deepcopy(ss[t]['s'])
+        e=(EQ if sexe=='H' else {b:a for a,b in EQ.items()}).get(t)          # on repond comme si quelqu'un de son sexe l'avait dit
+        if e: T=copy.deepcopy(ss[e]['s']) if e in ss else []
         elif t in os_:
             for y in os_[t]['s']:
                 if y['t']=='TALK_DIALOG_SHUTNIK': T+=[dict(copy.deepcopy(y),t='TALK_LAUGHT_%d'%i) for i in(1,2)]
-                elif not dial(y['t']) or y['t'] in MEME: T.append(copy.deepcopy(y))
+                elif not dial(y['t']): T.append(copy.deepcopy(y))
             if os_[t]['s'] and not T: T=copy.deepcopy(vague)
         if T: z=copy.deepcopy(ss['TALK_DIALOG_03']); z['t']=m['t']; z['s']=T; B.append(z)
     N['s']=A; S['s']=B; tous=[x['t'] for x in A]; assert len(set(tous))==len(tous)==len(ordre)<128
