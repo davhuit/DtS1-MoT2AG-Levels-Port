@@ -12,7 +12,16 @@ try {
   $pe = [BitConverter]::ToInt32($b, 0x3c)
   if ($b[0] -ne 0x4D -or $b[1] -ne 0x5A -or [BitConverter]::ToUInt32($b, $pe) -ne 0x4550) { throw 'en-tete inattendu' }
   $c = $pe + 22
-  if (($b[$c] -band 0x20) -eq 0) { $b[$c] = [byte]($b[$c] -bor 0x20); [IO.File]::WriteAllBytes($exe, $b) }
+  $b[$c] = [byte]($b[$c] -bor 0x20)
+  # echelles : en lachant, le perso reculait de 7 u d'un coup et etait jete vers le bas (-30). Ici : recul 3, chute libre.
+  $ech = @(
+    @(0x2dac03, 'F2-0F-10-05-D8-16-AD-00', 'F2-0F-10-05-A8-66-AD-00'),
+    @(0x2dae74, 'F3-0F-10-0D-08-8C-AE-00', 'F3-0F-10-0D-E4-AD-AC-00'))
+  $ok = $b.Length -eq 8531968
+  foreach ($e in $ech) { if ($ok -and [BitConverter]::ToString($b, $e[0], 8) -ne $e[1]) { $ok = $false } }
+  if ($ok) { foreach ($e in $ech) { $k = 0; foreach ($h in $e[2].Split('-')) { $b[$e[0] + $k] = [Convert]::ToByte($h, 16); $k++ } } }
+  Note ('Echelles adoucies : ' + $ok)
+  [IO.File]::WriteAllBytes($exe, $b)
   $relu = [IO.File]::ReadAllBytes($exe)
   Note ('4 Go autorises : ' + (($relu[$c] -band 0x20) -ne 0))
 } catch { Note ('4 Go : ECHEC ' + $_) }

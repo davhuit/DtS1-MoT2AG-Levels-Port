@@ -11,16 +11,23 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
 ## 2027-01-01: tour of the outfits, ladders and glass
 
-- **First step towards routines (to be tested):** the game's log said that all 72 characters stood in an "unreachable place". Our level had
+- **Letting go of a ladder (to be tested):** on the two short ladders, the player seemed to teleport to the ground. Frame by frame, the game
+  moves him 7 units back and throws him down, all within 5 frames. The launcher now softens this in our separate copy of the game:
+  3 units back, and a normal fall. The original game file is not changed.
+
+  ![Short ladder: hanging, then on the ground six frames later. Right: climbing the third ladder](docs/mot2ag/ladders-compare.jpg)
+
+- **First step towards routines (tested in game, it works: characters now move when they hear a shot):** the game's log said that all 72 characters stood in an "unreachable place". Our level had
   no waypoints, the network of points that tells the AI where it can walk. MoT's own network for this mission is now fully read and
-  converted: 1808 points and 7170 links, with nothing invented. The editor loads and exports them without any error. Characters still have no patrols; that comes next.
+  converted: 1808 points and 7170 links, with nothing invented. The editor loads and exports them without any error. Only 6 of the 72 characters
+  are still reported; most of them stand slightly outside the network in MoT too. There are no patrols yet; that comes next.
 
   ![MoT's waypoints (pink) and their links in the level editor](docs/mot2ag/waypoints-editor.jpg)
 
-- **The mirror that did not break (fixed, to be tested):** the solid part of its frame sat slightly in front of the glass, so the bullet could
+- **The mirror that did not break (fixed, tested in game):** the solid part of its frame sat slightly in front of the glass, so the bullet could
   hit the frame first. That invisible surface is now behind the glass.
 
-- **Inner ladder, second try (to be tested):** the invisible wall below did not help. The real cause: when the player lets go of a ladder,
+- **Inner ladder, second try (tested in game, the player is no longer stuck):** the invisible wall below did not help. The real cause: when the player lets go of a ladder,
   Alekhine's Gun moves him 7 units backwards. Here the railing is only 8 units behind him, so he ended up inside it and could not move.
   The invisible shape of the railing now has a small recess in front of the ladder, and he hangs slightly closer to the rungs. The
   railing looks the same.
@@ -51,7 +58,7 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 - Known limit: Alekhine's Gun makes the player let go of a ladder near the bottom, and its own ladders are all at least 28.7 units high.
   These two are only 23.2 high, so the player lets go right after stepping down from the platform and drops the last part.
 - The control room window does not break when shot: that is normal, it cannot be broken in MoT either.
-- Still to be tested: the third ladder.
+- The third ladder works too, both ways.
 
 ## 2026-12-31: lightmaps
 
