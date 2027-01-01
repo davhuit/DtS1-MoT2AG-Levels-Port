@@ -1,10 +1,59 @@
-*** ETAT AU 31/12/2026 18:15 (lire d'abord ceci ; le detail date est a la fin du fichier) ***
-- Fichier a utiliser : ProjectY_portes3.slp (VALIDE en jeu le 31/12 a 18:14 : 43 vraies portes + 4 vitrees ouvertes). ProjectY_test.zip = version d'avant.
-- Version d'avant, sans portes : ProjectY_commeMoT3.slp.
-- Version d'avant (ampoules qui clignotent) : ProjectY_commeMoT2.slp (zones + portails + 120 halos + lampes x1,8 portee d'origine), avec le HDR coupe dans Levels\ProjectY\ProjectY.lua.
-  Valide en jeu partout (video du 30/12 06:12). PROJET EN PAUSE a la demande de l'utilisateur : a la reprise, continuer les LIGHTMAPS (voir la fin du fichier).
-- Repli : ProjectY_zones4.slp (et retirer la ligne r_hdri du lua).
-- Suite : lightmaps (105), abat-jour allumes, sons (129), reste du decor ; musique, gardes et mission en dernier.
+*** ETAT AU 01/01/2027 04:45 : LIRE CECI D'ABORD. En cas de contradiction avec la suite du fichier, c'est ce bloc qui compte. ***
+
+--- OU ON EN EST (Project Y de MoT dans Alekhine's Gun) ---
+- BASE ACTUELLE : ProjectY_routines6.slp (exportee, validee en jeu). Faite par : python3 source_slp/routines.py ProjectY_routines3.slp sortie.slp
+- VALIDE EN JEU par Hiei- : decor complet, lumieres, zones, portes, vitres et sas, 6 miroirs, vapeur, sons, echelles (petites et grandes), personnages
+  et costumes, rondes et postes (debout au sol, assis sur les chaises), balai (en main, tombe a plat si on la tue), 60 images/s. NE PLUS Y TOUCHER.
+- PLANTAGES : aucun depuis le verrou memoire de l'IA (parties de 31 s a 541 s ; 5 plantages notes avant). Le bug vient du jeu d'origine.
+  Critere : aucun plantage d'ici la fin du niveau. Pas besoin de le provoquer.
+
+--- LA SUITE, DANS L'ORDRE ---
+1. EN TEST : ProjectY_dialogues1.slp (A EXPORTER ; = routines6 + conversations + 10 boutons d'alarme), details tout en bas (04:45).
+   Restent de ce lot : 4 ancres SCRT (liees a la mission), CheckGuardian (SCTI x3), direction des 164 points de tir, peut-etre "chair = CHxx".
+2. Serrures (objets 1206, 1208, 1220, 1222 verrouilles dans MoT).
+3. Mission : briefing, objectifs, equipement, script lua de MoT.
+4. Mixage sons / musique ; bug de porte du jeu de base.
+5. TOUT A LA FIN : reaction des gardes selon la tenue (zones, deguisement ; "Can't find form ..." dans le journal). Ca lui evite les triches pour tester.
+6. Si toujours aucun plantage : proposer le correctif de plantage A PART pour AG : petit programme separe, SANS exe du jeu dedans, avec sauvegarde de
+   l'original, signalement PCGamingWiki / Steam, logger EN OPTION (un seul fichier local, envoi choisi par le joueur, sans nom d'utilisateur Windows).
+7. Option de vitesse de camera a la manette pour AG.
+- Info de Liz Shaw (Discord, 01/01 04:12) : Omerta et Check and Mate ont ete faites en premier ; balayer, soulever des poids, jouer du saxo et de la batterie
+  ont ete crees puis abandonnes. Aucune trace de saxo / batterie / poids dans AI.shadvs (cherche par mots) ; pas cherche dans les fichiers d'animation.
+
+--- REGLES A RESPECTER ---
+- LECTURE SEULE : dossiers GOG (MoT, DtS1), X:\AG_LevelsPack02, X:\OBS Recordings, Documents\My Games\AlekhinesGun.
+- Alekhine's Gun : seulement AJOUTER des fichiers (on peut remplacer ceux que NOUS avons ajoutes). Ne pas modifier AlekhinesGun.exe ni les shaders
+  sur le disque : les correctifs sont poses au lancement sur NOTRE COPIE (%LOCALAPPDATA%\AG_ProjectY). Nos scripts modifies : X:\AG_Tools\Scripts_ProjectY.
+- Truth.exe : jamais modifie sur le disque, jamais dans un depot. Ne pas lancer "Verifier l'integrite des fichiers" dans Steam.
+- Pas de release GitHub avant qu'il le dise. Fichiers de MoT (modeles, textures, sons) : depot PRIVE seulement.
+- Dire "exporte" (pas Ctrl+G). Lots plutot gros, pas un test toutes les 5 minutes. Toujours dire s'il faut exporter ou non.
+- Il fait une video a chaque test (X:\OBS Recordings) et donne le nom ou les temps : la decouper, regarder image par image, y prendre les captures.
+- CHANGELOG.md en anglais, le plus recent en haut, avec captures, pousse a chaque modif, essais rates compris.
+- Ne rien supprimer sans demander : ranger dans _vieux.
+
+--- POUR JOUER ET TESTER ---
+- X:\AG_Tools\Jouer_ProjectY_costumes.bat -> Surveiller_AG.ps1 (en haut : $Frequence = 60, $EchelleCourte = 1). Journaux : X:\AG_Tools\Journaux\<date>.
+  resume.txt doit dire : Echelles adoucies, Verrou memoire IA, Limite a 60 images/s, Petites echelles raccourcies, 4 Go autorises : True. Code 0 = fermeture normale.
+- L'editeur doit etre RELANCE avant d'ouvrir un nouveau .slp (un plantage venait d'une session restee ouverte).
+
+--- DEPOTS (tout est pousse le 01/01 a 04:30) ---
+- PUBLIC  davhuit/DtS1-MoT2AG-Levels-Port : CHANGELOG.md, docs/mot2ag (captures), tools/source_slp, tools/launcher, tools/analysis.
+- PRIVE   davhuit/DtS1-MoT2AG-Levels-Port-Assets : levels/ProjectY (fichiers ajoutes au jeu), levels/ProjectY_scripts, editor_source (routines6), map_data.
+- Manette davhuit/DtS-MoT-Controller : SECONDAIRE depuis le 01/01 (Hiei- la finira quand meme, mais le portage vers AG est le projet principal) ; projet a part, REPRISE dans le dossier de MoT (Reprise\REPRISE.txt). 0.0.19 prete, PAS installee : jeu ferme et
+  sur son "GO", puis tester Silent, puis fusionner wip dans main.
+
+--- OUTILS (pour une nouvelle discussion, l'espace de travail de Claude repart a zero) ---
+- source_slp\ : les scripts. outils_session.tgz = scripts d'analyse (ed, ech, slp, balai ; a remettre dans /tmp : chemins en dur) ;
+  outils_vm.tgz = scripts de mesure sur les videos / animations.
+- Exe d'AG : base 0x400000, decalage fichier = adresse - 0x400000. ed/dd3.py debut fin = desassembler ; ed/heap.py = qui appelle quoi.
+  Attention : ces scripts lisent une copie d'AlekhinesGun.exe rapatriee (/mnt/user-data/uploads/Alekhine's Gun/).
+- Code ajoute dans notre copie : verrou 0xac8910-0xac8a90, frequence 0xac8aa0, echelles 0xac8ac0-0xac8c30, limite d'images 0xac8c30-0xac8cbd.
+  LIBRE a partir de 0xac8cd0. Liste de sons : texte 0xb1d4d8 change en Scripts\pysoundsfx.shadvs (voix de MoT). Donnees : 0xbdea00 (verrou), 0xbdea20/24 (echelles), 0xbdea40 (limite).
+- Ancres : 3,93 u AU-DESSUS du sol, et l'ancre regarde a l'OPPOSE du personnage. Chaque ancre finit par un texte (u32 longueur + texte).
+  Toujours passer verif_tagp.py avant de donner un .slp.
+
+=====================================================================================================
+(Dessous : historique. L'ancien en-tete du 31/12 a ete retire, copie dans _vieux\REPRISE_avant_0101_0430.txt.)
 
 REPRISE - Porter Moment of Truth (MoT) vers Alekhine's Gun (AG)
 Mis a jour : 30/12/2026, 05:55. A lire en entier au debut d'une nouvelle discussion.
@@ -242,3 +291,138 @@ Repli si ca plante : ProjectY_portes3.slp (version validee).
   RESTE du decor : 25 EnvSamples (reflets ; dans le .slp = lumieres de type 5 + reference TSUC 0x100 classe 13 sur l'objet), 9 miroirs/vitres sans tain (module RTAW), 60 vitres cassables (module SALG),
   4 verres/assiettes (YTNE Throw:Stakan, Throw:Tarelka4), 6 LadderTrigger (echelles : Actor.EnterStairArea n'existe plus dans AlekhinesGun.exe, il reste les animations Ladder_* -> autre methode a trouver, AnimTaskTrigger ?).
   Chaine complete : lightmaps.py -> vapeur.py -> cheval.py -> sons.py.
+- 21:55 : MUSIQUE de MoT (A TESTER, pas besoin d'exporter : seul le script change). 3 .ogg copies de MoT dans Alekhine's Gun\Sounds\Music (coldzone, danger, sustain ; noms absents du jeu, rien remplace).
+  ProjectY.lua : DEFAULT = coldzone, ATTENTION = danger, ACTION = sustain, volume 0.5 comme dans MoT. Seule DEFAULT est verifiable tant qu'il n'y a pas de gardes ; aucune mission d'Alekhine n'utilise ATTENTION (a verifier plus tard).
+  Ancien script : _vieux\ProjectY_avant_musique.lua (musique ColdWar.ogg d'Alekhine).
+- 22:02 : complet1 exporte (27 dds). Le jeu a plante UNE fois juste apres l'export, puis plus rien (jeu peut-etre lance pendant l'ecriture ; pas confirme).
+- 22:10 : ProjectY_persos1.slp (A TESTER, exporter) = complet1 + les 72 personnages de MoT, SANS routine (demande de l'utilisateur) : meme place, meme orientation, meme nom et meme etiquette (AS02, CRIS, MGAS...) que dans MoT.
+  source_slp\pnj.py (lecture : pnj_lire.py = ENTY du .slp, pnj_mot.py = YTNE du .SWD MoT copie dans enty_mot.bin). Formats presque identiques ; .slp : u32 drapeau en plus par propriete. Fiches officielles reecrites a l'identique.
+  Tenues d'Alekhine pour l'instant : 33 soldats = Ranger, 26 scientifiques = Scientist, 5 officiers = MajorUS, 8 femmes = LieutenantFemale (pas GermanNurse : brassard nazi possible). A FAIRE : essayer les vrais modeles de MoT (Players\ProjectY, Players\AmericanSoldier ; SMF version 0xCA contre 0xCB).
+  Poses : AI_JOB_CUSTOM_ANIMATION (Custom_HandsBack, Custom_Guard2, Custom_HandSide, Custom_CrossedHands, assis...). Les vraies routines (5 patrouilles, 23 a points d'arret AnchorQueue, 11 IDLE_EX, 5 IDLE, 28 a pose fixe) viendront avec WAYP et AIAN.
+  Etiquette AS06 en double dans MoT : gardee sur le premier seulement.
+  INVISIBLE dans Alekhine : console (touche 2 au carre) puis  cheat invisible  (existe aussi : cheat camouflage, cheat disable ai, cl_superman). Commande lue dans l'exe, pas encore testee.
+- 22:10 : video OBS 2026-12-31_22-03-12 (complet1, avant les personnages) : tour complet, ombres du cyclotron et grande salle claires, vapeur, sons entendus. MUSIQUE VALIDEE par l'utilisateur (la meme que dans MoT) ; mixage a regler A LA FIN.
+- persos1 : erreur a l'export "EquipmentPack <hg> not found" -> les armes sont des packs propres au niveau (bloc EQPK, apres LITS). persos2 = 4 packs de MoT (Machingunner, Rifle, M1Carbine -> ThompsonM1 car ni Garand ni carabine M1 dans Alekhine ; Officer -> Colt).
+- 22:20 : COSTUMES DE MOT (A TESTER). source_slp\costume.py + costume_faire.py + sq.py : modele MoT (SMF 202, os "bone ...") -> SMF 203 sur le squelette hgbip d'Alekhine (memes os alignes, poids renommes ; ecriture identique octet pour octet sur un corps officiel).
+  Fichiers ajoutes : Alekhine's Gun\Players\USArmy\pyRangerUS, pyMajor, pyScientist (5 peaux), pyLieutenantFemale (.SMF + .smf.skins) ; textures dans Players\ProjectY (19 Mo).
+  L'export n'ecrit PAS le modele, seulement la categorie (Actor\Ranger) : le modele vient de Scripts\Templates\Actors.shadvs. Pour ne pas toucher au jeu : AG_Tools\Scripts_ProjectY = copie de Scripts avec Actors.shadvs ou hg -> py (8 noms, meme longueur).
+  LANCEUR : AG_Tools\Jouer_ProjectY_costumes.bat -> fabrique %LOCALAPPDATA%\AG_ProjectY (jonctions vers le vrai jeu + copie exe/dll + nos Scripts). L'ancien Jouer_ProjectY.bat = tenues d'Alekhine (repli).
+  ProjectY_persos3.slp (a exporter) = persos2 + couvre-chefs comme dans MoT (casque, casquette ; masque+calot des scientifiques caches).
+- 22:27 : video OBS 2026-12-31_22-22-36 (persos3 + lanceur costumes) : LES 72 PERSONNAGES ET LES COSTUMES DE MOT MARCHENT en jeu, armes au dos, pas de plantage. Lanceur Jouer_ProjectY_costumes.bat valide.
+  Defauts signales : cous bizarres (officier, scientifiques, femme) ; scientifique assis DANS le dossier de son fauteuil.
+- 22:40 : CORRIGE (A TESTER) : cous = tete et cou deplaces ensemble (longueur d'origine), poids du cou repris des corps d'Alekhine ; controle en image avec les vraies poses du jeu (anim_lire.py / anim_poses.py lisent les .skl : cles position = t,x,y,z ; rotation = t,qx,qy,qz,qw).
+  ProjectY_persos4.slp (a exporter) : assis replaces, bassin au meme point et meme orientation que dans MoT. Act_Rasplata_Reading est une pose ASSISE (Scientist04 et 14). AmericanSoldier04 se lave les mains, Scientist_25 regle un appareil.
+  A VOIR : vitre du couloir du labo toute grise (sans doute un des 9 miroirs lab_zerkalo, module RTAW pas encore porte).
+- 31/12, 23h : LOT DECOR, A TESTER (rien vu en jeu). ProjectY_decor1.slp (a exporter) = persos4 + decor.py :
+  25 EnvSample (LITS type 5, images Levels\ProjectY\EnvSampleNN.dds copiees de MoT) relies a 53 objets + 9 miroirs ; 60 vitres cassables (dont les 9 miroirs) = drapeau 0x2106 + etiquette GLAS, comme une vitre officielle de Level11 ; 3 echelles du cyclotron (GeomHelper type 2) ; 2 verres et 2 assiettes en simple decor (la categorie Throw:Stakan/Tarelka4 n'existe pas dans Alekhine).
+  reflets_smf.py (+ sdvs.py) a modifie NOS modeles deja ajoutes : MatConstant 0 = 0.15 sur les sols/murs a reflets, 0.6 sur les miroirs (passes en EnvBump + tangentes). Originaux dans _vieux\avant_reflets. DOSAGE AU JUGE : MoT calcule ses reflets autrement et sa valeur par defaut n'a pas ete trouvee ; changer SOL et MIR en tete de reflets_smf.py puis relancer (pas besoin de re-exporter).
+  LIMITE : module WATR (vrais miroirs) absent d'Alekhine : les miroirs montrent une image fixe de la piece, pas les personnages.
+  ENSUITE : routines (patrouilles, points d'arret, conversations), serrures, objectifs.
+- 23:00 : video OBS 2026-12-31_22-50-51 (decor1) : export et jeu OK, pas de plantage ; cous et scientifique dans son fauteuil BONS. Echelles et vitres au tir PAS essayees dans la video.
+  Miroirs encore gris, reflets invisibles : les EnvSample de MoT sont tres sombres (30 a 60 sur 255) et la texture grise du miroir couvrait tout. REDOSE dans reflets_smf.py (A TESTER, sans re-exporter, juste relancer le jeu) : sols 0.35, reste 0.12, miroirs 2.2 sur fond presque noir (Textures\projecty_miroir.dds).
+  Vitre grise de la salle de controle (z=-2) : PAS UN BUG, identique dans MoT (MoT-Modele.mp4 a 5:35) : on voit le mur blanc du fond de la grande salle.
+  BUG DE PORTE (7:03 : porte ouverte, joueur bloque, il faut refermer et rouvrir) : vient du JEU DE BASE d'apres l'utilisateur. A VOIR A LA FIN.
+  ECART VU : le haut des murs de la grande salle est vert pale dans MoT (4:50, 5:50 de MoT-Modele), gris blanc chez nous.
+- 23:10 : video OBS 2026-12-31_23-03-51 (douches seulement) : les MIROIRS REFLETENT la piece (tuyaux de douche visibles) mais trop sombres et verts -> miroirs_images.py refait EnvSample05/06/07.dds en 256, eclaircis et moins verts (A TESTER, sans exporter). Echelles et vitres pas encore essayees.
+  ProjectY.lua : pistolet HiStandart donne au depart (pas de briefing encore), ancien dans _vieux\ProjectY_avant_arme.lua. A TESTER.
+  Briefing, objectifs et equipement : a faire avec la mission, apres les routines.
+- 23:12 : capture de l'utilisateur : PISTOLET DE DEPART OK, MIROIRS CASSABLES OK (plan retire, fond gris du cadre + impact visibles), prise de la tenue d'un soldat OK. Miroir intact : reflet clair mais encore flou et un peu vert.
+  A FAIRE : la tenue du JOUEUR deguise en soldat est celle d'Alekhine (chemise verte), pas celle de MoT (RangerUS) -> convertir aussi les tenues du joueur. Restent a tester : vitres du labo, 3 echelles.
+- 23:35 : TENUES DU JOUEUR (A TESTER, sans exporter) : Players\Semen\pySemenRangerUS, pySemenMajor, pySemenScientist (.SMF + .smf.skins, fichiers ajoutes) = vetements de MoT + tete, yeux et fiches de peau d'Alekhine. source_slp\costume_joueur.py (part de costume_faire.py ; os_joueur.json = squelette semen.skl, 89 os, lu par skel.py ; meme pose de repos que gsoldier.skl).
+  Scripts_ProjectY\Templates\Actors.shadvs : hgSemen -> pySemen pour ces 3 modeles (meme longueur). Il faut donc passer par Jouer_ProjectY_costumes.bat.
+  Format des fiches 0x200 : textes precedes de leur longueur (avec zeros de bourrage), pas d'autre longueur a corriger.
+- 01/01 00:00 : DEPART EN SCIENTIFIQUE comme dans MoT (A TESTER, sans exporter). Actor.ChangeActorSkin n'existe plus dans Alekhine -> dans Scripts_ProjectY\Templates\Actors.shadvs, fiche Player : modele hgSemenGloves -> pySemenGloves (copie de pySemenScientist) et DisguiseID DG10 -> DG21 (scientifique). Ancien fichier : _vieux\Actors_avant_depart_scientifique.shadvs.
+  DECISION : tete d'Alekhine (plus detaillee) sur le corps et les vetements de Strogov.
+  RECONNU PAR LES GARDES : pas encore. Il faut un Levels\ProjectY\zones.shadvs (zones, formes, reactions ; format 0x200 chez Alekhine, 0x101 chez MoT) AVANT d'appeler AI.SetPlayerForm( AI.FindPlayer( Level.GetPlayer() ), "Scientist" ). MoT n'a que les formes Officer et Soldier et aucune reaction dans son zones.shadvs : les regles sont dans ses scripts Triggers et ProjectY.lua. Modele officiel : Level01.Berlin\zones.shadvs.
+- 01/01 00:10 : MURS VERT PALE de la grande salle (A TESTER, sans exporter) : murs_verts.py refait 3 textures propres a cette salle (laboratory_reaktor_stena, _stena2, _potolok_beton) avec 8 % de rouge en moins (mesure : rouge/vert 0,90 dans MoT, 0,98 chez nous ; Alekhine ne lit que des lightmaps grises). Sol inchange (deja juste). Anciennes : _vieux\avant_murs_verts.
+- 01/01 : video OBS 2027-01-01_00-06-21 (decor1) : depart en scientifique OK, tenue de soldat de MoT OK (1:30), murs vert pale OK, echelles A et B montent et descendent. DEFAUTS :
+  1) ecran blanc en se changeant (1:26) = la camera monte au-dessus de la zone VisArea08 (couloir marron : zone jusqu'a y 64.67, plafond a 65.9) ; hors zone le jeu n'affiche que FogColor (f0f0f0).
+  2) echelle B (interieure) : a la descente le perso atterrit DERRIERE la rambarde, cote vide (3:17), bloque.
+  3) vitre de la salle de controle qui n'eclate pas : NORMAL, pas cassable dans MoT non plus (5 lab_operat_glass).
+  CORRIGE, A TESTER (source_slp\correctifs.py) : ProjectY_decor2.slp (A EXPORTER) = decor1 + zone VisArea08 relevee de 1.9 + FogColor noir ; cyclotron2.SMF (dans le jeu, sans exporter) = mur invisible derriere la rambarde de l'echelle B (x -226..-203.5, z 127..132.5, y 9.6..34 en pente vers la passerelle). Ancien : _vieux\avant_mur_echelle.
+  LIMITE des echelles : AlekhinesGun.exe fait lacher le perso sous 10 u du bas (0x6dab33) et l'animation de descente s'arrete a 18.5 u du haut ; nos echelles A/B font 23.2 (officielles >= 28.72) -> il lache tout de suite et tombe d'environ 5 u. Agrandir la boite ne change pas ce point de chute.
+  Restent a tester : vitres du labo, echelle C (34.2). Petits trous de zone possibles au plafond de pumproom (0,5 %) et des escaliers (0,4 %) : ecran noir bref au lieu de blanc.
+- 01/01 00:35 : PLANTAGE sans message en jeu (video 2027-01-01_00-30-36 vers 3:40, bas de la grande salle, apres 4 chargements de sauvegarde). Aucune cause dans le journal du jeu.
+  JOURNAL DU JEU : Documents\My Games\AlekhinesGun\dts3.log (dossier connecte en lecture seule), reecrit a chaque lancement.
+  AlekhinesGun.exe est limite a 2 Go (LARGE_ADDRESS_AWARE absent, octet 0x126 = 0x03). Jouer_ProjectY_costumes.bat passe maintenant par Surveiller_AG.ps1 : met 4 Go sur NOTRE COPIE seulement (%LOCALAPPDATA%\AG_ProjectY), note la memoire toutes les 2 s et range tout dans AG_Tools\Journaux\<date> (resume.txt, memoire.csv, dts3.log, plantages_windows.txt = module fautif des 7 derniers jours). A TESTER. Memoire = hypothese, pas prouvee. PCGamingWiki soupconne les points de controle et XAudio2.
+  POUR LES ROUTINES : dts3.log dit que les 72 personnages sont "standing at unreachable place" (72 WARNING + 72 ERROR) : il manque les donnees de deplacement de l'IA dans notre niveau. A regler AVANT les patrouilles. Manquent aussi jobs.shadvs, zones.shadvs et loader_frame_01.dds.
+- 01/01 00:40 : meme video regardee en detail (decor2 exporte) : ECRAN BLANC CORRIGE (2 changements de costume dans le couloir marron, fondu noir normal). VITRES CASSABLES OK : bureau (1:25), sas (2:48), portes vitrees du sas (3:00). Les gardes reagissent aux tirs et ripostent.
+  PETIT DEFAUT : miroir de gauche des douches, 2 balles sans casser (1:57) ; apres rechargement il a casse (2:28). Intermittent, cause inconnue.
+  Pas vus dans cette video : echelles (mur invisible) et echelle C.
+- 01/01 00:50 : video 2027-01-01_00-38-32 : vitres du labo OK (2:22). ECHELLE B : bloque encore. VRAIE CAUSE (code 0x6dabdf) : quand le perso lache, le jeu le RECULE de 7 u ; il finissait dans la collision de la rambarde (z 132.5). Le mur invisible de correctifs.py n'y pouvait rien -> retire (cyclotron2 refait depuis l'original).
+  CORRIGE, A TESTER (source_slp\echelle_b.py) : ProjectY_decor3.slp (A EXPORTER) = decor2 + boite de l'echelle B avancee de 1.5 u ; cyclotron2.SMF = rambarde avec un renfoncement de collision en face de l'echelle (x -223.6..-210.2, z jusqu'a 129.3 ; image inchangee). Arrivee a 5.9 u de toute paroi (1.1 avant). Echelle A : 21 u de place, pas de souci. Echelle C jamais essayee.
+  PLANTAGES (rapport Windows, 4 en tout) : 30/12 16:33 AlekhinesGun.exe+0x520115 ; 30/12 16:43 XAudio2_3.dll+0x2c4dc ; 31/12 22:02 AlekhinesGun.exe+0x36c06e ; 01/01 00:34 appel a l'adresse 0. Jamais au meme endroit, tous 0xC0000005 (adresse invalide). La memoire reste stable vers 850 Mo reserves, meme apres 3 rechargements : ce n'est PAS un manque de memoire, les 4 Go ne changeront sans doute rien.
+  SUIVI DES PLANTAGES (A TESTER) : AG_Tools\Suivi_AG.exe (source_slp\Suivi_AG.cpp, repris de Editeur_avec_log) est lance par Surveiller_AG.ps1, se branche sur le jeu et ecrit Journaux\<date>\suivi.txt (registres + pile). S'il gene, supprimer Suivi_AG.exe : le lanceur s'en passe.
+  A FAIRE EN PREMIER POUR LES ROUTINES (demande par l'utilisateur) : donnees de deplacement de l'IA ("standing at unreachable place" pour les 72 personnages).
+- 01/01 00:55 : POINTS DE PASSAGE DE L'IA (A TESTER). ProjectY_routines1.slp (A EXPORTER, remplace decor3 dont il contient tout) = decor3 + bloc PYAW (WAYP) : 1808 points, 7170 liens, 19 zones + points entre zones, repris tels quels de MoT (source_slp\wayp.py, wp_mot.py = lecteur MoT, wp_ag.py = lecteur/controle du format de l'editeur, wayp_mot.bin = donnees). C'est ce qui manquait ("unreachable place").
+  Format editeur : id, numero, position, boite libre min/max, drapeaux 0x20 (|0x10), UID 4 lettres (40 points nommes comme dans MoT), liens (id, 9), numero de reseau (-1 = entre deux zones).
+  Pas repris : direction de tir des 164 points de tir ; 2 points a drapeau 0x100. 9 personnages ne sont dans la zone d'aucun point (assis, couches...), pareil dans MoT.
+  A VERIFIER apres export : editor.log (messages "waypoint"), puis dts3.log (les 72 "unreachable" doivent disparaitre ou presque).
+  ENSUITE : ancres (NAIA de MoT, 102 ?), chemins (HTAP), jobs/patrouilles, zones.shadvs.
+- 01/01 01:05 : routines1 charge et exporte sans erreur : 1808 points et 7170 liens presents dans le SWD (1 Mo). Reste a voir en jeu.
+  MIROIR QUI NE CASSAIT PAS (A TESTER, sans exporter) : dans lab_zerkalo02.SMF la face solide du cadre depassait la glace (jusqu'a 0.17 u selon le miroir, memes donnees que MoT) -> la balle pouvait toucher le cadre d'abord. Face reculee (source_slp\miroir_cadre.py). Original : _vieux\miroir. Les miroirs lab_zerkalo01 n'ont pas ce souci.
+- 01/01 01:20 : video 2027-01-01_01-04-36 (routines1) : LES POINTS DE PASSAGE MARCHENT : personnages "unreachable" 72 -> 6, et ils se deplacent aux coups de feu. Plus de blocage en bas de l'echelle B. Echelle C OK (descente et montee). Les 3 miroirs cassent. Pas de plantage (227 s, memoire max 856 Mo). Suivi_AG fonctionne.
+  Les 6 restants : Scientist04, Scientist05, MadamProjectY05, American_Soldier01 et 02 sont hors de la zone libre de tout point, deja dans MoT (2 a 7 u a cote) ; AmericanSoldier04 est dans une zone, cause inconnue. Ils restent a leur place. A revoir avec les routines.
+  ANIMATION DES PETITES ECHELLES "bouffee" : en lachant, le jeu recule le perso de 7 u en 0,05 s et le lance vers le bas a -30 u/s ; sur 4,7 u de chute ca fait un saut en 5 images. CORRIGE, A TESTER (relancer par Jouer_ProjectY_costumes.bat, sans exporter) : Surveiller_AG.ps1 change 2 operandes dans NOTRE COPIE de l'exe (fichier 0x2dac03 : recul 7 -> 3 ; 0x2dae74 : vitesse -30 -> 0), apres controle des octets ; resume.txt dit "Echelles adoucies : True". Vaut pour toutes les echelles. Retour arriere : retirer le bloc $ech du script.
+  Montee : petit flottement des bras entre Loop et Top (echelle plus courte que le minimum du jeu), pas traite.
+- 01/01 01:30 : ECHELLES, VRAIE CAUSE DU "BOUFFE" (A TESTER) : montee coupee au milieu d'un pas (bras qui retombe). Le jeu passe a l'animation de fin quand y > haut-18.5 ; un pas = 7.399 u. Les officielles ont (h-18.5)/7.399 finissant par .23 ou .73 (4 sur 6) ; les notres .64 et .12.
+  ProjectY_routines2.slp (A EXPORTER, remplace routines1) = hauteurs 23.9 / 23.9 / 35.0 (source_slp\echelles_pas.py).
+  Descente : le jeu lachait a 10 u du bas ou des que le sol est a moins de 3,33 u (boule de rayon 2 poussee de 3,7 u). Surveiller_AG.ps1 change 2 operandes de plus dans NOTRE COPIE : 0x2dab1b (10 -> 1) et 0x2daab5 (3.33 -> 1.5) -> il descend les barreaux et lache vers 1 u du sol. Retour arriere : enlever les lignes du bloc $ech.
+- 01/01 01:45 : video 2027-01-01_01-22-53 (routines2) : descente des petites echelles BONNE, grande echelle BONNE dans les deux sens. Montee des petites : les deux bras retombent a l'horizontale pendant 4 images (0:32.667-0:32.733) au passage Loop -> Ladder_Top ; pas sur la grande (Ladder_Top_L).
+  Donnees verifiees (~\sem*.py sur la VM) : les animations sont propres, poses presque identiques a .73 -> c'est le fondu de 0,1 s du jeu qui laisse voir une pose bras baisses (sans doute celle d'avant la montee, pas prouve).
+  CORRIGE, A TESTER (sans exporter) : Surveiller_AG.ps1, 0x2da1d0 : fondu 0.1 -> 0 (fldz) dans notre copie.
+  Export : l'editeur affiche des "WARNING: Free box intersects with brushes <WayPoint_N>" : zones libres de MoT qui touchent un objet, sans gravite.
+- 01/01 02:05 : d'apres 3 captures MoT de Hiei- + video MoT 2027-01-01_01-28-33. A TESTER : ProjectY_routines3.slp (A EXPORTER, remplace routines2 dont il contient tout), fait par source_slp\portes_sas.py :
+  * Les 4 portes vitrees des sas (1223, 1224, 1228, 1229) etaient posees ouvertes en simple decor : ce sont maintenant de vraies portes, FERMEES et ouvrables, comme dans MoT.
+  * Visages : MoT donne un numero d'apparence a chaque personnage (u32 apres l'orientation) ; on ne le copiait pas. 8 soldats ont le 1 (peau foncee, american_head_02, deja converti) : AmericanSoldier03/05/07/13/16/20, American_Soldier05/08 ; Scientist_27 a le 3.
+  * VERRE DEFORMANT (source_slp\verre.py, deja en place dans Models\Indoor\Glass\lab, sans exporter) : 13 vitres (sas, labos, garde). MoT lit la force dans SpecularStrength, Alekhine dans MatConstant 0 (absent = 0 = invisible) ; valeurs de MoT recopiees (0.094 ou 0.031). Originaux : _vieux\avant_verre.
+  * Echelles dans MoT, image par image : montee sans bras qui retombent, lache pres du sol : c'est ce que visent nos reglages. Reste a tester la montee des petites echelles sans fondu (Surveiller_AG.ps1, deja en place).
+- 01/01 02:30 : en jeu (video 2027-01-01_02-07-00, routines3) : portes des sas OK, 2 premiers gardes a la peau foncee au bon endroit. Restent a tester : vitres des sas qui cassent, montee des petites echelles.
+  PLANTAGES ALEATOIRES, CAUSE TROUVEE (A TESTER, sans exporter) grace a Journaux\2027-01-01_02-07-12\suivi.txt. Deux defauts du jeu d'origine :
+  * La reserve memoire de l'IA (MSpace "AI Static pool" / "AI Dynamic pool", 0x87f960 reserver, 0x87f9d0 agrandir, 0x87fb00 liberer) est utilisee par le fil principal ET le fil "AI Service" sans verrou (la reserve generale 0x87e100 en a un).
+  * Compteurs de references non atomiques (relacher = 0x406060 ; prendre = 0x5758fc, 0x576355, 0x57684e, 0x576ed7) sur les CallbackAsyncWorker des Actor -> objet efface trop tot.
+  CORRECTIF dans NOTRE COPIE seulement (Surveiller_AG.ps1, liste $ver, generee par source_slp\verrou.py) : section critique en 0xbdea00, code ajoute en 0xac8910, creee au demarrage (point d'entree 0xac8a80). resume.txt doit dire "Verrou memoire IA : True".
+  Simulation de 2 fils avec le vrai code (source_slp\simu.py, essai.py, Unicorn) : memoire 198/200 essais casses avant, 0/200 apres ; compteurs 238/2000 avant, 0/2000 apres.
+  Pas prouve que ca couvre TOUS les plantages (celui de XAudio2 notamment) : si ca replante, lire suivi.txt. Retour arriere : _vieux\Surveiller_AG_avant_verrou.ps1.
+  Hiei- (02:20) : les plantages du 30/12 etaient, croit-il, dans des niveaux avec gardes -> meme cause possible. CRITERE : aucun plantage d'ici la fin du niveau = correctif valide ; ensuite le proposer a part (programme separe, sans exe du jeu), apres quelques longues sessions dans les missions normales.
+  Idee de Hiei- (02:21) : si on partage le correctif de plantage, fournir aussi le suivi (Suivi_AG + journal), EN OPTION : un seul fichier local, envoi choisi par le joueur, sans le nom d'utilisateur Windows dans les chemins.
+- 01/01 02:55 : ROUTINES (A TESTER). ProjectY_routines4.slp (A EXPORTER, remplace routines3 dont il contient tout), fait par source_slp\routines.py :
+  * 5 patrouilles de MoT (bloc HTAP -> AIAR "Path01/02/03/05/10", role AI_JOB_PATROL), 88 ancres (bloc NAIA -> TAGP, type CAIR), 33 personnages AI_JOB_ANCHORS_IDLE (AnchorQueue ou groupe : AI_IdleAnchorGroup de MoT = AI_IdleGroup + "Use Group"), Scientist_25 en cascade.
+  * Formats decodes : ancre_mot.py / ancre_ag.py (TAGP), raia.py (AIAR : points, temps a 20 u/s, rotations). Table d'equivalence des poses : E dans routines.py (mesures faites avec anim_poses.py).
+  * PAS FAIT : conversations (IDLE / IDLE_EX : AmericanSoldier21/23/24/25/27, Scientist_24, et "Can Speak"), ancres d'alarme ALPT (10), ancres de mission SCRT (4), CheckGuardian (SCTI x3, remplacees par un simple regard), AI.FollowActor du lua (MS03 suit MO02, MS05 suit MO03).
+  * A SURVEILLER : ancres assises hors zone libre (04, 45, 49, 78, 64, 53, 60 ; pareil dans MoT) : le personnage peut ne pas s'y rendre ; balai sans accessoire.
+- 01/01 02:40 : video 2027-01-01_02-31-32 (routines3 + verrou) : verre deformant OK, les vitres du sas cassent toujours, portes OK, pas de plantage a ce stade.
+  PETITE ECHELLE : Hiei- voit toujours un defaut mais "au pire, tant pis" -> NE PLUS Y PASSER DE TEMPS, a revoir seulement a la toute fin. Image par image : la montee est maintenant fluide (plus de bras qui retombent, 1:00-1:02). Reste la DESCENTE : apres l'animation du haut il reste moins d'un pas de boucle ; le perso perd environ un barreau en 0,1 s (1:06.95-1:07.05) avant de se poser, la ou MoT met 0,8 s.
+- 01/01 02:45 : DESCENTE DES PETITES ECHELLES, CAUSE TROUVEE (A TESTER, sans exporter) : apres l'animation du haut, le jeu fait GLISSER le perso a 60 u/s (0x6da625) ; il ne reste que ~4 u sur une petite echelle -> 0,06 s. Surveiller_AG.ps1 : 0x2da625, constante 60 -> 18 (toutes les echelles, notre copie seulement). Trop lent ou trop rapide : changer la constante visee. (Remplace la consigne "ne plus y passer de temps" : Hiei- a demande d'essayer si une solution existait.)
+- 01/01 03:05 : routines4 etait CASSE (rangee dans _vieux) : chaque ancre TAGP finit par un texte (u32 longueur + texte : point de secours "TeleportWaypoint") que j'avais oublie ; l'editeur ne lisait qu'une ancre ("Find duplicate object identifier <0>, <32>, <2395>"). CORRIGE : ProjectY_routines5.slp (A EXPORTER, A TESTER), controle par verif_tagp.py. Les numeros de MoT (2710, WA49...) existent deja dans nos WAYP.
+  PETITES ECHELLES, VRAIE CAUSE (pas corrigee) : video 2027-01-01_02-31-32, 1:01.033 -> 1:01.050 : tout le corps redescend d'un cran. L'animation de depart (Ladder_Bottom, 83 images, le perso monte a partir de l'image 42) depasse deja haut-18.5 quand elle finit -> le jeu enchaine aussitot l'arrivee (0x6d96ee, cible haut-16.4) et le ramene en bas. Il faudrait h >= ~28 (officielles >= 28.72) ou couper l'animation de depart plus tot (code a ajouter dans notre copie, etat [esi+0x50c]/[esi+0x50e]).
+  BARREAUX : ceux de MoT sont a 4.85, presque toutes les echelles officielles regardees a 3.7 (un pas = 7.4 = 2 barreaux). Grille ideale : bas de la boite + 3.3 + 3.7k. Modeles cyclotron2 (A, B) et cyclotron1 (C).
+- 01/01 03:15 : 60 images/s (A TESTER) : en plein ecran le jeu prend la plus haute frequence de l'ecran (120 chez Hiei-). Surveiller_AG.ps1, variable $Frequence = 60 en haut du fichier (0 = d'origine) ; code ajoute en 0xac8aa0, appele depuis 0x901f0d.
+- 01/01 03:25 : PETITES ECHELLES, MONTEE RACCOURCIE (A TESTER, sans exporter) : Surveiller_AG.ps1, variable $EchelleCourte = 1 en haut (0 = comme avant ; ancien fichier : _vieux\Surveiller_AG_avant_echelles_courtes.ps1). Si la fin de Ladder_Bottom depasse haut-16, elle est coupee 6 images apres le debut de la montee (image 48), la boucle n'est pas lancee, l'arrivee gauche (0x2a) part aussitot avec un fondu de 0,4 s. Code en 0xac8ac0, drapeaux en 0xbdea20/24, appels en 0x6dd560, 0x6e08f2, 0x6d96d4, 0x6d9ac4, 0x6da1d0. Sources : source_slp\echelle_courte.py (constantes K, MARGE, FONDU) et essai_echelle_courte.py (simulation OK). resume.txt doit dire "Petites echelles raccourcies : True".
+- 01/01 03:05 : ProjectY_routines5.slp se charge bien dans un editeur relance (le plantage venait de la session ouverte avec routines4).
+- 01/01 03:20 : ECHELLES VALIDEES EN JEU par Hiei- (petites et grande). Ne plus y toucher. Reste a tester : rondes, postes, 60 Hz.
+- 01/01 03:40 : video 2027-01-01_03-10-07 (routines5) : 8 min sans plantage, les personnages vont d'un poste a l'autre. PROBLEMES signales par Hiei- (1:53, 2:48, 3:13, 5:52, 6:51, 7:18) : jambes sous le sol, assis a cote des chaises, 2 personnages l'un dans l'autre.
+  CAUSES : 1) une ancre officielle est ~3,9 u AU-DESSUS du sol (276 mesurees, off_ancres.py) ; les notres etaient au sol -> perso 4 u trop bas. 2) l'ancre regarde a l'OPPOSE du perso : le decalage des poses partait du mauvais cote (verifie : bassins a moins de 2 u d'une chaise partout apres demi-tour).
+  CORRIGE : ProjectY_routines6.slp (A EXPORTER, A TESTER, remplace routines5 range dans _vieux), routines.py (HAUT = 3.93, demi()).
+  MIROIR de gauche des toilettes du sous-sol qui ne casse pas (6:16) : boite du cadre encore trop pres de la glace (0,03 u) -> face reculee a +0.1 dans lab_zerkalo01 et 02 (miroir_cadre.py ; A TESTER, sans exporter ; originaux dans _vieux\miroir).
+  60 images/s : le journal du jeu dit bien "60hz" mais il tourne a 120 (sans doute les optimisations plein ecran de Windows). Limite ajoutee dans notre copie : code en 0xac8c30, appele depuis 0x7f59d6, donnees en 0xbdea40 (limite_images.py). resume.txt : "Limite a 60 images/s : True". A TESTER.
+  Zone de code libre suivante : 0xac8cd0. Chaises : les ancres officielles ont "chair = CHxx" apres la pose (chaise liee), pas encore fait.
+- 01/01 03:50 : video 2027-01-01_03-35-02 (routines6) : TOUT EST BON : plus de jambes sous le sol, assis sur leurs chaises, postes OK (consoles, tableau, armoire, toilettes), 6 miroirs casses (2 salles), compteur a 60, 541 s sans plantage (code 0). Base actuelle = ProjectY_routines6.slp.
+  Reste vu : la femme qui balaie la salle de classe n'a pas de balai (piste : "lvl_obj=XXXX" apres la pose, comme les ancres officielles Custom_Utug:lvl_obj=UTG1).
+  SUITE : conversations, alarmes (10 ALPT), zones/deguisement, puis serrures, puis mission/briefing.
+- 01/01 04:05 : BALAI (A TESTER, sans exporter) : Custom_Besom a deja son balai (all_venik.smf, etiquette hgbip_Pistol), coupe par les auteurs d'Alekhine dans Scripts\AI.shadvs (UseBrush = 0, CreateBrush = 0, _BrushInfo). Rallume dans NOTRE copie Scripts_ProjectY\AI.shadvs (balai_ai.py). Fichier d'origine : _vieux\balai. Verifie par calcul : manche dans la main, brosse 1 a 2 u au-dessus du sol.
+  Hiei- veut la REACTION DES GARDES SELON LA TENUE (zones/deguisement) TOUT A LA FIN : ca lui evite d'utiliser des triches pour tester. Prochain lot = conversations + alarmes.
+- 01/01 04:25 : BALAI, 2e ESSAI (A TESTER, sans exporter) : video 2027-01-01_04-00-24 : le balai apparait bien et disparait quand elle se releve, mais il flottait devant la main, a l'envers (all_venik.smf a son grand axe sur Y ; l'etiquette hgbip_Pistol + Players\Animation\semen_hg.saf l'attend sur Z). Nouveau modele AJOUTE au jeu : Models\All\pty_venik.SMF (balai_modele.py), appele par nos copies de AI.shadvs et Physics.shadvs (Scripts_ProjectY). Pour ajuster : constante T dans balai_modele.py (derniere valeur = glisser le long du manche). Originaux : _vieux\balai.
+  A RETENIR : dans les SMF, VRTS commence par 4 octets a sauter avant les sommets.
+- 01/01 04:15 : BALAI VALIDE EN JEU (video 2027-01-01_04-09-26) : manche dans la main, brosse au ras du sol, disparait quand elle se releve. Pas vu : ce qu il fait si on la tue pendant qu elle balaie. SUITE : conversations + boutons d alarme (sans toucher a la mefiance des gardes).
+- 01/01 04:20 : BALAI FINI (video 2027-01-01_04-11-49) : si on la tue pendant qu elle balaie, il tombe et reste a plat a cote d elle. Ne plus y toucher.
+- 01/01 04:45 : CONVERSATIONS + BOUTONS D'ALARME (A TESTER) : ProjectY_dialogues1.slp (A EXPORTER) + Scripts_ProjectY + ProjectY.lua + Surveiller_AG.ps1 (resume.txt : "Voix de Moment of Truth : True"). RIEN VU EN JEU.
+  * Les deux jeux ont le MEME systeme (ConfLogic, memes noms de champs ; MoT = .shadvs 0x101, AG = 0x200). source_slp\sh1.py = lecteur MoT, shv2.py = lecteur ET ecriture AG (identique a l'octet pres sur AI, Tasks, Anchors, Logic, Actors, basesoundsfx ; pas Equipment / Weapons).
+  * dialogues.py : 3 lots (py_male_usa 50 repliques, py_male_usa_guards 41, py_female_usa 40) dans Scripts_ProjectY\ConfLogic ; 230 .wav ajoutes dans Alekhine's Gun\Sounds\Enemies\Voice\MoT ; liste de sons Scripts_ProjectY\pysoundsfx.shadvs (celle du jeu + groupe "py"),
+    lue a la place de Sounds\basesoundsfx.shadvs par NOTRE COPIE de l'exe (texte 0xb1d4d8 change par Surveiller_AG.ps1). Volume 3, portee 100 comme les voix d'AG. Pas d'animation de rire dans AG : Custom_Yes a la place.
+  * dialogues_slp.py : 12 personnages "Can Speak" + AmericanSoldier21 et 27 en AI_JOB_IDLE_EX / AI_JOB_IDLE avec les reglages de MoT (fiches modeles : Level04 et Level10) ; ConfLogic selon la fiche d'acteur de MoT (soldats et officiers = guards).
+  * Boutons : ancres ALPT (AA54 a AA63). AG a tout garde (TASK_CALL_ALERT, sirene, Level.OnAlert) mais aucune regle n'y menait. alarmes.py ajoute les regles dans Logic\default.shadvs (apres TASK_CLINIC_BODY ; TASK_IDLE_GUARDER si corps vu ou ennemi agressif perdu de vue ;
+    TASK_PANIC apres 8 s), AI.CanCallAlert dans AI\initialize.lua, et Level.OnAlert dans ProjectY.lua : sirene 180 s, groupe 20. Le moteur ne fait RIEN d'autre : la mefiance ne change pas. Nos persos sont au groupe d'alerte 0 (ignore par le moteur) ;
+    AI_AlertAnchor / AI_AlertGroup de MoT pas repris : chacun va au bouton le plus proche (300 u). Les reactions de MoT a l'alarme (OnAlert de son ProjectY.lua) iront avec le point 5.
+  * MS03 suit MO02, MS05 suit MO03 : AI.FollowActor dans ProjectY.lua (Level.SuivreOfficiers).
+  * Retour arriere : _vieux\avant_dialogues (Logic, AI, Tasks, ProjectY.lua, Surveiller_AG.ps1) + re-exporter ProjectY_routines6.slp.

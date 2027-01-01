@@ -11,6 +11,21 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
 ## 2027-01-01: tour of the outfits, ladders and glass
 
+- **Conversations (to be tested):** both games turn out to share the same conversation system, down to the names of the settings, so MoT's dialogue for
+  this mission could be converted as a whole instead of being rebuilt by hand.
+  - Three sets of lines: soldiers and officers, scientists, women. 131 dialogue steps in all, with MoT's order kept: a line, its answer, jokes and
+    laughs, pauses, and different reactions in a small or a large group.
+  - 12 characters can talk, with their original settings, and 230 of MoT's voice files were added. The sound list of the game itself is not changed: our copy
+    of the game reads a second list.
+  - Two more soldiers get back their original role: walking around their spot and smoking.
+  - Alekhine's Gun has no laughing animation, so the characters nod on those lines for now.
+- **Alarm buttons (to be tested):** MoT's 10 alarm buttons are back. Alekhine's Gun still has everything needed (the button, the siren, the script event), but
+  no rule in its AI files ever sends anyone to press one, and none of the six official levels we can open has such a button. We added the rules to our copy: a guard goes
+  to the nearest button after checking a body, or after losing sight of an enemy he was fighting; so does a panicking civilian once things are calm.
+  The siren then sounds for 3 minutes, as in MoT.
+  What makes the guards suspicious is not changed, and for now the siren does not change how they behave. That part will come last.
+- **Two guards follow their officer (to be tested)**, as in MoT.
+
 - **The missing broom (fixed, tested in game):** the woman who sweeps the classroom had nothing in her hand. Alekhine's Gun does have a small hand broom for
   this exact animation, as in MoT, but its developers had switched it off in their files. Switched back on in our separate copy of the scripts, it
   did appear in game, but floating in front of her hand and the wrong way round: the original model is built along the wrong axis. We measured its position on ten frames of the test video, then made our own turned copy of the model. The

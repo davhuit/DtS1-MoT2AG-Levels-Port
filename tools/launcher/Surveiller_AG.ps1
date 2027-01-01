@@ -79,6 +79,13 @@ try {
     if ($okp) { foreach ($e in $pet) { $h = Hexa $e[2]; [Array]::Copy($h, 0, $b, $e[0], $h.Length) } }
     Note ('Petites echelles raccourcies : ' + $okp)
   }
+  # voix de Moment of Truth : notre liste de sons (Scripts\pysoundsfx.shadvs = celle du jeu + le groupe py) est lue a la place de l'originale (voir source_slp\dialogues.py)
+  $voix = Test-Path -LiteralPath (Join-Path $Jeu 'Scripts\pysoundsfx.shadvs')
+  $avant = '536f756e64735c62617365736f756e647366782e73686164767300'
+  $apres = '536372697074735c7079736f756e647366782e7368616476730000'
+  if ($b.Length -ne 8531968 -or [BitConverter]::ToString($b, 0x71d4d8, 27).Replace('-', '').ToLower() -ne $avant) { $voix = $false }
+  if ($voix) { $h = Hexa $apres; [Array]::Copy($h, 0, $b, 0x71d4d8, $h.Length) }
+  Note ('Voix de Moment of Truth : ' + $voix)
   [IO.File]::WriteAllBytes($exe, $b)
   $relu = [IO.File]::ReadAllBytes($exe)
   Note ('4 Go autorises : ' + (($relu[$c] -band 0x20) -ne 0))
