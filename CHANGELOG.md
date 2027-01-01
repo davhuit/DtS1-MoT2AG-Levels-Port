@@ -13,6 +13,14 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
 **Where we are:** everything planned for Project Y is now in the level, from the briefing to the exit. This is a candidate version: most of this evening's work has been exported, but not played yet.
 
+- **More guards tested in game:** two more guards do their job. One sends scientists away from the showers, another protects the laboratory: he stops the player at the door, then he and a colleague open fire when the player stays inside. Picking a lock in front of a patrol ends badly too.
+
+  ![The guard of the laboratory stops the player](docs/mot2ag/guard-lab.jpg)
+
+- **Clean hands at last (tested):** the scientist of the showers now really washes his hands.
+
+  ![The scientist washing his hands](docs/mot2ag/wash-hands.jpg)
+
 - **Reactions work from start to end (tested):** the guard of the office no longer gives up and shoots the player about 14 seconds after his warning. An officer saw through the disguise in about 9 seconds and fired. The professor recognised the player, cowered, and the alarm followed ten seconds later: siren, 29 guards on high alert and the three-minute countdown. Loading a saved game works too.
   Everything is slower than in Moment of Truth (8, 2.5 and 2 seconds for the same scenes). Hiei- finds these times reasonable, so they stay.
 
@@ -44,7 +52,7 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
   ![The whole basement as soon as the map opens](docs/mot2ag/map-whole-floor.jpg)
 
-- **The scientist who never washed his hands (to be tested):** our earlier fix did not work. The name we had picked is only the name of the sound, not of an animation, so he did nothing in front of the basin.
+- **The scientist who never washed his hands (fixed, tested):** our earlier fix did not work. The name we had picked is only the name of the sound, not of an animation, so he did nothing in front of the basin.
   He now uses the real animation of Alekhine's Gun, and stands in front of a tap at the same distance as in the official levels.
 
 - **Doors confirmed:** Hiei- no longer gets stuck in the doors of Project Y since the player has the width of Moment of Truth.

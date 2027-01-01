@@ -2,7 +2,7 @@
 Nouvelle discussion : lire ce bloc en entier, puis la fin du fichier (les dernieres entrees datees). Ne rien relancer avant d'avoir demande a Hiei- ou en est son test.
 
 --- OU ON EN EST (Project Y de MoT dans Alekhine's Gun) ---
-- VERSION CANDIDATE. Base : ProjectY_mission9.slp, A EXPORTER (= mission8, exportee le 01/01 a 23:26, + bande devant la porte de 7 gardes). zones.shadvs inchange. Script, textes, zones et carte installes dans Alekhine's Gun\Levels\ProjectY. Tout le contenu prevu est en place.
+- VERSION CANDIDATE. Base : ProjectY_mission9.slp, EXPORTEE le 01/01 a 23:36. Rien a exporter. Script, textes, zones et carte installes dans Alekhine's Gun\Levels\ProjectY. Tout le contenu prevu est en place.
 - PREMIER PETIT TEST SANS TRICHES FAIT (22-31-42, voir la fin). EN ATTENTE : la suite du grand test de Hiei- (il dira "log"). Une partie invisible + silencieux pour la mission, puis une courte sans triches pour les gardes et l'alarme.
 - VALIDE EN JEU : decor, lumieres, portes (plus de blocage depuis la largeur de joueur de MoT), vitres, sons, musique, echelles, 72 personnages, costumes, rondes, balai, conversations et leur logique,
   sous-titres, boutons d'alarme + sirene, serrures, objectifs, carte a 4 etages, curseur de carte, 60 images/s, aucun plantage depuis le verrou memoire. NE PLUS Y TOUCHER.
@@ -645,3 +645,6 @@ Repli si ca plante : ProjectY_portes3.slp (version validee).
   RESTE : MS09 n'arrete toujours pas un scientifique (1:56 a 2:08). Cause : les gardes tournent le dos a leur zone ; AS02 est le seul dont la zone deborde devant la porte. Corrige : DEVANT dans reactions.py, 7 bandes "Devant_xx" (meme nom de zone, 2e identifiant, comme les niveaux officiels). ProjectY_mission9.slp A EXPORTER, A TESTER. Avant : _vieux\avant_bandes.
   A SURVEILLER : dans le journal, "Assertion failed v.Type == VARIANT_TYPE_LUA_OBJECT" (AI_Variant.h 847), 41 fois autour de l'alerte. Deja la le 01/01 a 04:54 (1 fois), donc pas du aux reactions. Aucun effet vu, cause pas cherchee.
   DECISION (Hiei-, 23:33) : les temps d'AG lui vont. On garde VITESSE = 2 / 4 / 8.
+- 01/01 23:50 : mission9 EN JEU (partie 23-37-03, video 2027-01-01_23-36-50, 389 s, code 0, 4 chargements de sauvegarde). BON : lavabo (Scientist17 se lave les mains, 4:49) ; AS02, AS13 et AS08 arretent le joueur, AS08 et un collegue tirent s'il insiste (2:52 -> 3:15) ; crochetage vu par une patrouille : tir (3:39 -> 3:59) ; officier reconnait le joueur dans l'escalier de la salle de controle (5:16) ; sauvegardes.
+  MS09 : "!" a la porte (6:25), cercle plein sur la passerelle et tir (6:27 -> 6:35), donc il reagit, mais sans son message : le joueur a passe la porte en 2 a 3 s. Chez AS13 le message vient plusieurs secondes apres le "!". A VERIFIER : rester 5 a 6 s devant sa porte.
+  RESTE pour les reactions : AS06, AS14, MS08, MS18 (les deux derniers en tenue de soldat), tenues de soldat et d'officier.
