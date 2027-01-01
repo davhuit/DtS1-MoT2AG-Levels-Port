@@ -8,7 +8,7 @@
   Critere : aucun plantage d'ici la fin du niveau. Pas besoin de le provoquer.
 
 --- LA SUITE, DANS L'ORDRE ---
-1. EN TEST : ProjectY_dialogues1.slp (EXPORTEE ; = routines6 + conversations + 10 boutons d'alarme). Alarme et musique de fond VALIDEES ; conversations a ecouter. Details tout en bas (04:45 a 05:10).
+1. A EXPORTER PUIS TESTER : ProjectY_serrures1.slp (= dialogues1 + 5 portes verrouillees). Dans dialogues1 : alarme et musique de fond VALIDEES ; conversations a ecouter. Details tout en bas (04:45 a 05:15).
    Restent de ce lot : 4 ancres SCRT (liees a la mission), CheckGuardian (SCTI x3), direction des 164 points de tir, peut-etre "chair = CHxx".
 2. Serrures (objets 1206, 1208, 1220, 1222 verrouilles dans MoT).
 3. Mission : briefing, objectifs, equipement, script lua de MoT.
@@ -438,3 +438,9 @@ Repli si ca plante : ProjectY_portes3.slp (version validee).
   Musique de fond coldzone : se lance (journal + bande-son). Sous-titres de test coupes (Level.TestAlarme = false) ; les messages "Project Y : ..." restent dans dts3.log.
   Pas encore vus : depart par "a vu un corps", civil en panique, fin de la sirene apres 180 s, CONVERSATIONS (Hiei- les ecoutera en faisant le niveau entier), MS03 et MS05 qui suivent leur officier.
   Journal : 1 "Assertion failed ... VARIANT_TYPE_LUA_OBJECT" a l'evenement EssAttentionAlarm (donnee annexe d'un autre type ; on ne l'utilise pas ; Hotel.lua emploie le meme evenement) : sans effet vu.
+  Le garde crie "Alert! We have intruders!" en donnant l'alarme (entendu par Hiei-). Image du changelog : video a 0:59,5.
+- 01/01 05:15 : SERRURES (A EXPORTER, A TESTER) : ProjectY_serrures1.slp (source_slp\serrures.py), rien d'autre de change par rapport a dialogues1. CINQ portes et pas quatre : 1206 (-179,38,-457), 1220 (147,-32,-870), 1222 (268,3,-388) et 1227 (porte metal, 130,3,-240) a 0,25 ; 1208 (-139,38,-481) a 0,5.
+  Format AG : 1er octet du module Door |= 4, drapeau 0x20000000, flottant de difficulte ajoute juste apres les deux sons (module +4 octets), compare a une serrure officielle de Level04. Coffres SEF1/SEF2 pas faits (cles : avec la mission).
+  Le crochet est integre au joueur (propriete NoLockpick seulement sur Olga, OlgaDress et GermanBoyde) : rien a donner dans le lua. A verifier en jeu : les gens qui doivent passer ces 5 portes y arrivent-ils ?
+  GARDES ET CROCHETAGE : dans AG, crocheter = zone "#lockpick" du zones.shadvs du niveau (reaction Interrupt pour les gardes, Decamouflage pour les civils, et il faut etre VU). Notre niveau n'a pas de zones.shadvs : pas de reaction au crochetage, meme vu. A remettre avec le point 5.
+  Reste possible : le moteur signale a part "lockpicked door" quand la porte cede (rayons 50 / 100) ; effet pas verifie.

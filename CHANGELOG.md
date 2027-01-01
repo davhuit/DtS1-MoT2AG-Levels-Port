@@ -11,6 +11,11 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
 ## 2027-01-01: tour of the outfits, ladders and glass
 
+- **Locked doors (to be tested):** the doors that are locked in Moment of Truth are locked here too, with the same difficulty. There are five of them,
+  not four as we first counted: a metal door had been missed. Alekhine's Gun stores a lock almost like MoT does, with the difficulty in a different place.
+  The two safes will come with the mission, since they open with keys. Guards do not react to lockpicking yet: in Alekhine's Gun that
+  is part of each level's zone and outfit rules, which we are keeping for the end.
+
 - **Alarm buttons working (tested in game):** after a shot, the guard who was on alert waits a few seconds, walks to the button on the wall, presses it, and the siren starts.
   He even shouts "Alert! We have intruders!": that line was never heard in our tests before.
   As far as Liz Shaw and we know, nobody ever sounds an alarm in Alekhine's Gun. The code inherited from Moment of Truth turns out to be still there and
