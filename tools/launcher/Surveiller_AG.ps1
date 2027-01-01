@@ -16,7 +16,10 @@ try {
   # echelles : en lachant, le perso reculait de 7 u d'un coup et etait jete vers le bas (-30). Ici : recul 3, chute libre.
   $ech = @(
     @(0x2dac03, 'F2-0F-10-05-D8-16-AD-00', 'F2-0F-10-05-A8-66-AD-00'),
-    @(0x2dae74, 'F3-0F-10-0D-08-8C-AE-00', 'F3-0F-10-0D-E4-AD-AC-00'))
+    @(0x2dae74, 'F3-0F-10-0D-08-8C-AE-00', 'F3-0F-10-0D-E4-AD-AC-00'),
+    # descente : lachait a 10 u du bas ; descend maintenant les barreaux tant qu'il reste de la place
+    @(0x2dab1b, 'F2-0F-58-15-78-C4-AC-00', 'F2-0F-58-15-68-9B-AC-00'),
+    @(0x2daab5, 'F2-0F-10-0D-40-6B-B0-00', 'F2-0F-10-0D-A8-F6-AC-00'))
   $ok = $b.Length -eq 8531968
   foreach ($e in $ech) { if ($ok -and [BitConverter]::ToString($b, $e[0], 8) -ne $e[1]) { $ok = $false } }
   if ($ok) { foreach ($e in $ech) { $k = 0; foreach ($h in $e[2].Split('-')) { $b[$e[0] + $k] = [Convert]::ToByte($h, 16); $k++ } } }
