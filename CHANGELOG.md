@@ -11,7 +11,10 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
 ## 2027-01-01: tour of the outfits, ladders and glass
 
-- **Nobody talked at all in the next test, our mistake (fixed, to be tested):** the engine accepts 30 phrases at most in one list, and adding MoT's made it 35. We had also missed that
+- **Characters answer each other (seen in the game's console):** the two scientists near the cyclotron now follow each other: a line, its answer, then both of them laugh.
+  The officer and the scientist at the foot of the stairs, who do talk in MoT, still stay silent here. Voices also carry only 10 m, against more than 30 m in MoT: that explains part of the silence.
+
+- **Nobody talked at all in the next test, our mistake (fixed, see above):** the engine accepts 30 phrases at most in one list, and adding MoT's made it 35. We had also missed that
   Alekhine's Gun already has a few phrases of its own in there, mixed with the coughs. MoT's phrases now replace them instead of being added on top.
 
 - **People talking to themselves (first version, see above):** in MoT, staff who are alone also say a few words now and then ("perfect weather"). Alekhine's Gun has the same feature,

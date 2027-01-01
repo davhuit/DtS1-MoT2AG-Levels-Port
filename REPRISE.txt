@@ -493,3 +493,11 @@ Repli si ca plante : ProjectY_portes3.slp (version validee).
   Alekhine avait deja ses propres phrases (male_usa_casual_casual_02 a 14, d'ou les "alright") : celles de MoT les REMPLACENT maintenant (25 entrees, femmes 12). marmonnements.py corrige et verifie la limite. A TESTER, sans exporter.
   Partie lancee a 06:14:12, 2 s apres l'installation du nouveau mouchard : le mouchard en 0x57f8d5 n'est donc pas encore prouve en jeu.
   Hiei- pense que les gens se taisent parce qu'ils le REGARDENT : possible (les phrases demandent AttentionRelax = 1, c'est-a-dire un garde detendu), a comparer avec le joueur invisible.
+- 01/01 07:15 : partie 2027-01-01_06-22-38 (Hiei- INVISIBLE, captures de la console) : plus d'erreur "num < 31", mouchard en 0x57f8d5 PROUVE, REPONSES QUI S'ENCHAINENT (24 -> rires des deux ; 12 -> 13 -> rires ; 11 -> petite reponse). Tout vient de Scientist_20 et Scientist_21 (passerelle).
+  PORTEE : le moteur joue les voix jusqu'a 450 u du joueur (0xae1c80), donc le journal note jusqu'a 45 m ; on ne les entend qu'a 10 m (maxDistance 100 des sons py) ; sous-titres a 8 m. MoT : maxDistance 335, volume 67. A ELARGIR (pysoundsfx.shadvs, dialogues.py, marmonnements.py, Level.SousTitresDistance).
+  A FAIRE, DANS L'ORDRE :
+  1. American_Officer01 + Scientist_24 (pied de l'escalier du cyclotron) NE PARLENT PAS : Hiei- est reste A COTE D'EUX, aucune voix, et aucune ligne a leur nom. Dans MoT ils parlent. Piste : les 3 paires muettes ou non vues (Officer01+Scientist_24, AmericanOfficer03+Scientist13, Scientist06+MadamProjectY03) ont "Default point as speak point" = 1, alors que les 2 qui parlent ont "Use dynamic speak point" = 1. A lire : CanConference 0x60d190 / 0x611cf0. Changer la fiche demande un EXPORT.
+  2. Repliques manquantes dans une suite : 03 sans 04, 17 sans 18, 35 sans 33 ni 34. Soit hors de portee, soit refusees par HandleVoice (0x57ef80 : intervalle, voix deja en cours).
+  3. Aucun marmonnement (casual) vu dans la console pour l'instant.
+  4. Comparer invisible / visible (les gens qui regardent le joueur se taisent-ils ?).
+  5. Avertissement "Can't identify animation <@idle_anim>" : meme animation que les niveaux officiels, sans gravite connue.
