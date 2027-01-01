@@ -15,10 +15,15 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
   ![Airlock window: wavy glass, the shot, then a clear view once it is broken](docs/mot2ag/wavy-glass.jpg)
 
-- **Short ladders (to be tested):** climbing up is smooth at last. Going down, the end still looked like a jump. Reading the game's code: after
-  the first animation, Alekhine's Gun makes the player slide at 60 units per second. On a short ladder, what is left goes by in 0.06 seconds.
-  Our copy of the game now slides at 18 instead, on all ladders.
+- **Short ladders (cause found, not fixed yet):** near the top, the player still drops back a little. Frame by frame, the whole body snaps down in a
+  single frame. Alekhine's Gun starts every climb with an animation that already lifts the player by several units. On a ladder this short he is past the
+  arrival point before that animation ends, so the game pulls him back down to play the last one. The tall ladder leaves enough room, which is
+  why it looks fine. We also measured that nearly all of the official ladders checked have a rung every 3.7 units, while MoT's are 4.85 apart, so the hands do not
+  land on them. Going down: the game slides at 60 units per second, so the end of a short ladder went by in 0.06 seconds; our copy now
+  slides at 18 (to be tested).
 
+- **Work spots fixed (to be tested):** the first export of the routines only kept 1 work spot out of 88. Each spot ends with a small text we had
+  missed: the spare waypoint to use when the spot cannot be reached on foot, such as a chair. MoT has the same data, so it is now copied as well.
 - **Patrols and routines (to be tested):** MoT's own data for this mission is now read and converted.
   - 5 soldiers walk their original patrols, including the round on the walkway around the cyclotron.
   - 33 characters go from one work spot to the next: machines, radios, desks, railings, sweeping, smoking... with MoT's order and durations

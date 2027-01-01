@@ -28,6 +28,7 @@ def sol(p):
     w=min((w for w in W if abs(w['pos'][1]-p[1])<14),key=lambda w:math.hypot(w['pos'][0]-p[0],w['pos'][2]-p[2])); y=w['pos'][1]-.03
     return y if -.3<p[1]-y<2 else p[1]
 HORS=[]
+PTS={P('<I',r['z'])[::-1].decode('latin1') for r in wp_mot.lit(open('mot_PYAW.bin','rb').read())[0] if r['z']}
 def libre(p):
     return any(w['min'][0]<=p[0]<=w['max'][0] and w['min'][2]<=p[2]<=w['max'][2] and w['min'][1]-1<=p[1]<=w['max'][1] for w in W)
 def ancre(i,a):
@@ -43,8 +44,9 @@ def ancre(i,a):
         HORS.append((a['nom'],e[0],ok0,ok))
     p=t['pos']; g=a['groupes'][0] if a['groupes'] else 0
     k=tete(0x101,0x804,a['nom'],0x5B500000+i*0x200,31000+i,p,t['q'],(p[0]-6,p[1]-4,p[2]-6),(p[0]+6,p[1]+5.86,p[2]+6))
+    w=a['par'][1] if a['type']=='CAIR' else ''; assert not w or w in PTS,w   # point de secours (TeleportWaypoint), texte a la fin de la fiche
     pr=[(17,0xffffffff,0,'Animation Name',e[0]),(1,0xffffffff,0,'Use time',a['duree']),(2,0xffffffff,0,'Use Group',g)]
-    return P('<I',1)+k+b'\xff'*4+a['tag'][::-1]+b'CAIR'[::-1]+pnj.ecr(0x7fc0fce1,pr),(a['nom'],a['tag'],g,e[0],p)
+    return P('<I',1)+k+b'\xff'*4+a['tag'][::-1]+b'CAIR'[::-1]+pnj.ecr(0x7fc0fce1,pr)+P('<I',len(w)+1)+w.encode()+b'\0',(a['nom'],a['tag'],g,e[0],p)
 def chemins():
     b=open('chemins_mot.bin','rb').read(); n=L.u(b,0); pts=[struct.unpack_from('<3f',b,4+12*i) for i in range(n)]; p=4+12*n; R=[]
     for z in range(L.u(b,p)):
