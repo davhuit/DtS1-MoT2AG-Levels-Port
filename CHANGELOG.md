@@ -11,6 +11,9 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
 ## 2027-01-01: tour of the outfits, ladders and glass
 
+- **Sound mix, first pass (to be tested):** with every volume slider at 100%, the loudspeakers in the corridors covered the voices, and the background
+  music was a little loud too. The loudspeaker track is now at half its level and the background music goes from 0.5 to 0.35. Voices are unchanged.
+
 - **Conversations heard in game:** Hiei- caught bits of MoT's dialogue while walking through the level. Less than in MoT, where guards also
   comment on what the player does: that belongs to the outfit and zone rules, kept for the end. Seven minutes of play, no crash.
 
