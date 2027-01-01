@@ -7,11 +7,18 @@ Newest first. Still an experiment: nothing to download yet.
 All code and analysis are done by Claude (Anthropic's AI assistant). Hiei- had the idea and does all the testing
 in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
-![MoT's characters in Alekhine's Gun](docs/mot2ag/characters-ingame.jpg)
+![A guard sounds the alarm in Alekhine's Gun](docs/mot2ag/alarm-button.jpg)
 
 ## 2027-01-01: tour of the outfits, ladders and glass
 
-- **Alarm buttons, second test: still nothing, our mistake (fix to be tested):** the new code sat in a script function that Alekhine's Gun never calls by itself.
+- **Alarm buttons working (tested in game):** after a shot, the guard who was on alert waits a few seconds, walks to the button on the wall, presses it, and the siren starts.
+  As far as Liz Shaw and we know, nobody ever sounds an alarm in Alekhine's Gun. The code inherited from Moment of Truth turns out to be still there and
+  still working: it only needed something to start it. Our level script now does.
+  MoT's background music also starts in the level, on top of the loudspeaker music that was already there.
+
+  ![A guard at the alarm button; the siren has just started](docs/mot2ag/alarm-button.jpg)
+
+- **Alarm buttons, second test: still nothing, our mistake (fixed, see above):** the new code sat in a script function that Alekhine's Gun never calls by itself.
   The official levels call it from their own start and load functions; ours did not. MoT's music was set up in that same function: in every game log we kept,
   it never starts in the level either. Both should now work.
 

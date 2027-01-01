@@ -8,7 +8,7 @@
   Critere : aucun plantage d'ici la fin du niveau. Pas besoin de le provoquer.
 
 --- LA SUITE, DANS L'ORDRE ---
-1. EN TEST : ProjectY_dialogues1.slp (A EXPORTER ; = routines6 + conversations + 10 boutons d'alarme), details tout en bas (04:45).
+1. EN TEST : ProjectY_dialogues1.slp (EXPORTEE ; = routines6 + conversations + 10 boutons d'alarme). Alarme et musique de fond VALIDEES ; conversations a ecouter. Details tout en bas (04:45 a 05:10).
    Restent de ce lot : 4 ancres SCRT (liees a la mission), CheckGuardian (SCTI x3), direction des 164 points de tir, peut-etre "chair = CHxx".
 2. Serrures (objets 1206, 1208, 1220, 1222 verrouilles dans MoT).
 3. Mission : briefing, objectifs, equipement, script lua de MoT.
@@ -433,3 +433,8 @@ Repli si ca plante : ProjectY_portes3.slp (version validee).
 - 01/01 05:00 : video 2027-01-01_04-47-40 : aucun sous-titre, aucune alarme. CAUSE : le moteur d'AG n'appelle JAMAIS Level.OnFinishLoad ; les niveaux officiels l'appellent eux-memes a la fin de OnInitialize et de OnLoad, pas le notre. Donc ni la surveillance des corps, NI LA MUSIQUE DE MOT
   (aucun StartMusic du niveau dans les journaux gardes, alors qu'elle etait notee validee le 31/12) ne demarraient. CORRIGE, A TESTER (SANS exporter). Le sous-titre "[test alarme] surveillance en marche" doit apparaitre 3 s apres le depart ; dts3.log doit dire StartMusic : Sounds\Music\coldzone.ogg.
   Liz Shaw (04:45) : dans AG personne ne sonne l'alarme, "alert jobs won't work". Si TASK_CALL_ALERT ne marche pas : plan B = ancre normale avec animation (ANFN + Custom_PressButtonLift), fonction Lua qui lance la sirene.
+  MUSIQUE, precision : ce que Hiei- entendait et a valide (air jazzy) = les 22 haut-parleurs "rupormuz" (Fon\muz8_eng_loop.wav), identiques a MoT. La musique de fond coldzone.ogg, elle, est bien dans MoT-Modele.mp4 (correlation 0,93) mais absente de ses videos d'AG (0,10) : elle doit s'AJOUTER maintenant.
+- 01/01 05:10 : video 2027-01-01_04-54-48 : ALARME VALIDEE EN JEU ("bien joue"). Garde en alerte apres un tir -> 12 s -> "va au bouton : true" -> bouton enfonce 6 s plus tard -> sirene. TASK_CALL_ALERT et les ancres ALPT MARCHENT donc dans AG, il manquait seulement de quoi les lancer (plan B inutile).
+  Musique de fond coldzone : se lance (journal + bande-son). Sous-titres de test coupes (Level.TestAlarme = false) ; les messages "Project Y : ..." restent dans dts3.log.
+  Pas encore vus : depart par "a vu un corps", civil en panique, fin de la sirene apres 180 s, CONVERSATIONS (Hiei- les ecoutera en faisant le niveau entier), MS03 et MS05 qui suivent leur officier.
+  Journal : 1 "Assertion failed ... VARIANT_TYPE_LUA_OBJECT" a l'evenement EssAttentionAlarm (donnee annexe d'un autre type ; on ne l'utilise pas ; Hotel.lua emploie le meme evenement) : sans effet vu.
