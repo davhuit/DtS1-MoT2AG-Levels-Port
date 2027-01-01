@@ -11,11 +11,16 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
 ## 2027-01-01: tour of the outfits, ladders and glass
 
+- **Why nobody really talks (to be tested):** in game we only hear short bits like "alright", never a whole conversation. In Alekhine's Gun soldiers are only
+  allowed to talk with other soldiers; in MoT they also talk with the staff. Half of this level's pairs are an officer and a scientist, so they were
+  probably kept silent. Our copy of the AI settings now allows both, as in MoT.
+- **Locked door picked in game**, phones heard at their new level, and the background music lowered by another 25%.
+
 - **Caught while lockpicking:** a guard saw Hiei- at the locked door and attacked. We had not added anything for this: Alekhine's Gun reports
   a picked lock as a suspicious act by itself, to anyone close enough. So lockpicking already has to be done without a witness, as in MoT.
 
 - **Sound mix, first pass (to be tested):** with every volume slider at 100%, the loudspeakers in the corridors covered the voices, and the background
-  music was a little loud too. The loudspeaker track and the ringing phones are now at half their level and the background music too (0.5 to 0.25). Voices are unchanged.
+  music was a little loud too. The loudspeaker track and the ringing phones are now at half their level and the background music too (0.5 to 0.25, then 0.19). Voices are unchanged.
 
 - **Conversations heard in game:** Hiei- caught bits of MoT's dialogue while walking through the level. Less than in MoT, where guards also
   comment on what the player does: that belongs to the outfit and zone rules, kept for the end. Seven minutes of play, no crash.
