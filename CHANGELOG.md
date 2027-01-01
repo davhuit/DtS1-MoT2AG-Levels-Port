@@ -11,7 +11,11 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
 ## 2027-01-01: tour of the outfits, ladders and glass
 
-- **Alarm buttons, first test: nobody presses them (fix to be tested):** a guard finds the body of his colleague, says "He's dead", stares at it for
+- **Alarm buttons, second test: still nothing, our mistake (fix to be tested):** the new code sat in a script function that Alekhine's Gun never calls by itself.
+  The official levels call it from their own start and load functions; ours did not. MoT's music was set up in that same function: in every game log we kept,
+  it never starts in the level either. Both should now work.
+
+- **Alarm buttons, first test: nobody presses them (not enough, see above):** a guard finds the body of his colleague, says "He's dead", stares at it for
   20 seconds and walks back to his post. Our rule waited for him to kneel and examine the body, and he never did. The level script now uses the game's own "has seen a body" and
   "is on alert" events to send one witness to the nearest button. No crash, and the new voices and lines load without error, but the test stayed in
   a corridor where nobody talks.
