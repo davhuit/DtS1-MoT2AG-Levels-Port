@@ -7,7 +7,7 @@ for w in os.listdir(V):
     m=re.match(r'(\d\d)_([HF])_(.+)\.wav$',w)
     if m: num[(m.group(2),m.group(3))]=int(m.group(1))
 txt={}; cur=None
-for l in open(V+'/transcription.txt',encoding='utf-8-sig').read().splitlines():
+for l in sum([open(V+'/'+q,encoding='utf-8-sig').read().splitlines() for q in('transcription.txt','transcription_2.txt') if os.path.exists(V+'/'+q)],[]):
     m=re.match(r'(\d\d)_[HF]_\S+\.wav',l)
     if m: cur=int(m.group(1))
     m=re.match(r'\s*%s\s*:\s*(.*\S)'%LANG,l)

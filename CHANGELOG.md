@@ -11,6 +11,10 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
 ## 2027-01-01: tour of the outfits, ladders and glass
 
+- **People talking to themselves (to be tested):** in MoT, staff who are alone also say a few words now and then ("perfect weather"). Alekhine's Gun has the same feature,
+  and it was already on for most of our characters, but its list only holds coughs, sighs and whistles. MoT's 18 American phrases were added to our copy, and they get placeholder subtitles too.
+  Every voice we add is now caught at one single place in the game, whether it is part of a conversation or not.
+
 - **Characters should now answer each other (to be tested):** found why a line was never followed by its answer. MoT calls the links between two lines "Dest",
   Alekhine's Gun only reads links called "Transition". We had kept MoT's name, so all 157 links were silently ignored and every line started a new subject.
 
