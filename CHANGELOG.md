@@ -13,7 +13,12 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
 - **First step towards routines (to be tested):** the game's log said that all 72 characters stood in an "unreachable place". Our level had
   no waypoints, the network of points that tells the AI where it can walk. MoT's own network for this mission is now fully read and
-  converted: 1808 points and 7170 links, with nothing invented. Characters still have no patrols; that comes next.
+  converted: 1808 points and 7170 links, with nothing invented. The editor loads and exports them without any error. Characters still have no patrols; that comes next.
+
+  ![MoT's waypoints (pink) and their links in the level editor](docs/mot2ag/waypoints-editor.jpg)
+
+- **The mirror that did not break (fixed, to be tested):** the solid part of its frame sat slightly in front of the glass, so the bullet could
+  hit the frame first. That invisible surface is now behind the glass.
 
 - **Inner ladder, second try (to be tested):** the invisible wall below did not help. The real cause: when the player lets go of a ladder,
   Alekhine's Gun moves him 7 units backwards. Here the railing is only 8 units behind him, so he ended up inside it and could not move.
