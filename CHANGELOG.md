@@ -16,6 +16,7 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
   did appear in game, but floating in front of her hand and the wrong way round: the original model is built along the wrong axis, which is
   probably why it was switched off. We measured its position on ten frames of the test video, then made our own turned copy of the model. The
   handle is now in her hand and the bristles brush the floor. The original game files are not changed.
+  If she is killed while sweeping, the broom falls and lies flat on the floor next to her.
 
   ![The classroom is swept for real now](docs/mot2ag/broom.jpg)
 
