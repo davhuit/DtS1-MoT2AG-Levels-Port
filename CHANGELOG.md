@@ -13,10 +13,13 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
 **Where we are:** everything planned for Project Y is now in the level, from the briefing to the exit. This is a candidate version: most of this evening's work has been exported, but not played yet.
 
+- **Some people are quicker than others (to be tested):** Alekhine's Gun has a speed setting for each type of character, and its own targets use it. The more outfits somebody sees through, the faster he now recognises the player: about 6.5, 5 or 4 seconds according to the code, instead of 10 for everybody.
+  This is hard on purpose: it will be lowered after the first tests if needed.
+
 - **Disguises are worth something again (to be tested):** we had misread a setting of Moment of Truth. We took the "disguise level" of each character for how suspicious he is. It actually says which outfits he can see through: nobody, scientists only, scientists and soldiers, or everybody.
   Until now, anyone suspicious saw through all three outfits. Out of 72 characters, 17 still recognise the player as a scientist, but only 8 as a soldier and 5 as an officer (42, 30 and 10 during the alarm).
 
-- **Not copied on purpose:** in Moment of Truth, people see through the disguise so fast that Hiei- finds the level unplayable. The level keeps the speed of Alekhine's Gun.
+- **Not copied on purpose:** in Moment of Truth, people see through the disguise so fast that Hiei- finds the level unplayable. The level uses the speeds of Alekhine's Gun.
 
 - **First short test without cheats (6 minutes, no crash):** the first guard does his job. When the player opens a door reserved for officers, he raises his hand, the message appears, and the player has to step back.
   The scientist outfit held for the whole walk, with no alarm. The French subtitles fit on two lines. Saving during the mission went through; loading that save has not been tried yet.

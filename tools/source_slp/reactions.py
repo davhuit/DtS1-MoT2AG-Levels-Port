@@ -14,6 +14,8 @@ NOMS={'AS06':'AmericanSoldier06'}   # MoT donne AS06 a trois soldats ; seul celu
 BASE={'Actor\\Ranger':SOL,'Actor\\MajorUS':OFF,'Actor\\Scientist':SCI,'Actor\\LieutenantFemale':'Woman'}
 def vues(d,a):   # tenues reconnues (tout le temps, pendant l'alarme)
     return TENUES[:d],TENUES[:d if a==0 else a-1]
+VITESSE={1:2.,2:4.,3:8.}   # niveau 0 a 3 -> DecamouflageTimeCoeff : plus c'est grand, plus on est reconnu vite (1 : 10 s, 2 : 6,5 s, 4 : 4,8 s, 8 : 3,9 s). Choix de Hiei- le 01/01 : commencer dur, baisser ensuite
+def niveau(d,a): return max(d,a-1)   # le plus haut des deux, sans ou avec l'alarme
 def roles():
     R={}
     for r in pnj_mot.mot(open('enty_mot.bin','rb').read()):
@@ -71,7 +73,7 @@ def fichier(F,S):
                 if k in('KnowPlayer','Guard','ScoreCivilian'): i=lambda k,v,t=v[0][0]:(k,[(t,v)])
     Z=[b('Zone','global'),b('Zone','global:know',[i('KnowPlayer',1)]),b('Zone','#body'),b('Zone','#lockpick'),b('Zone','alarm')]+[b('Zone','stop_'+g) for g in BARRE]
     fo=[b('Form',t,([i('ScoreCivilian',1)] if t==SCI else [i('Guard',1)] if t==SOL else [])) for t in TENUES]
-    fo+=[b('Form',f,[i('ScoreCivilian',1)] if v[0] in(SCI,'Woman') else [i('Guard',1)] if v[0]==SOL else []) for f,v in sorted(F.items()) if f not in TENUES]
+    fo+=[b('Form',f,([('DecamouflageTimeCoeff',[(1,VITESSE[niveau(v[1],v[2])])])] if niveau(v[1],v[2])>0 else [])+([i('ScoreCivilian',1)] if v[0] in(SCI,'Woman') else [i('Guard',1)] if v[0]==SOL else [])) for f,v in sorted(F.items()) if f not in TENUES]
     re=[]; r=lambda f,t,z,x:re.append(b('Reaction','',[s('ActorForm',f),s('PlayerForm',t),s('PlayerZone',z),s('Reaction',x)]))
     for f,(base,d,a,g) in sorted(F.items()):
         arme=base in(SOL,OFF)
