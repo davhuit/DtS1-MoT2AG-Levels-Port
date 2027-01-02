@@ -20,7 +20,7 @@ T={'PLCN':'LOS ALAMOS LABORATORY','PLCD':'12/6/1944','MSPY':'PROJECT Y','MP00':'
 'TSK4':'LEAVE THE BUILDING','TS4S':plie(txt('leave_task.txt')),'TS4L':nl(txt('leave_task.txt')),
 'PHOT':'TAKE A PHOTO','DOCS':'GET DOCUMENTS','SMKS':'FAKE A FAILURE','CRAL':'ALARM SIGNAL','CLLA':'CALL OFFICER',
 'KLAB':'KEY TO THE SAFE IN THE LABORATORY','KKAB':"KEY TO THE SAFE IN THE COLONEL'S OFFICE",
-'FMAD':'The drawing has been photographed','PHLP':'LB / RB: make the red circle fade away. Then A: take the photo.','NKEY':'You have no key to unlock the safe.',
+'FMAD':'The drawing has been photographed','PHLP':'A: take the photo.','NKEY':'You have no key to unlock the safe.',
 'FCOL':'Colonel Scott Baker has been killed','FPRO':'Professor Charles Brown has been killed',
 'KILS':'You have killed too many soldiers.','KILC':'You have killed too many scientists.','KILO':'You have killed too many officers.','KILN':'more left before the guards discover it and raise alarm.',
 'ALRM':'The alarm has been raised. Guards are on high alert.','ALTM':'left before all exits from the building are locked','ALTS':'seconds left','ALFA':'All exits from the building have been blocked','ALFI':'Guards are standing down.',

@@ -124,6 +124,10 @@ try {
   foreach ($e in $sst) { if ($oks -and [BitConverter]::ToString($b, $e[0], $e[1].Length / 2).Replace('-', '').ToLower() -ne $e[1]) { $oks = $false } }
   if ($oks) { foreach ($e in $sst) { $h = Hexa $e[2]; [Array]::Copy($h, 0, $b, $e[0], $h.Length) } }
   Note ('Sous-titres sur deux lignes : ' + $oks)
+  # photos : la nettete de depart est tiree au hasard ; ici elle est deja bonne (0), donc pas de cercle rouge : on vise, A, et c'est pris
+  $okp = $ok -and ([BitConverter]::ToString($b, 0x3602bd, 12).Replace('-', '').ToLower() -eq 'f20f5ac1f30f1187b8010000')
+  if ($okp) { $h = Hexa '0f57c090'; [Array]::Copy($h, 0, $b, 0x3602bd, $h.Length) }
+  Note ('Photos deja nettes : ' + $okp)
   [IO.File]::WriteAllBytes($exe, $b)
   $relu = [IO.File]::ReadAllBytes($exe)
   Note ('4 Go autorises : ' + (($relu[$c] -band 0x20) -ne 0))

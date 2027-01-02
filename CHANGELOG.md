@@ -13,7 +13,7 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
 **Project Y can be played from the first corridor to the score screen.** Hiei- finished it in 15 minutes 26, with the invisible and silent cheats: no crash, no alarm, rank "Professional".
 
-- **One press for a photo (to be tested):** the four photos worked, but the picture never looked blurred while focusing, so LB / RB seemed to do nothing and only a red circle changed. The focus game of Alekhine's Gun is gone: as in Moment of Truth, one press takes the photo.
+- **One press for a photo (to be tested):** the four photos worked, but the picture never looked blurred while focusing, so LB / RB seemed to do nothing and only a red circle changed. The camera now opens with the focus already right: aim at the drawing, press A, done. A first try without the viewfinder worked too, but seeing the drawing is nicer, as in Moment of Truth.
 
 - **No key, no safe (tested):** in front of a safe without its key, the message of the original game shows up, for the colonel's safe and for the one of the laboratory.
 
