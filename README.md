@@ -10,7 +10,6 @@ Project Y. Once something has been seen working, it leaves this list and goes to
 **Menu**
 - Without AG_CrashFix
 - Other weapons chosen in the briefing are really there in the mission
-- The names in the other languages
 
 **Mission**
 - 2 diversions: failure signal, call for the officer

@@ -30,7 +30,10 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
   ![Weapons and orders: the briefing of Alekhine's Gun with Project Y](docs/mot2ag/bonus-briefing.jpg)
 
-- **Mission names in 7 languages (French tested):** the list shows "DtS1 Level 7 - Project Y", "DtS1 Niveau 7 - Projet Y", "DtS1 Уровень 7 - Проект Y"... depending on the language of the game.
+- **Mission names in 7 languages (tested):** the list shows "DtS1 Level 7 - Project Y", "DtS1 Niveau 7 - Projet Y", "DtS1 Уровень 7 - Проект Y"... depending on the language of the game. Hiei- went through all seven in the game: accents and Cyrillic letters are right, and the longest name still fits.
+
+  ![The menu line and the mission name in the languages of the game](docs/mot2ag/bonus-languages.jpg)
+
 - **A "BONUS MISSIONS" line in the main menu (tested):** until now the launcher went straight into Project Y. Hiei- asked for a real entry in the menu of the game, between "Load game" and "Game statistics". It opens a list of our missions in the same page, with the same font and the same controls; only Project Y is in it for now. Choosing a mission goes on like in the game: difficulty, film, briefing with the weapons, mission. The 11 missions of Alekhine's Gun and the way they are unlocked are not touched. Going back from the list works, and the other lines of the menu still open the right page. The name is temporary, and written for the 7 languages.
 
   ![The new line, the list, the difficulty, the film](docs/mot2ag/bonus-menu.jpg)
