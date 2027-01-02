@@ -13,7 +13,7 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
 **Project Y can be played from the first corridor to the score screen.** Hiei- finished it in 15 minutes 26, with the invisible and silent cheats: no crash, no alarm, rank "Professional".
 
-- **The help for the photos is clearer:** the four photos work, but the picture never looks blurred while focusing, so LB / RB seemed to do nothing. The red circle is the only sign. The message now says so, in the seven languages. The missing blur has been looked for, not found yet.
+- **One press for a photo (to be tested):** the four photos worked, but the picture never looked blurred while focusing, so LB / RB seemed to do nothing and only a red circle changed. The focus game of Alekhine's Gun is gone: as in Moment of Truth, one press takes the photo.
 
 - **A scientist checks on a sleeping colonel (seen in game):** he found the body, leaned over it, and went back to work without raising the alarm. This behaviour comes from Alekhine's Gun.
 
@@ -706,8 +706,8 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
 ## Still to do
 
-- Play the mission without cheats, and find why the picture is not blurred during the photos.
+- Play the mission without cheats.
 - Have the German, Italian, Spanish, Portuguese and Russian texts proofread by players.
-- A simple way to install the level, and the briefing with the choice of weapons.
+- A menu in the game to load the ported missions, and the briefing with the choice of weapons.
 - The other missions of Moment of Truth.
 - Drivable vehicles do not exist in Alekhine's Gun, so missions that need them would have to be reworked.

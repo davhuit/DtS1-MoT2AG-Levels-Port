@@ -387,19 +387,15 @@ function Level.OnTestActionTrigger( actionId, actor )
 end
 
 -------------------------------- photos --------------------------------
+-- Un appui suffit, comme dans MoT (decision de Hiei-). Le mini-jeu de nettete d'Alekhine (Level.StartFotoCameraGame) ne montrait aucun flou chez nous.
 function Level.PrendrePhoto( n )
-	if ( Level.FotoMade[n] == true ) then
+	if ( Level.FotoMade[n] == true or Level.PhotoEnCours != 0 ) then
 		return;
 	end;
-	local v = Level.PhotoVues[n];
-	if ( Level.StartFotoCameraGame( v[1], v[2], v[3], v[4], v[5], v[6], 1 ) == true ) then
-		Level.PhotoEnCours = n;
-		print( "Project Y : camera open " .. n );
-		-- mini-jeu du moteur : LB / RB reglent la nettete, le rond n'est plus rouge quand c'est bon
-		Level.SetSubtitle( Level.GetMissionText( 'PHLP' ), 10.0 );
-		Level.StartPlayerCustomAnim( "Custom_Binocular", true, 'FOTO', false );
-		AI.Invoke( "Level.StopPlayerCustomAnim(false)", 0.2 );
-	end;
+	Level.PhotoEnCours = n;
+	Level.StartPlayerCustomAnim( "Custom_Binocular", true, 'FOTO', false );
+	AI.Invoke( "Level.PhotoPrise( " .. tostring( n ) .. " )", 1.2 );
+	AI.Invoke( "Level.StopPlayerCustomAnim(false)", 1.6 );
 end
 
 function Level.OnAction_FOT1() Level.PrendrePhoto( 1 ); end
@@ -407,38 +403,21 @@ function Level.OnAction_FOT2() Level.PrendrePhoto( 2 ); end
 function Level.OnAction_FOT3() Level.PrendrePhoto( 3 ); end
 function Level.OnAction_FOT4() Level.PrendrePhoto( 4 ); end
 
-function Level.OnFotoCameraGame( finished )
-	local n = Level.PhotoEnCours;
-	if ( n == 0 ) then
+function Level.PhotoPrise( n )
+	Level.PhotoEnCours = 0;
+	if ( Level.FotoMade[n] == true or Level.IsMissionFailed() == true ) then
 		return;
 	end;
-	if ( finished == false ) then
-		Level.PhotoEnCours = 0;
-		Level.FotoMade[n] = true;
-		print( "Project Y : photo taken " .. n );
-		Level.StartFotoCameraGame( false );
-		Level.EnableMapMark( 'FOT' .. tostring( n ), false );
-		AI.StartDecamouflage( 50.0, 150.0, 3.0, true );
-		AI.Invoke( "AI.StopDecamouflage()", 1.0 );
-		if ( Level.FotoMade[1] == true and Level.FotoMade[2] == true and Level.FotoMade[3] == true and Level.FotoMade[4] == true ) then
-			AI.Invoke( "Level.OnCompleteMissionTask('FOTO')", 0.5 );
-		else
-			AI.Invoke( "Level.DireMission('FMAD')", 0.5 );
-		end;
+	Level.FotoMade[n] = true;
+	print( "Project Y : photo taken " .. n );
+	Level.PlayMenuSound( "task_complete" ); -- le declic de l'appareil (photofilming2.wav)
+	Level.EnableMapMark( 'FOT' .. tostring( n ), false );
+	AI.StartDecamouflage( 50.0, 150.0, 3.0, true );
+	AI.Invoke( "AI.StopDecamouflage()", 1.0 );
+	if ( Level.FotoMade[1] == true and Level.FotoMade[2] == true and Level.FotoMade[3] == true and Level.FotoMade[4] == true ) then
+		AI.Invoke( "Level.OnCompleteMissionTask('FOTO')", 0.5 );
 	else
-		-- camera closed, no photo : on repropose l'action
-		Level.PhotoEnCours = 0;
-		print( "Project Y : camera closed, no photo" );
-		local joueur = Entity.GetNode( Level.GetPlayer() );
-		if ( n == 1 ) then
-			FotoTrigger_1.OnEnterArea( FotoTrigger_1, joueur );
-		elseif ( n == 2 ) then
-			FotoTrigger_02.OnEnterArea( FotoTrigger_02, joueur );
-		elseif ( n == 3 ) then
-			FotoTrigger_03.OnEnterArea( FotoTrigger_03, joueur );
-		else
-			FotoTrigger_04.OnEnterArea( FotoTrigger_04, joueur );
-		end;
+		AI.Invoke( "Level.DireMission('FMAD')", 0.5 );
 	end;
 end
 

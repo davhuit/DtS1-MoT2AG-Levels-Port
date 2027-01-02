@@ -9,6 +9,7 @@ Port of Death to Spies 1 and Death to Spies: Moment of Truth levels to Alekhine'
 Project Y. Once something has been seen working, it leaves this list and goes to `CHANGELOG.md`.
 
 **Mission**
+- Photos taken with one press
 - Message in front of a safe without its key
 - 2 diversions: failure signal, call for the officer
 - The whole mission without cheats
