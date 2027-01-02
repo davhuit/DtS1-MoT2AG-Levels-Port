@@ -25,7 +25,6 @@ Project Y. Once something has been seen working, it leaves this list and goes to
 - End of the alarm countdown: exits locked, mission lost
 - Saving and loading during the alarm
 - Disguise of an officer
-- Lights after loading a saved game in a game just started
 
 **Characters and subtitles**
 - The scientist who works at the electrical panel, near the officer
