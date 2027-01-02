@@ -21,10 +21,11 @@ Project Y. Once something has been seen working, it leaves this list and goes to
 
 **Guards and alarm**
 - A guard interrupts the player who picks a lock
-- The last 4 guards who keep a door with their back to it
+- The last 3 guards who keep a door with their back to it
 - End of the alarm countdown: exits locked, mission lost
 - Saving and loading during the alarm
-- Disguises of a soldier and of an officer
+- Disguise of an officer
+- Lights after loading a saved game in a game just started
 
 **Characters and subtitles**
 - The scientist who works at the electrical panel, near the officer
