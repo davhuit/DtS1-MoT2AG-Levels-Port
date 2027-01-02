@@ -17,6 +17,8 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
   ![Taking a photo: the action, the drawing in the viewfinder, the message](docs/mot2ag/photo-one-press.jpg)
 
+- **The loading picture of the original (to be tested):** Alekhine's Gun still looks for one picture per mission while loading, although none of its own missions has any. Project Y now has the one of Moment of Truth, whole, with its title.
+
 - **A pitch-black corner in the colonel's office (fix to be tested):** next to the safe, the walls were completely black, while the original game only has a light shadow there. Our light maps leave out the light of the ceiling lamp, because the game adds it itself; but behind the furniture that light never arrives, so nothing was left. The shadows of this room now keep some light of their own.
 
   ![The corner next to the safe: Moment of Truth on the left, our level before the fix on the right](docs/mot2ag/office-black-corner.jpg)
