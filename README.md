@@ -2,7 +2,36 @@
 Port of Death to Spies 1 and Death to Spies: Moment of Truth levels to Alekhine's Gun.
 
 
-**Status (2027-01-01):** the first mission, Project Y from Moment of Truth, is complete in a candidate version: level, 72 characters, conversations, objectives, alarm, guards reacting to outfits, texts in the 7 languages of the game. It still has to be played from start to end. Nothing to download yet.
+**Status (2027-01-02):** the first mission, Project Y from Moment of Truth, is complete in a candidate version: level, 72 characters, conversations, objectives, alarm, guards reacting to outfits, texts in the 7 languages of the game. It still has to be played from start to end. Nothing to download yet.
+
+## Still to be tested in game
+
+Project Y, ticked as soon as it has been seen working.
+
+**Mission**
+- [ ] The 4 photos of the drawings
+- [ ] Message in front of a safe without its key
+- [ ] Key of the professor and safe of the laboratory
+- [ ] Key of the colonel and safe of his office
+- [ ] The 3 diversions: smoke, failure signal, call for the officer
+- [ ] Exit, score screen and return to the menu
+
+**Guards and alarm**
+- [ ] A guard interrupts the player who picks a lock
+- [ ] The last 4 guards who keep a door with their back to it
+- [ ] End of the alarm countdown: exits locked, mission lost
+- [ ] Saving and loading during the alarm
+- [ ] Disguises of a soldier and of an officer
+
+**Characters and subtitles**
+- [ ] The scientist who works at the electrical panel, near the officer
+- [ ] The officer upstairs and his round of three guards
+- [ ] The two guards who follow their officer
+- [ ] The scientist whose hand went inside a cabinet
+- [ ] A laugh no longer replaces the sentence being spoken
+
+**Translations**
+- [ ] German, Italian, Spanish, Portuguese and Russian proofread by players
 
 ## Contents
 
