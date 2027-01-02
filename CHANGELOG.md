@@ -15,6 +15,10 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
 - **One press for a photo (to be tested):** the four photos worked, but the picture never looked blurred while focusing, so LB / RB seemed to do nothing and only a red circle changed. The focus game of Alekhine's Gun is gone: as in Moment of Truth, one press takes the photo.
 
+- **No key, no safe (tested):** in front of a safe without its key, the message of the original game shows up, for the colonel's safe and for the one of the laboratory.
+
+  ![You have no key to unlock the safe: the colonel's office and the laboratory](docs/mot2ag/mission-no-key.jpg)
+
 - **A scientist checks on a sleeping colonel (seen in game):** he found the body, leaned over it, and went back to work without raising the alarm. This behaviour comes from Alekhine's Gun.
 
 - **The four photos, the two keys and the two safes (tested):** the colonel and the professor are put to sleep with chloroform, their keys open the safes, and the documents are inside.

@@ -10,7 +10,6 @@ Project Y. Once something has been seen working, it leaves this list and goes to
 
 **Mission**
 - Photos taken with one press
-- Message in front of a safe without its key
 - 2 diversions: failure signal, call for the officer
 - The whole mission without cheats
 
