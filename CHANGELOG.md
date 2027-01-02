@@ -11,7 +11,7 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
 ## 2027-01-01, evening: the whole mission
 
-**Where we are:** everything planned for Project Y is now in the level, from the briefing to the exit. This is a candidate version: most of this evening's work has been exported, but not played yet.
+**Where we are:** everything planned for Project Y is now in the level, from the briefing to the exit. This is a candidate version. Guards, disguises, alarm, map and subtitles have been seen in game. Still to be played: the photos, the safes, the diversions and the exit.
 
 - **The scientist who bumped into the officer (fix to be tested):** he brushed past the officer talking at the foot of the stairs, stopped two metres away from the electrical panel and turned knobs in thin air. He now walks along the wall, twice as far from the officer, and works right in front of the panel.
 
@@ -36,17 +36,17 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
   ![The professor hides after recognising the player](docs/mot2ag/professor-hides.jpg)
 
-- **Guards with their back to the door (fix to be tested):** the guard of the cyclotron room still let a scientist walk past. He stands with his back to the room he protects, so he never saw anyone enter it. Seven guards now also watch a small area in front of their door.
+- **Guards with their back to the door (tested on three guards out of seven):** the guard of the cyclotron room still let a scientist walk past. He stands with his back to the room he protects, so he never saw anyone enter it. Seven guards now also watch a small area in front of their door.
 
 - **A guard who gives up (fixed, tested):** Hiei- ignored the guard and walked into the office reserved for officers. The guard followed him, waved his arms, then went back to his post and left him there. In Moment of Truth, the same walk ends with the player being shot after about 8 seconds.
   The forbidden zone only covered the entrance of the room. For the eight guards, it now covers the room behind them, so staying inside should have consequences.
 
   ![The same office: Moment of Truth on the left, Alekhine's Gun on the right](docs/mot2ag/guard-office.jpg)
 
-- **Some people are quicker than others (to be tested):** Alekhine's Gun has a speed setting for each type of character, and its own targets use it. The more outfits somebody sees through, the faster he now recognises the player: about 6.5, 5 or 4 seconds according to the code, instead of 10 for everybody.
+- **Some people are quicker than others (tested):** Alekhine's Gun has a speed setting for each type of character, and its own targets use it. The more outfits somebody sees through, the faster he now recognises the player: about 6.5, 5 or 4 seconds according to the code, instead of 10 for everybody.
   This is hard on purpose: it will be lowered after the first tests if needed.
 
-- **Disguises are worth something again (to be tested):** we had misread a setting of Moment of Truth. We took the "disguise level" of each character for how suspicious he is. It actually says which outfits he can see through: nobody, scientists only, scientists and soldiers, or everybody.
+- **Disguises are worth something again (tested):** we had misread a setting of Moment of Truth. We took the "disguise level" of each character for how suspicious he is. It actually says which outfits he can see through: nobody, scientists only, scientists and soldiers, or everybody.
   Until now, anyone suspicious saw through all three outfits. Out of 72 characters, 17 still recognise the player as a scientist, but only 8 as a soldier and 5 as an officer (42, 30 and 10 during the alarm).
 
 - **Not copied on purpose:** in Moment of Truth, people see through the disguise so fast that Hiei- finds the level unplayable. The level uses the speeds of Alekhine's Gun.
@@ -56,7 +56,7 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
   ![A guard stops the player in front of a room for officers only](docs/mot2ag/guard-stop.jpg)
 
   The scientist outfit held for the whole walk, with no alarm. The French subtitles fit on two lines. Saving during the mission went through; loading that save has not been tried yet.
-  Still to be tested: the photos, the safes, the diversions, the full alarm and the exit.
+  Still to be tested: the photos, the safes, the diversions, the end of the alarm countdown and the exit.
 
 - **The map opens on the whole floor (tested):** the four floors now fit in the frame.
 
@@ -68,30 +68,30 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 - **Doors confirmed:** Hiei- no longer gets stuck in the doors of Project Y since the player has the width of Moment of Truth.
 
 
-- **The whole mission in the seven languages of the game (to be tested):** briefing, objectives, map, messages and conversations now exist in English, French, German, Italian, Spanish, Portuguese and Russian. The German, Italian, Spanish, Portuguese and Russian texts are first versions: they still have to be checked by people who speak the languages.
+- **The whole mission in the seven languages of the game (tested, translations to be proofread):** briefing, objectives, map, messages and conversations now exist in English, French, German, Italian, Spanish, Portuguese and Russian. The German, Italian, Spanish, Portuguese and Russian texts are first versions: they still have to be checked by people who speak the languages.
 
-- **Guards react to your outfit (to be tested):** as in Moment of Truth, eight guards now block a passage and tell you who is allowed: officers only, no scientists, or no soldiers. Some people can also see through your disguise: a few of them all the time, many more once the alarm is raised.
+- **Guards react to your outfit (tested, a few guards still to check):** as in Moment of Truth, eight guards now block a passage and tell you who is allowed: officers only, no scientists, or no soldiers. Some people can also see through your disguise: a few of them all the time, many more once the alarm is raised.
   Moment of Truth has four levels of suspicion, Alekhine's Gun only one, so they all recognise you at the same speed. Picking a lock in front of somebody is now noticed too.
 
 - **Last behaviours of the characters (to be tested):** the officer upstairs does his round again and has a word with each of his three guards. In a fight, the guards can use the 164 firing positions of the original level (behind corners and boxes).
 
-- **French texts and subtitles (to be tested):** objectives, map, messages and the 77 different lines of conversation now exist in French. The level follows the language of the game.
+- **French texts and subtitles (tested):** objectives, map, messages and the 77 different lines of conversation now exist in French. The level follows the language of the game.
   Alekhine's Gun already has a language setting, but it is well hidden: last line of the video options, and only from the main menu.
 
-- **Subtitles on two balanced lines (to be tested):** the game fills the first line and often leaves one or two words alone below. The long lines are now cut near the middle, after a full stop or a comma when possible. This needed a small change in our copy of the game, which ignored our line breaks.
+- **Subtitles on two balanced lines (tested):** the game fills the first line and often leaves one or two words alone below. The long lines are now cut near the middle, after a full stop or a comma when possible. This needed a small change in our copy of the game, which ignored our line breaks.
 
-- **The full alarm (to be tested):** until now, pressing an alarm button only started the siren. As in Moment of Truth, all the guards and officers now go on high alert, the scientists near the button panic, and a countdown starts: after 3 minutes the exits are locked and the mission is lost.
+- **The full alarm (tested up to the start of the countdown):** until now, pressing an alarm button only started the siren. As in Moment of Truth, all the guards and officers now go on high alert, the scientists near the button panic, and a countdown starts: after 3 minutes the exits are locked and the mission is lost.
   Alekhine's Gun still has the countdown function of the old game, but nothing in the engine reads it any more, so the level counts by itself. It survives saving and loading.
   Not carried over: the guards searching sector by sector, because that function no longer exists.
 
 - **Scientists were counted as soldiers:** in Alekhine's Gun, the scientist class belongs to the soldiers. Killing one counted towards the limit of 8 soldiers, instead of the limit of 6 scientists. Fixed in our copy of the scripts.
 
-- **The map opens on the whole floor (to be tested):** it used to open very close to the player, and even the widest zoom could not show a floor entirely. The widest zoom now fits each floor in the frame, and our copy of the game opens the map that way.
+- **The map opens on the whole floor (tested):** it used to open very close to the player, and even the widest zoom could not show a floor entirely. The widest zoom now fits each floor in the frame, and our copy of the game opens the map that way.
 
 - **Slow map cursor (tested, "much better"):** with a controller, the cursor of the map crawls. This comes from the game: it moves the cursor by a fixed step per frame instead of per second, so it gets slower with our 60 FPS limit. Our copy of the game now moves it three times faster.
   It has since been rewritten to count in seconds (same speed at 60 FPS), and it is an option of [version 0.3 of the crash fix](https://github.com/davhuit/Alekhine-s-Gun-Random-Crashes-Fix).
 
-- **Two funny poses fixed (to be tested):** Hiei- caught a scientist peeing in a washbasin. The original game does it too: it reuses that animation in front of the basin of the showers. Alekhine's Gun has a real "wash hands" animation, so he now uses that one.
+- **Two funny poses fixed (washbasin tested, cabinet to be tested):** Hiei- caught a scientist peeing in a washbasin. The original game does it too: it reuses that animation in front of the basin of the showers. Alekhine's Gun has a real "wash hands" animation, so he now uses that one.
   In the control room, a scientist had his whole hand inside a cabinet. He and his colleague at the same kind of cabinet now stand 22 cm further back.
 
 - **Conversations are done (tested in game):** people now answer each other properly all over the level, without having to look for them. The whole fishing conversation was heard from start to end.
@@ -111,7 +111,7 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 - **Four floors on the map (tested):** Hiei- asked for the floor button to work. The original game shows the whole building on one plan; the map now has a basement, a ground floor and two upper floors,
   and the stairs can be clicked to change floor. The game finds the floor of the player from the zones of the level, so they were numbered too.
 
-- **Map and titles fixed, same weapons as the original (to be tested):** some rooms were empty or had a zigzag outline, because Alekhine's Gun only draws shapes turned one way. Long titles also ran into each other.
+- **Map and titles fixed, same weapons as the original (tested):** some rooms were empty or had a zigzag outline, because Alekhine's Gun only draws shapes turned one way. Long titles also ran into each other.
   The player now starts with the equipment recommended by the original: silenced pistol, knife and chloroform.
 
   ![The map in game, first version](docs/mot2ag/mission-map-first.jpg)
@@ -134,7 +134,7 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
 ## 2027-01-01: tour of the outfits, ladders and glass
 
-- **People answered each other with nonsense (fixed, to be tested):** Hiei- noticed that the conversations made no sense, like "Family's got a new hitman in town" followed by "I think they said it was gonna rain Saturday".
+- **People answered each other with nonsense (fixed, tested):** Hiei- noticed that the conversations made no sense, like "Family's got a new hitman in town" followed by "I think they said it was gonna rain Saturday".
   The game finds the answer by its position in a second list, without looking at its name, and our two lists were not in the same order. They are now.
   In our simulation, the fishing conversation now goes through all of its seven lines. The original lists of Alekhine's Gun do not follow that order either, so the same thing may happen in the normal game.
 
@@ -147,7 +147,7 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
   ![Officer and scientist with a real subtitle](docs/mot2ag/real-subtitle.jpg)
 
-- **Back to their original place (to be tested):** moved against the wall, the pair looked out of place. They return to where MoT puts them,
+- **Back to their original place (tested):** moved against the wall, the pair looked out of place. They return to where MoT puts them,
   and the people who take the stairs now walk around them instead.
 
 - **The officer and the scientist kept being bumped (confirmed, see above):** another scientist walks back and forth to the stairs, and the pair stood exactly on that path.
@@ -164,9 +164,9 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
   ![Scientist and woman in the classroom](docs/mot2ag/classroom-talk.jpg)
 
 - **The officer and the scientist talk to each other (seen in the game's console), but without sound or subtitles:** each one starts a subject and gets an answer from the other.
-  The missing subtitles were our mistake: a small distance counter added for testing stopped the script at the first line. Fixed, to be tested.
+  The missing subtitles were our mistake: a small distance counter added for testing stopped the script at the first line. Fixed and tested.
   The missing sound is probably linked to the way the game carries voices from room to room, through the doors, instead of in a straight line. MoT's voices now use
-  the straight line, like most scripted dialogues in Alekhine's Gun. To be tested.
+  the straight line, like most scripted dialogues in Alekhine's Gun. Tested since.
 
   ![Officer and scientist in conversation, with the log](docs/mot2ag/officer-talks.jpg)
 
@@ -189,12 +189,12 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
   and it was already on for most of our characters, but its list only holds coughs, sighs and whistles. MoT's 18 American phrases were added to our copy, and they get placeholder subtitles too.
   Every voice we add is now caught at one single place in the game, whether it is part of a conversation or not.
 
-- **Characters should now answer each other (to be tested):** found why a line was never followed by its answer. MoT calls the links between two lines "Dest",
+- **Characters should now answer each other (tested):** found why a line was never followed by its answer. MoT calls the links between two lines "Dest",
   Alekhine's Gun only reads links called "Transition". We had kept MoT's name, so all 157 links were silently ignored and every line started a new subject.
 
 - **Subtitles shown in game, doors fixed (tested in game):** the first placeholder subtitle appeared on screen at the first attempt, while two scientists were talking.
   With MoT's player width, Hiei- did not get stuck in a single door.
-  The new log also shows a problem we could not see before: a character says a line, but the other one never gives the matching answer. Still to be solved.
+  The new log also shows a problem we could not see before: a character says a line, but the other one never gives the matching answer. Solved since.
   The other groups in the level have not been checked yet.
 
   ![Placeholder subtitle during a conversation](docs/mot2ag/subtitle-test.jpg)
@@ -206,13 +206,13 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 - **Getting stuck in open doors (fixed, see above):** Hiei- kept getting stuck in doorways and said the character felt too big for them. He was right: the player
   is 10% wider in Alekhine's Gun than in Moment of Truth, and wider than the guards, who walk through without trouble. Our copy of the settings
   puts MoT's width back.
-- **Who says what (to be tested):** our copy of the game now writes every line of a MoT conversation in its log, with the name of the speaker.
+- **Who says what (tested):** our copy of the game now writes every line of a MoT conversation in its log, with the name of the speaker.
   It will show whether everybody talks, and it is the first step towards subtitles. MoT has none for these lines: 74 sentences to write down by ear.
 - **First real conversation heard in game:** two scientists facing each other near the cyclotron, with complete sentences this time.
 
   ![Two scientists talking near the cyclotron](docs/mot2ag/scientists-talking.jpg)
 
-- **Why nobody really talks (to be tested):** in game we only hear short bits like "alright", never a whole conversation. In Alekhine's Gun soldiers are only
+- **Why nobody really talks (tested):** in game we only hear short bits like "alright", never a whole conversation. In Alekhine's Gun soldiers are only
   allowed to talk with other soldiers; in MoT they also talk with the staff. Two of this level's five talking groups are an officer and a scientist, so they were
   probably kept silent. Our copy of the AI settings now allows both, as in MoT.
 - **Locked door picked in game**, phones heard at their new level, and the background music lowered by another 25%.
@@ -220,7 +220,7 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 - **Caught while lockpicking:** a guard saw Hiei- at the locked door and attacked. We had not added anything for this: Alekhine's Gun reports
   a picked lock as a suspicious act by itself, to anyone close enough. So lockpicking already has to be done without a witness, as in MoT.
 
-- **Sound mix, first pass (to be tested):** with every volume slider at 100%, the loudspeakers in the corridors covered the voices, and the background
+- **Sound mix, first pass (tested):** with every volume slider at 100%, the loudspeakers in the corridors covered the voices, and the background
   music was a little loud too. The loudspeaker track and the ringing phones are now at half their level and the background music too (0.5 to 0.25, then 0.19). Voices are unchanged.
 
 - **Conversations heard in game:** Hiei- caught bits of MoT's dialogue while walking through the level. Less than in MoT, where guards also
@@ -251,7 +251,7 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
   ![The guard looks at the body, then simply goes back to his post](docs/mot2ag/body-no-alarm.jpg)
 
-- **Conversations (to be tested):** both games turn out to share the same conversation system, down to the names of the settings, so MoT's dialogue for
+- **Conversations (tested):** both games turn out to share the same conversation system, down to the names of the settings, so MoT's dialogue for
   this mission could be converted as a whole instead of being rebuilt by hand.
   - Three sets of lines: soldiers and officers, scientists, women. 131 dialogue steps in all, with MoT's order kept: a line, its answer, jokes and
     laughs, pauses, and different reactions in a small or a large group.
@@ -259,7 +259,7 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
     of the game reads a second list.
   - Two more soldiers get back their original role: walking around their spot and smoking.
   - Alekhine's Gun has no laughing animation, so the characters nod on those lines for now.
-- **Alarm buttons (to be tested):** MoT's 10 alarm buttons are back. Alekhine's Gun still has everything needed (the button, the siren, the script event), but
+- **Alarm buttons (tested):** MoT's 10 alarm buttons are back. Alekhine's Gun still has everything needed (the button, the siren, the script event), but
   no rule in its AI files ever sends anyone to press one, and none of the six official levels we can open has such a button. We added the rules to our copy: a guard goes
   to the nearest button after checking a body, or after losing sight of an enemy he was fighting; so does a panicking civilian once things are calm.
   The siren then sounds for 3 minutes, as in MoT.
@@ -315,9 +315,9 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
   - We also measured that nearly all of the official ladders checked have a rung every 3.7 units, while MoT's are 4.85 apart, so the hands do not
     land exactly on them. Not changed for now.
 
-- **Work spots fixed (to be tested):** the first export of the routines only kept 1 work spot out of 88. Each spot ends with a small text we had
+- **Work spots fixed (tested):** the first export of the routines only kept 1 work spot out of 88. Each spot ends with a small text we had
   missed: the spare waypoint to use when the spot cannot be reached on foot, such as a chair. MoT has the same data, so it is now copied as well.
-- **Patrols and routines (to be tested):** MoT's own data for this mission is now read and converted.
+- **Patrols and routines (tested):** MoT's own data for this mission is now read and converted.
   - 5 soldiers walk their original patrols, including the round on the walkway around the cyclotron.
   - 33 characters go from one work spot to the next: machines, radios, desks, railings, sweeping, smoking... with MoT's order and durations
     (88 spots).
@@ -327,7 +327,7 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
   ![The five patrols and the work spots, seen from above](docs/mot2ag/routines-map.jpg)
 
-- **Random crashes: a cause found in the original game, and a fix (to be tested in game):** the launcher caught a new crash, 79 seconds into a game.
+- **Random crashes: a cause found in the original game, and a fix (tested):** the launcher caught a new crash, 79 seconds into a game.
   The guards' AI runs on two threads at once: the main one, and a background one that computes what each guard can see and where he can go.
   Two things were missing in the original code:
   - Both threads use the same "AI pool" of memory **without any lock**. The game's general memory does have one; it was forgotten here.
@@ -432,8 +432,8 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
   airlocks are now very close to MoT, and the character does not look too bright. The big hall is still a little darker: it was raised
   less on purpose, until the cyclotron gets its own lightmaps.
 - The four parts of the cyclotron and one last object now have their lightmaps too: all 54 images from MoT are in use, and the big hall is
-  raised to MoT's light like the other rooms. To be tested in game.
-- **Sounds (to be tested):** MoT's 129 sounds are placed: machines, steam, dripping water, phones, loudspeaker music, and the room tone of
+  raised to MoT's light like the other rooms. Tested since.
+- **Sounds (tested):** MoT's 129 sounds are placed: machines, steam, dripping water, phones, loudspeaker music, and the room tone of
   each area. Both games use the same sound settings; only the distances had to be converted from game units to metres. Twelve
   laboratory areas also had the wrong room tone number and are fixed.
 - **Music, tested in game:** the level now plays MoT's own three tracks for this mission (calm, suspicion, alert) at the same volume, instead
@@ -464,18 +464,18 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
   ![Soldier, officer and scientist outfits for the player, preview drawn by the converter](docs/mot2ag/player-outfits.jpg)
 
-- **Reflections, glass, mirrors and ladders (to be tested):**
+- **Reflections, glass, mirrors and ladders (tested):**
   - First tour: the level exports and runs, but the mirrors were still grey and no reflection could be seen. MoT's reflection images are very
     dark, and the mirror's own grey picture covered them. Floors and mirrors now reflect much more, and mirrors have an almost black
     background. Breaking glass and climbing ladders have not been tried yet.
   - Second tour: **the mirrors now reflect the room** (the shower pipes can be seen), but too dark and too green. Their images are now
-    brighter, less green and smoother (to be tested).
+    brighter, less green and smoother (tested).
 
     ![Showers in game: first try, then with reflections](docs/mot2ag/mirrors.jpg)
 
   - There is no mission briefing yet, so the level now gives the player a pistol at the start, the same way the official levels do.
   - **Tested in game: the pistol is there and the mirrors break when shot.** Taking a soldier's uniform works too (with the
-    uniform of Alekhine's Gun at that point). Laboratory windows and ladders are still to be tested.
+    uniform of Alekhine's Gun at that point). Laboratory windows and ladders were tested later.
 
     ![Two broken mirrors, one intact, and the player in a soldier's uniform](docs/mot2ag/mirrors-broken.jpg)
   - MoT's 25 room reflection images are placed and linked to the same 53 objects as in MoT. Alekhine's Gun computes reflections
@@ -495,7 +495,7 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
   ![In game: the scientist in his armchair, an officer and two soldiers](docs/mot2ag/necks-seat-ingame.jpg)
 
-- **Table lamps (to be tested):** the bulb sits inside the lampshade and did not light its outer side. The level now uses its own copy of the
+- **Table lamps (tested):** the bulb sits inside the lampshade and did not light its outer side. The level now uses its own copy of the
   lamp, whose shade lets the light through.
 - Checked against MoT: all 214 models used by the level have exactly the same shape as in the original game.
 - **Steam:** MoT's 15 steam jets are added, 11 of them in the two decontamination airlocks. Both games use the same smoke
@@ -688,7 +688,8 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
 ## Still to do
 
-- Doors: the player is sometimes stuck in front of an open door until it is closed and opened again. This bug comes from the original
-  Alekhine's Gun; it will be looked at last.
-- Character routines: patrols, waypoints, anchors, objectives and mission scripts.
+- Play the mission to the end: photos, safes, diversions, exit and score screen.
+- Have the German, Italian, Spanish, Portuguese and Russian texts proofread by players.
+- A simple way to install the level, and the briefing with the choice of weapons.
+- The other missions of Moment of Truth.
 - Drivable vehicles do not exist in Alekhine's Gun, so missions that need them would have to be reworked.
