@@ -8,7 +8,6 @@ Port of Death to Spies 1 and Death to Spies: Moment of Truth levels to Alekhine'
 Project Y. Once something has been seen working, it leaves this list and goes to `CHANGELOG.md`.
 
 **Menu**
-- The same menu from our own copy of the game
 - Without AG_CrashFix
 - Other weapons chosen in the briefing are really there in the mission
 - The names in the other languages
