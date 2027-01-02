@@ -2,7 +2,7 @@
 Nouvelle discussion : lire ce bloc en entier, puis la fin du fichier (les dernieres entrees datees). Ne rien relancer avant d'avoir demande a Hiei- ou en est son test.
 
 --- OU ON EN EST (Project Y de MoT dans Alekhine's Gun) ---
-- VERSION CANDIDATE. Base : ProjectY_mission10.slp, A REEXPORTER (2e correction du coin du bureau, 02/01 07:15 ; dernier export 06:58). MISSION FINIE EN JEU le 02/01 a 06:30. Script, textes, zones et carte installes dans Alekhine's Gun\Levels\ProjectY. Tout le contenu prevu est en place.
+- VERSION CANDIDATE. Base : ProjectY_mission10.slp, REEXPORTEE le 02/01 a 16:26 (coin du bureau, 2e correction). Rien a exporter. MISSION FINIE EN JEU le 02/01 a 06:30. Script, textes, zones et carte installes dans Alekhine's Gun\Levels\ProjectY. Tout le contenu prevu est en place.
 - PREMIER PETIT TEST SANS TRICHES FAIT (22-31-42, voir la fin). EN ATTENTE : la suite du grand test de Hiei- (il dira "log"). Une partie invisible + silencieux pour la mission, puis une courte sans triches pour les gardes et l'alarme.
 - VALIDE EN JEU : decor, lumieres, portes (plus de blocage depuis la largeur de joueur de MoT), vitres, sons, musique, echelles, 72 personnages, costumes, rondes, balai, conversations et leur logique,
   sous-titres, boutons d'alarme + sirene, serrures, objectifs, carte a 4 etages, curseur de carte, 60 images/s, aucun plantage depuis le verrou memoire. NE PLUS Y TOUCHER.
@@ -686,3 +686,7 @@ Repli si ca plante : ProjectY_portes3.slp (version validee).
   5 captures de Hiei- (02/01 07:06) : cinematique d'AG avant une mission = image plein ecran, bords noirs, fondus, sous-titres en bas, date en haut a gauche ("October 1963"). C'est ce rendu qu'il veut pour l'image de MoT.
   PISTE TROUVEE : ce sont de vraies VIDEOS (Models\CutScenes\Other\NN_Cutscene.ogg) lancees par System:PlayVideo( fichier, "commande lua a la fin" ). Idee : faire une petite video .ogg plein ecran avec le dessin de MoT (fondu entree / sortie, quelques secondes) et la lancer juste avant System:LoadLevel( 'ProjectY' , 0 ) dans le startup.shad de notre copie ; puis enlever les 3 loader_frame.
 - 02/01 16:30 : VIDEO AVANT LA MISSION, A TESTER (sans export) : Levels\ProjectY\Intro.ogg (source_slp\video_mission.py : dessin de MoT plein ecran, 5 s, fondus, Theora 1600 x 900 comme les cinematiques d'AG). Jouer_ProjectY_costumes.bat la lance par System:PlayVideo avant System:LoadLevel, seulement si le fichier existe. Les 3 loader_frame sont renommes en .dds.off. Avant : _vieux\avant_video.
+- 02/01 16:35 : RELECTURE des 5 langues : retiree de la liste du README ; seulement si Hiei- trouve des gens pour la faire. Ne plus la rappeler.
+- 02/01 16:30 : VIDEO AVANT LA MISSION : VALIDEE en jeu (capture de Hiei-), plein ecran, image entiere. Meme recette pour les autres missions : python3 video_mission.py <AG> <MoT> <niveau MoT> <niveau AG>. Option plus tard : musique.
+- 02/01 16:35 : DUREE DE LA VIDEO reglee avec Hiei- : 1 s de noir (le jeu avale le debut) + 6 s d'image, fondus compris ; sans musique, comme MoT. Valeurs par defaut de video_mission.py.
+  REGLE (Hiei-) : quand il demande une modif, c'est que le jeu est FERME : ne pas attendre ni le redemander.
