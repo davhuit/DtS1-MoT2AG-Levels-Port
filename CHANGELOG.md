@@ -13,7 +13,7 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
 **Project Y can be played from the first corridor to the score screen.** Hiei- finished it in 15 minutes 26, with the invisible and silent cheats: no crash, no alarm, rank "Professional".
 
-- **Logs on the Steam version (to be tested):** the DLL now keeps one folder per game session in `MissionsBonus\Logs`: duration, memory, the log of the game, and after a crash its exact address and a small dump. Nothing else to start, so a player who has a crash only has to send that folder.
+- **Logs on the Steam version (to be tested):** the DLL now keeps one folder per game session in `MissionsBonus\Logs`: duration, memory, the log of the game, and after a crash its exact address. The Windows user name is removed from it. Nothing else to start, so a player who has a crash only has to send that folder.
 - **The original game too (tested):** the missions no longer need our own copy of the game. A small `dinput8.dll` and a `MissionsBonus` folder are added next to the game: fixes are applied in memory, our scripts are read instead of the originals, and no file of the game is replaced. Removing the DLL brings the normal game back. For now our changes also apply to the official missions when the DLL is there; that has to be limited before any release. First try on the Steam version: everything worked, from the menu to the first corridor.
 
   ![Weapons and orders: the briefing of Alekhine's Gun with Project Y](docs/mot2ag/bonus-briefing.jpg)
