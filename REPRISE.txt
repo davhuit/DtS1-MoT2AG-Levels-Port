@@ -2,7 +2,7 @@
 Nouvelle discussion : lire ce bloc en entier, puis la fin du fichier (les dernieres entrees datees). Ne rien relancer avant d'avoir demande a Hiei- ou en est son test.
 
 --- OU ON EN EST (Project Y de MoT dans Alekhine's Gun) ---
-- VERSION CANDIDATE. Base : ProjectY_mission10.slp, exportee le 02/01 a 01:18, A REEXPORTER (coin noir du bureau, fin du fichier). MISSION FINIE EN JEU le 02/01 a 06:30. Script, textes, zones et carte installes dans Alekhine's Gun\Levels\ProjectY. Tout le contenu prevu est en place.
+- VERSION CANDIDATE. Base : ProjectY_mission10.slp, A REEXPORTER (2e correction du coin du bureau, 02/01 07:15 ; dernier export 06:58). MISSION FINIE EN JEU le 02/01 a 06:30. Script, textes, zones et carte installes dans Alekhine's Gun\Levels\ProjectY. Tout le contenu prevu est en place.
 - PREMIER PETIT TEST SANS TRICHES FAIT (22-31-42, voir la fin). EN ATTENTE : la suite du grand test de Hiei- (il dira "log"). Une partie invisible + silencieux pour la mission, puis une courte sans triches pour les gardes et l'alarme.
 - VALIDE EN JEU : decor, lumieres, portes (plus de blocage depuis la largeur de joueur de MoT), vitres, sons, musique, echelles, 72 personnages, costumes, rondes, balai, conversations et leur logique,
   sous-titres, boutons d'alarme + sirene, serrures, objectifs, carte a 4 etages, curseur de carte, 60 images/s, aucun plantage depuis le verrou memoire. NE PLUS Y TOUCHER.
@@ -675,3 +675,6 @@ Repli si ca plante : ProjectY_portes3.slp (version validee).
 - 02/01 07:15 : PHOTO AVEC VISEUR DEJA NET : VALIDE en jeu (captures de Hiei-) : plan visible, pas de cercle rouge, A, message. NE PLUS Y TOUCHER.
 - 02/01 07:20 : IMAGE DE CHARGEMENT (idee de Hiei-, A FAIRE) : AG cherche Levels\ProjectY\loader_frame_01.dds ("Can't open texture" dans dts3.log ; motif "%s%s\loader_frame_0%d.dds" dans l'exe) et aucun niveau officiel n'en a. MoT en a une par mission : Levels\ProjectY\loader.dds. Essai : la copier sous ce nom et voir si elle s'affiche.
 - 02/01 07:30 : IMAGE DE CHARGEMENT installee, A TESTER (sans export) : Levels\ProjectY\loader_frame_01.dds, faite par source_slp\image_chargement.py. L'exe charge jusqu'a 3 images (01 a 03, sans doute une petite animation) en 570 x 374 (0x7d1c0d). Pour revenir en arriere : enlever ce fichier.
+- 02/01 07:05 : PLANTAGE AU CHARGEMENT (partie 06-59-06, 11 s, 0xC0000005, XAudio2_3.dll+0x2c4dc, lecture a 0xfeedface = memoire audio deja liberee). PAS du a l'image de chargement : elle a ete ecrite 17 s APRES. Ni a l'export (SWD complet). Plantage du moteur de son, a suivre s'il revient.
+- 02/01 07:10 : IMAGE DE CHARGEMENT pas affichee (partie 07-00-28) : 01 lue, mais "Can't open texture loader_frame_02.dds" : s'il manque une des 3 images (01, 02, 03), le jeu les jette toutes (0x7d1c51). Il en faut TROIS : copies identiques. A TESTER.
+- 02/01 07:15 : COIN DU BUREAU, captures apres export : plus de noir, mais une trace sombre en biais sur le pilier et le mur de droite (bord de l'ombre). coin_bureau.py : le fond de lumiere va plus loin (jusqu'a 2LM = 0,95 au lieu de 0,6). IL FAUT REEXPORTER mission10. A TESTER.
