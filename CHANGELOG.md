@@ -13,7 +13,7 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
 **Project Y can be played from the first corridor to the score screen.** Hiei- finished it in 15 minutes 26, with the invisible and silent cheats: no crash, no alarm, rank "Professional".
 
-- **Logs on the Steam version (to be tested):** the DLL now keeps one folder per game session in `MissionsBonus\Logs`: duration, memory, the log of the game, and after a crash its exact address. The Windows user name is removed from it. Nothing else to start, so a player who has a crash only has to send that folder.
+- **Logs on the Steam version (tested):** the DLL now keeps one folder per game session in `MissionsBonus\Logs`: duration, memory, the log of the game, and after a crash its exact address. The Windows user name is removed from it. Nothing else to start, so a player who has a crash only has to send that folder.
 - **Burnt lights after loading a saved game (fixed, tested):** Hiei- started the game again, loaded his game, and found the lamps far too bright. Project Y turns off the glow that Alekhine's Gun adds around the lamps, but only did it at the beginning of the mission, not when a saved game is loaded. The opposite was wrong too: after Project Y, the glow stayed off in the official missions. Both are fixed.
 
   ![The same saved game, loaded before and after the fix](docs/mot2ag/save-burnt-light.jpg)

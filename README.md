@@ -10,7 +10,6 @@ Project Y. Once something has been seen working, it leaves this list and goes to
 **Menu**
 - The same menu from our own copy of the game
 - Without AG_CrashFix
-- The log folder written by the DLL on the Steam version
 - Other weapons chosen in the briefing are really there in the mission
 - The names in the other languages
 
