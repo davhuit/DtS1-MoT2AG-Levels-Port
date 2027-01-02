@@ -69,7 +69,7 @@ function Level.AfficherReplique( npc, nom )
 		m = m + 1;
 	end;
 	local ligne = string.gsub( texte, "\\n", " " ); -- la console ne compte qu'une ligne par message
-	print( "Project Y : " .. ligne .. " a " .. m .. " m" );
+	print( "Project Y : " .. ligne .. " at " .. m .. " m" );
 end
 
 function Level.LireRepliques( vider )

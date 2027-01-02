@@ -1,10 +1,10 @@
 """Toutes les voix "py_" (discussions ET gens qui parlent tout seuls) -> journal + script du niveau, pour NOTRE COPIE d'AlekhinesGun.exe (pose au lancement par Surveiller_AG.ps1).
 SoundSystem::HandleVoice passe toujours par 0x57f8d5 quand il joue une voix : ecx = nom du son, edi = acteur (ai::Actor) + 0xc. On y va par 0xac8cd0 :
-"Project Y : voix [nom] acteur" dans dts3.log (0x874e20), puis (acteur, copie du nom) dans une file de 16 (0xbdea80 ; lu = 0xbdea60, ecrit = 0xbdea64 ; noms en 0xbdeb00, 48 octets chacun).
+"Project Y : line [nom] acteur" dans dts3.log (0x874e20), puis (acteur, copie du nom) dans une file de 16 (0xbdea80 ; lu = 0xbdea60, ecrit = 0xbdea64 ; noms en 0xbdeb00, 48 octets chacun).
 AI.GetDebugPoint (jamais utilisee par les scripts) est remplacee par AI_Lire : rend (npc, nom) ou rien. python3 mouchard.py AlekhinesGun.exe  -> lignes @(adresse, avant, apres)"""
 import sys,struct
 B=open(sys.argv[1],'rb').read(); b=0x400000; A=0xac8cd0; P4=lambda v:struct.pack('<I',v); H=bytes.fromhex
-LU,ECR,FILE,NOMS=0xbdea60,0xbdea64,0xbdea80,0xbdeb00; FMT=b'Project Y : voix [%s] %s\0'
+LU,ECR,FILE,NOMS=0xbdea60,0xbdea64,0xbdea80,0xbdeb00; FMT=b'Project Y : line [%s] %s\0'
 class Asm:
     def __init__(s,a): s.a=a; s.c=b''; s.L={}; s.R=[]
     def o(s,x): s.c+=H(x) if isinstance(x,str) else x

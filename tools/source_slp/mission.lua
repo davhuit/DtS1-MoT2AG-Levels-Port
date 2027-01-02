@@ -28,7 +28,7 @@ function Level.OnAlert( alertGroupId )
 	end;
 	local temoin = Level.Temoin;
 	Level.Temoin = nil;
-	Level.DireTest( "[test alarme] bouton enfonce" );
+	Level.DireTest( "[alarm] button pressed" );
 	AI.SetLocalAlert( 20, true, 180 );
 	Level.EnableAlarmSound( true );
 	AI.PlayerEnterZone( AI.FindPlayer(), "alarm", 'ALRM' ); -- plus de monde reconnait le joueur (zones.shadvs)
@@ -57,7 +57,7 @@ function Level.AlerterGardes()
 			end;
 		end;
 	end;
-	Level.DireTest( "[test alarme] gardes en alerte : " .. tostring( n ) );
+	Level.DireTest( "[alarm] guards on alert: " .. tostring( n ) );
 end
 
 -- MoT : les scientifiques du meme secteur que le bouton. Ici : a moins de 10 metres environ de celui qui a sonne.
@@ -102,7 +102,7 @@ function Level.TicAlarme( reste )
 			duree = 1.0; -- les 10 dernieres secondes une par une
 		end;
 		Level.SetPlayerMessage( Level.GetPlayer(), texte .. " " .. Level.GetMissionText( 'ALTM' ), duree );
-		Level.DireTest( "[test alarme] reste " .. texte );
+		Level.DireTest( "[alarm] time left " .. texte );
 	end;
 	if ( reste == '120' or reste == '60' ) then
 		Level.AlerterGardes(); -- ceux qui se sont calmes
@@ -152,12 +152,12 @@ function Level.DebutMission()
 	if ( professeur != nil ) then
 		Level.PutDoorKey( professeur, 'KLAB', 'KLAB' );
 	else
-		print( "Project Y : MGAS introuvable" );
+		print( "Project Y : MGAS not found" );
 	end;
 	if ( colonel != nil ) then
 		Level.PutDoorKey( colonel, 'KKAB', 'KKAB' );
 	else
-		print( "Project Y : CRIS introuvable" );
+		print( "Project Y : CRIS not found" );
 	end;
 
 	Level.OnAddMissionTask( 'FOTO' );
@@ -176,7 +176,7 @@ function Level.CoffresMission()
 			Level.SetDoorLockPick( d, 0 );
 			Level.SetDoorNotifyScript( d, true, true );
 		else
-			print( "Project Y : coffre introuvable " .. c[i] );
+			print( "Project Y : safe not found " .. c[i] );
 		end;
 	end;
 	if ( Level.CrashSound == true ) then
@@ -245,7 +245,7 @@ Level.PhraseStop['stop_MS09'] = 'STP4';
 Level.PhraseStop['stop_MS18'] = 'STP5';
 
 function Level.OnStopMove( npcId, npc, player, zoneName )
-	print( "Project Y : " .. tostring( npcId ) .. " arrete le joueur, zone " .. tostring( zoneName ) );
+	print( "Project Y : " .. tostring( npcId ) .. " stops the player, zone " .. tostring( zoneName ) );
 	local cle = Level.PhraseStop[zoneName];
 	if ( cle != nil ) then
 		Level.DireMission( cle );
@@ -320,7 +320,7 @@ function Level.OnCompleteMissionTask( taskId )
 	if ( Level.IsMissionTaskCompleted( taskId ) == true ) then
 		return;
 	end;
-	print( "Project Y : objectif rempli " .. taskId );
+	print( "Project Y : objective done " .. taskId );
 	Level.CompleteMissionTask( taskId, taskId == 'LEAV' );
 	if ( taskId != 'LEAV' and
 	     Level.IsMissionTaskCompleted( 'FOTO' ) == true and
@@ -394,7 +394,7 @@ function Level.PrendrePhoto( n )
 	local v = Level.PhotoVues[n];
 	if ( Level.StartFotoCameraGame( v[1], v[2], v[3], v[4], v[5], v[6], 1 ) == true ) then
 		Level.PhotoEnCours = n;
-		print( "Project Y : appareil photo ouvert " .. n );
+		print( "Project Y : camera open " .. n );
 		-- mini-jeu du moteur : LB / RB reglent la nettete, le rond n'est plus rouge quand c'est bon
 		Level.SetSubtitle( Level.GetMissionText( 'PHLP' ), 10.0 );
 		Level.StartPlayerCustomAnim( "Custom_Binocular", true, 'FOTO', false );
@@ -415,7 +415,7 @@ function Level.OnFotoCameraGame( finished )
 	if ( finished == false ) then
 		Level.PhotoEnCours = 0;
 		Level.FotoMade[n] = true;
-		print( "Project Y : photo reussie " .. n );
+		print( "Project Y : photo taken " .. n );
 		Level.StartFotoCameraGame( false );
 		Level.EnableMapMark( 'FOT' .. tostring( n ), false );
 		AI.StartDecamouflage( 50.0, 150.0, 3.0, true );
@@ -426,9 +426,9 @@ function Level.OnFotoCameraGame( finished )
 			AI.Invoke( "Level.DireMission('FMAD')", 0.5 );
 		end;
 	else
-		-- appareil range sans photo : on repropose l'action
+		-- camera closed, no photo : on repropose l'action
 		Level.PhotoEnCours = 0;
-		print( "Project Y : appareil range sans photo" );
+		print( "Project Y : camera closed, no photo" );
 		local joueur = Entity.GetNode( Level.GetPlayer() );
 		if ( n == 1 ) then
 			FotoTrigger_1.OnEnterArea( FotoTrigger_1, joueur );
@@ -496,7 +496,7 @@ end
 -------------------------------- diversions --------------------------------
 function Level.SonPanne( nom, marche )
 	local s = Level.FindSound( nom );
-	print( "Project Y : son " .. nom .. " " .. tostring( s ) .. " " .. tostring( marche ) );
+	print( "Project Y : sound " .. nom .. " " .. tostring( s ) .. " " .. tostring( marche ) );
 	if ( s == -1 or s == nil ) then
 		return;
 	end;
@@ -512,13 +512,13 @@ function Level.OnAction_SMKS()
 	Level.StationSmoke = true;
 	Level.CrashSound2  = true;
 	Level.EnableMapMark( 'MAK5', false );
-	print( "Project Y : fausse panne" );
+	print( "Project Y : fake failure" );
 	Level.EnableEffect( 'SMKS', true );
 	Level.SonPanne( 'broke02', true );
 	AI.StartDecamouflage( 50.0, 80.0, 0.5, true );
 	local npc = AI.FindNPC( 'MP07' );
 	if ( npc != nil ) then
-		print( "Project Y : panne, MP07 disponible " .. tostring( AI.IsDefault( npc ) ) );
+		print( "Project Y : failure, MP07 available " .. tostring( AI.IsDefault( npc ) ) );
 		Level.RunAnchorJob3_Run( npc, 'AN66', 'AN69', 'AN67', true );
 	end;
 end
@@ -534,7 +534,7 @@ function Level.OnExecute_ResetStation()
 	Level.CrashSound2 = false;
 	Level.SonPanne( 'broke02', false );
 	Level.EnableEffect( 'SMKS', false );
-	print( "Project Y : panne reparee" );
+	print( "Project Y : failure repaired" );
 end
 
 -- signal de panne du sous-sol : le soldat MS06 court prevenir l'officier MO01, qui envoie un scientifique
