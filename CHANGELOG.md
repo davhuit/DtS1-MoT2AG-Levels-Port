@@ -7,11 +7,29 @@ Newest first. Still an experiment: nothing to download yet.
 All code and analysis are done by Claude (Anthropic's AI assistant). Hiei- had the idea and does all the testing
 in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
-![The alarm has been raised: three minutes before the exits are locked](docs/mot2ag/alarm-countdown.jpg)
+![Mission accomplished: Project Y played to the end in Alekhine's Gun](docs/mot2ag/mission-score.jpg)
+
+## 2027-01-02: mission accomplished
+
+**Project Y can be played from the first corridor to the score screen.** Hiei- finished it in 15 minutes 26, with the invisible and silent cheats: no crash, no alarm, rank "Professional".
+
+- **The help for the photos is clearer:** the four photos work, but the picture never looks blurred while focusing, so LB / RB seemed to do nothing. The red circle is the only sign. The message now says so, in the seven languages. The missing blur has been looked for, not found yet.
+
+- **A scientist checks on a sleeping colonel (seen in game):** he found the body, leaned over it, and went back to work without raising the alarm. This behaviour comes from Alekhine's Gun.
+
+- **The four photos, the two keys and the two safes (tested):** the colonel and the professor are put to sleep with chloroform, their keys open the safes, and the documents are inside.
+
+  ![Behind the colonel, who has the key of his safe](docs/mot2ag/mission-colonel.jpg)
+
+  ![The documents of the colonel](docs/mot2ag/mission-docs.jpg)
+
+- **The smoke diversion, the exit, the score screen and the return to the menu (tested).**
 
 ## 2027-01-01, evening: the whole mission
 
-**Where we are:** everything planned for Project Y is now in the level, from the briefing to the exit. This is a candidate version. Guards, disguises, alarm, map and subtitles have been seen in game. Still to be played: the photos, the safes, the diversions and the exit.
+![The alarm has been raised: three minutes before the exits are locked](docs/mot2ag/alarm-countdown.jpg)
+
+**Where we are:** everything planned for Project Y is now in the level, from the briefing to the exit. This is a candidate version. Guards, disguises, alarm, map and subtitles have been seen in game. The photos, the safes and the exit were played the next day.
 
 - **The scientist who bumped into the officer (fix to be tested):** he brushed past the officer talking at the foot of the stairs, stopped two metres away from the electrical panel and turned knobs in thin air. He now walks along the wall, twice as far from the officer, and works right in front of the panel.
 
@@ -56,7 +74,7 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
   ![A guard stops the player in front of a room for officers only](docs/mot2ag/guard-stop.jpg)
 
   The scientist outfit held for the whole walk, with no alarm. The French subtitles fit on two lines. Saving during the mission went through; loading that save has not been tried yet.
-  Still to be tested: the photos, the safes, the diversions, the end of the alarm countdown and the exit.
+  Still to be tested: two of the diversions and the end of the alarm countdown.
 
 - **The map opens on the whole floor (tested):** the four floors now fit in the frame.
 
@@ -101,10 +119,10 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
   ![Photographing a drawing of Project Y with the camera of Alekhine's Gun](docs/mot2ag/mission-photo.jpg)
 
   The fake failure did nothing visible: no smoke, no sound, no reaction. Both actions were also too hard to reach, the zones of the original being very small.
-  Changed since (to be tested): much larger zones, a hint for the focus, and smoke that is now part of the level.
+  Changed since (tested): much larger zones, a hint for the focus, and smoke that is now part of the level.
 
 - **Objectives and map show up in game (tested):** the three objectives, the original radio message and the marks on the map are there on the first try.
-  The photos, the safes, the diversions and the end of the mission are still to be tested.
+  The photos, the safes and the end of the mission were tested later.
 
   ![The objectives of Project Y in the menu of Alekhine's Gun](docs/mot2ag/mission-objectives.jpg)
 
@@ -688,7 +706,7 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
 ## Still to do
 
-- Play the mission to the end: photos, safes, diversions, exit and score screen.
+- Play the mission without cheats, and find why the picture is not blurred during the photos.
 - Have the German, Italian, Spanish, Portuguese and Russian texts proofread by players.
 - A simple way to install the level, and the briefing with the choice of weapons.
 - The other missions of Moment of Truth.
