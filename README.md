@@ -9,6 +9,7 @@ Project Y. Once something has been seen working, it leaves this list and goes to
 
 **Menu**
 - "BONUS MISSIONS" in the main menu: the line, the list, going back
+- The same from the original game on Steam, with files only added next to it
 - From the list to the mission: difficulty, film, briefing with the weapons, and the chosen weapons in game
 
 **Mission**
