@@ -6,32 +6,32 @@ Port of Death to Spies 1 and Death to Spies: Moment of Truth levels to Alekhine'
 
 ## Still to be tested in game
 
-Project Y, ticked as soon as it has been seen working.
+Project Y. Once something has been seen working, it leaves this list and goes to `CHANGELOG.md`.
 
 **Mission**
-- [ ] The 4 photos of the drawings
-- [ ] Message in front of a safe without its key
-- [ ] Key of the professor and safe of the laboratory
-- [ ] Key of the colonel and safe of his office
-- [ ] The 3 diversions: smoke, failure signal, call for the officer
-- [ ] Exit, score screen and return to the menu
+- The 4 photos of the drawings
+- Message in front of a safe without its key
+- Key of the professor and safe of the laboratory
+- Key of the colonel and safe of his office
+- The 3 diversions: smoke, failure signal, call for the officer
+- Exit, score screen and return to the menu
 
 **Guards and alarm**
-- [ ] A guard interrupts the player who picks a lock
-- [ ] The last 4 guards who keep a door with their back to it
-- [ ] End of the alarm countdown: exits locked, mission lost
-- [ ] Saving and loading during the alarm
-- [ ] Disguises of a soldier and of an officer
+- A guard interrupts the player who picks a lock
+- The last 4 guards who keep a door with their back to it
+- End of the alarm countdown: exits locked, mission lost
+- Saving and loading during the alarm
+- Disguises of a soldier and of an officer
 
 **Characters and subtitles**
-- [ ] The scientist who works at the electrical panel, near the officer
-- [ ] The officer upstairs and his round of three guards
-- [ ] The two guards who follow their officer
-- [ ] The scientist whose hand went inside a cabinet
-- [ ] A laugh no longer replaces the sentence being spoken
+- The scientist who works at the electrical panel, near the officer
+- The officer upstairs and his round of three guards
+- The two guards who follow their officer
+- The scientist whose hand went inside a cabinet
+- A laugh no longer replaces the sentence being spoken
 
 **Translations**
-- [ ] German, Italian, Spanish, Portuguese and Russian proofread by players
+- German, Italian, Spanish, Portuguese and Russian proofread by players
 
 ## Contents
 
