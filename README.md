@@ -8,9 +8,10 @@ Port of Death to Spies 1 and Death to Spies: Moment of Truth levels to Alekhine'
 Project Y. Once something has been seen working, it leaves this list and goes to `CHANGELOG.md`.
 
 **Menu**
-- "BONUS MISSIONS" in the main menu: the line, the list, going back
-- The same from the original game on Steam, with files only added next to it
-- From the list to the mission: difficulty, film, briefing with the weapons, and the chosen weapons in game
+- "BONUS MISSIONS": going back from the list, and the other lines of the menu still open the right page
+- The same menu from our own copy of the game
+- Other weapons chosen in the briefing are really there in the mission
+- The names in the other languages
 
 **Mission**
 - 2 diversions: failure signal, call for the officer
