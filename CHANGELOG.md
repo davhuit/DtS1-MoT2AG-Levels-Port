@@ -721,7 +721,7 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 ## Still to do
 
 - Play the mission without cheats.
-- Have the German, Italian, Spanish, Portuguese and Russian texts proofread by players.
+- German, Italian, Spanish, Portuguese and Russian texts: proofreading, if volunteers come forward.
 - A menu in the game to load the ported missions, and the briefing with the choice of weapons.
 - The other missions of Moment of Truth.
 - Drivable vehicles do not exist in Alekhine's Gun, so missions that need them would have to be reworked.
