@@ -10,7 +10,6 @@ Project Y. Once something has been seen working, it leaves this list and goes to
 **Mission**
 - 2 diversions: failure signal, call for the officer
 - The whole mission without cheats
-- The corner next to the safe in the colonel's office: no longer black
 
 **Guards and alarm**
 - A guard interrupts the player who picks a lock

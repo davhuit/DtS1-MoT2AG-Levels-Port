@@ -25,9 +25,9 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
   ![Three cyclotrons for the price of one](docs/mot2ag/loading-three.jpg)
 
-- **A pitch-black corner in the colonel's office (fix to be tested):** next to the safe, the walls were completely black, while the original game only has a light shadow there. Our light maps leave out the light of the ceiling lamp, because the game adds it itself; but behind the furniture that light never arrives, so nothing was left. The shadows of this room now keep some light of their own. A first export removed the black but left a dark slanted trace on the pillar; a second pass takes care of it.
+- **A pitch-black corner in the colonel's office (fixed, tested):** next to the safe, the walls were completely black, while the original game only has a light shadow there. Our light maps leave out the light of the ceiling lamp, because the game adds it itself; but behind the furniture that light never arrives, so nothing was left. The shadows of this room now keep some light of their own. A first export removed the black but left a dark slanted trace on the pillar; a second pass took care of it.
 
-  ![The corner next to the safe: Moment of Truth on the left, our level before the fix on the right](docs/mot2ag/office-black-corner.jpg)
+  ![The corner next to the safe: Moment of Truth, our level before the fix, our level now](docs/mot2ag/office-black-corner.jpg)
 
 - **No key, no safe (tested):** in front of a safe without its key, the message of the original game shows up, for the colonel's safe and for the one of the laboratory.
 
