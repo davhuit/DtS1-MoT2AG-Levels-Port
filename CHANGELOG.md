@@ -17,7 +17,11 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
   ![Taking a photo: the action, the drawing in the viewfinder, the message](docs/mot2ag/photo-one-press.jpg)
 
-- **The loading picture of the original (first try):** Alekhine's Gun still looks for pictures while loading, although none of its own missions has any. It wants three, and with only one it showed nothing. So we gave it the picture of Moment of Truth three times, hoping for a small film... and got three cyclotrons side by side. Second try (to be tested): a short film on the whole screen just before the mission, with a fade at both ends, like the cutscenes of Alekhine's Gun.
+- **The loading picture of the original (tested):** Alekhine's Gun still looks for pictures while loading, although none of its own missions has any. It wants three, and with only one it showed nothing. So we gave it the picture of Moment of Truth three times, hoping for a small film... and got three cyclotrons side by side. Second try, the good one: a short film on the whole screen just before the mission, with a fade at both ends, like the cutscenes of Alekhine's Gun.
+
+  ![Project Y, on the whole screen before the mission](docs/mot2ag/loading-fullscreen.jpg)
+
+  The first try:
 
   ![Three cyclotrons for the price of one](docs/mot2ag/loading-three.jpg)
 
