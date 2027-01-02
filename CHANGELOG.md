@@ -13,7 +13,9 @@ in the editor and in the game. Advice on the editor and on missions: Liz Shaw.
 
 **Project Y can be played from the first corridor to the score screen.** Hiei- finished it in 15 minutes 26, with the invisible and silent cheats: no crash, no alarm, rank "Professional".
 
-- **One press for a photo (to be tested):** the four photos worked, but the picture never looked blurred while focusing, so LB / RB seemed to do nothing and only a red circle changed. The camera now opens with the focus already right: aim at the drawing, press A, done. A first try without the viewfinder worked too, but seeing the drawing is nicer, as in Moment of Truth.
+- **One press for a photo (tested):** the four photos worked, but the picture never looked blurred while focusing, so LB / RB seemed to do nothing and only a red circle changed. The camera now opens with the focus already right: aim at the drawing, press A, done. A first try without the viewfinder worked too, but seeing the drawing is nicer, as in Moment of Truth.
+
+  ![Taking a photo: the action, the drawing in the viewfinder, the message](docs/mot2ag/photo-one-press.jpg)
 
 - **A pitch-black corner in the colonel's office (fix to be tested):** next to the safe, the walls were completely black, while the original game only has a light shadow there. Our light maps leave out the light of the ceiling lamp, because the game adds it itself; but behind the furniture that light never arrives, so nothing was left. The shadows of this room now keep some light of their own.
 
