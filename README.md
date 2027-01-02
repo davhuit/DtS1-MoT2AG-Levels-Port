@@ -1,11 +1,15 @@
 # DtS1-MoT2AG-Levels-Port
 Port of Death to Spies 1 and Death to Spies: Moment of Truth levels to Alekhine's Gun.
 
-**Status (2027-01-02):** the first mission, Project Y from Moment of Truth, is complete in a candidate version: level, 72 characters, conversations, objectives, alarm, guards reacting to outfits, texts in the 7 languages of the game. It has been played from start to end, with cheats. Nothing to download yet.
+**Status (2027-01-02):** the first mission, Project Y from the first Death to Spies, is complete in a candidate version: level, 72 characters, conversations, objectives, alarm, guards reacting to outfits, texts in the 7 languages of the game. It has been played from start to end, with cheats. Nothing to download yet.
 
 ## Still to be tested in game
 
 Project Y. Once something has been seen working, it leaves this list and goes to `CHANGELOG.md`.
+
+**Menu**
+- "BONUS MISSIONS" in the main menu: the line, the list, going back
+- From the list to the mission: difficulty, film, briefing with the weapons, and the chosen weapons in game
 
 **Mission**
 - 2 diversions: failure signal, call for the officer
