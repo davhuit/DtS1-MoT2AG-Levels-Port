@@ -8,7 +8,6 @@ Port of Death to Spies 1 and Death to Spies: Moment of Truth levels to Alekhine'
 Project Y. Once something has been seen working, it leaves this list and goes to `CHANGELOG.md`.
 
 **Menu**
-- "BONUS MISSIONS": going back from the list, and the other lines of the menu still open the right page
 - The same menu from our own copy of the game
 - Without AG_CrashFix
 - The log folder written by the DLL on the Steam version
